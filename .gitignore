@@ -1,0 +1,31 @@
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# JavaScript dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Testing cache
+.pytest_cache/
+
+# Logs
+*.log
+
+# Private data and credentials
+data/private/
+credentials.json
+token.json
