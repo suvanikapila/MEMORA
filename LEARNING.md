@@ -92,3 +92,85 @@ Debugging approach:
 FastAPI defines the application and its request
 handling logic, while Uvicorn runs the application
 and handles network communication.
+
+## Day 2 - Backend and Database Engineering
+Date: December 2-3, 2026
+
+### Python Concepts
+- Type hints and runtime validation
+- Custom exceptions
+- Exception chaining
+- Try, except and finally
+- Generators and yield
+- Dictionary unpacking
+- Context managers
+- Datetime and UTC timestamps
+- SHA-256 hashing
+
+### Software Engineering
+- Modular architecture
+- Separation of concerns
+- Single Responsibility Principle
+- DRY principle
+- Dependency injection
+- Refactoring
+- Serialization
+
+### REST API Concepts
+- CRUD operations
+- POST, GET, PUT, PATCH and DELETE
+- Request and response models
+- Path and query parameters
+- HTTP status codes
+- Idempotency
+- Duplicate detection
+
+### Database Concepts
+- Relational and non-relational databases
+- PostgreSQL and vector databases
+- Primary and foreign keys
+- Database constraints
+- Normalization
+- ACID properties
+- Transactions
+- Commit and rollback
+- Database indexing
+- Connection pooling
+- ORM and database drivers
+- Database migrations
+- Row Level Security
+
+### SQLAlchemy Concepts
+- DeclarativeBase
+- ORM models
+- Mapped columns
+- Engine and session factory
+- Session lifecycle
+- Object change tracking
+- Flush and commit
+- Query construction
+- IntegrityError handling
+
+### Practical Implementation
+- Created Supabase PostgreSQL database
+- Configured secure environment variables
+- Established database connectivity
+- Created information table
+- Implemented session management
+- Migrated all six endpoints to PostgreSQL
+- Implemented database-level duplicate detection
+- Removed temporary dictionary storage
+- Completed manual integration testing
+
+### Current Limitations
+- No user authentication
+- Single-user prototype
+- No automated testing
+- No concurrent update protection
+- No semantic search
+- No external information integrations
+
+### Milestone
+MEMORA now supports persistent information storage,
+retrieval, filtering, updating and deletion through
+a modular REST API.

@@ -1,0 +1,2 @@
+class DuplicateNoteError(Exception):
+    pass

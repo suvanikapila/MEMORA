@@ -3,93 +3,598 @@
 
 ## Overview
 
-MEMORA is an intelligent personal assistant designed to
-capture, understand, organize and retrieve information
-from emails, documents, notes and calendars.
+MEMORA is an intelligent personal memory and action system designed
+to capture, understand, organize, retrieve and act upon information
+from multiple sources.
 
-It aims to identify important commitments, upcoming
-deadlines and pending tasks while assisting users in
-taking informed actions.
+The system aims to transform scattered information from emails,
+documents, notes and calendars into structured, searchable and
+actionable knowledge using Machine Learning, Natural Language
+Processing and Generative AI.
 
-## Core Workflow
+MEMORA follows five core principles:
 
-Capture → Understand → Remember → Anticipate → Act
+**Capture → Understand → Remember → Anticipate → Act**
 
-## Planned Features
+## Problem Statement
 
-- Email and document ingestion
-- Machine learning-based message classification
-- Intelligent task and deadline extraction
-- Semantic memory and vector search
-- Retrieval-Augmented Generation (RAG)
-- AI-powered conversational assistant
-- Proactive reminders and follow-up detection
-- Human-approved automated actions
-- Interactive dashboard
+Individuals receive large amounts of information through emails,
+documents, messages, notes and calendar events. Managing this
+information manually can lead to forgotten tasks, missed deadlines,
+inefficient information retrieval and increased cognitive workload.
 
-## Planned Technology Stack
+MEMORA aims to address these challenges through a centralized,
+AI-powered personal information management system.
 
-- Frontend: React, Node.js
-- Backend: Python, FastAPI, Uvicorn
-- Database: PostgreSQL, Supabase, pgvector
-- Machine Learning: scikit-learn, pandas, NumPy
-- Generative AI: Gemini API
-- Agent Orchestration: LangGraph
-- Integrations: Microsoft Graph API
-- Version Control: Git and GitHub
+## Project Objectives
 
-## Current Development Status
+- Capture information from multiple authorized sources.
+- Store and organize information persistently.
+- Automatically classify incoming information.
+- Extract important facts, tasks and deadlines.
+- Enable semantic search and contextual information retrieval.
+- Generate context-aware responses using LLMs.
+- Identify upcoming deadlines and pending tasks.
+- Assist users through intelligent reminders and AI agents.
+- Perform authorized actions with user approval.
+- Maintain information privacy and security.
 
-Phase 1: Backend Foundation
+## Current Features
 
-- [x] Development environment setup
-- [x] Project scaffolding
-- [x] Virtual environment configuration
-- [x] FastAPI backend initialization
-- [x] Basic API endpoints
-- [ ] Database integration
-- [ ] Data ingestion pipeline
-- [ ] Machine learning pipeline
-- [ ] LLM integration
-- [ ] Semantic memory and RAG
-- [ ] AI agent development
-- [ ] Frontend development
-- [ ] Deployment
+### Backend Engineering
 
-## Running the Backend
+- RESTful API using FastAPI.
+- Modular and maintainable backend architecture.
+- Pydantic request and response validation.
+- Complete CRUD operations.
+- Path and query parameter validation.
+- Custom exception handling.
+- Appropriate HTTP status codes.
+- Dependency injection.
+- Automatic interactive API documentation.
 
-Create a virtual environment:
+### Database Engineering
 
-```powershell
-py -3.11 -m venv .venv
-```
+- Persistent PostgreSQL storage using Supabase.
+- SQLAlchemy Object Relational Mapping (ORM).
+- Automatic database-generated primary keys.
+- Database-level integrity constraints.
+- Transaction management with commit and rollback.
+- Database connection pooling.
+- Independent database sessions for each request.
+- Row Level Security enabled.
+- UTC creation and modification timestamps.
 
-Activate the virtual environment:
+### Information Management
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+- Manual information ingestion.
+- Information retrieval using unique IDs.
+- Source-based information filtering.
+- Full and partial information updates.
+- Permanent information deletion.
+- SHA-256 based exact duplicate detection.
+- Database-level uniqueness enforcement.
+- Preservation of timestamps for unchanged information.
 
-Install dependencies:
+## System Architecture
 
-```powershell
-python -m pip install -r backend/requirements.txt
-```
+### Current Architecture
 
-Start the backend:
+    Client / Swagger UI
+            |
+            v
+    FastAPI API Layer
+            |
+            v
+    Pydantic Validation
+            |
+            v
+    Service Layer
+            |
+            v
+    SQLAlchemy ORM
+            |
+            v
+    Psycopg Database Driver
+            |
+            v
+    Supabase PostgreSQL Database
 
-```powershell
-python -m uvicorn backend.app.main:app
-```
+### Planned AI Architecture
 
-## Available Endpoints
+    Information Sources
+    (Emails, Notes, Documents, Calendar)
+            |
+            v
+    Information Ingestion Pipeline
+            |
+            v
+    Data Cleaning and Preprocessing
+            |
+            v
+    ML-Based Information Classification
+            |
+            v
+    LLM-Based Information Extraction
+            |
+            v
+    Structured and Vector Storage
+            |
+            v
+    Semantic Search and RAG
+            |
+            v
+    AI Agent and Action Management
+            |
+            v
+    User Dashboard and Notifications
+
+## Technology Stack
+
+### Currently Implemented
+
+| Technology | Purpose |
+|------------|---------|
+| Python 3.11 | Backend programming |
+| FastAPI | REST API development |
+| Uvicorn | ASGI application server |
+| Pydantic | Data validation |
+| PostgreSQL | Relational database |
+| Supabase | Cloud database hosting |
+| SQLAlchemy | Object Relational Mapping |
+| Psycopg | PostgreSQL database driver |
+| python-dotenv | Environment configuration |
+| hashlib | SHA-256 hashing |
+| Git | Version control |
+
+### Planned Technologies
+
+| Technology | Purpose |
+|------------|---------|
+| Pandas | Data processing |
+| NumPy | Numerical operations |
+| Scikit-learn | Machine learning |
+| TF-IDF | Text feature extraction |
+| Gemini API | Generative AI and LLM integration |
+| pgvector | Vector storage and similarity search |
+| LangGraph | AI agent orchestration |
+| Microsoft Graph API | Outlook and calendar integration |
+| OAuth 2.0 | Authorized external integrations |
+| React | Frontend development |
+| Vite | Frontend build tooling |
+| Pytest | Automated testing |
+| Alembic | Database migrations |
+| Docker | Containerization |
+| GitHub Actions | CI/CD automation |
+
+## Project Structure
+
+    MEMORA/
+    |
+    |-- backend/
+    |   |-- __init__.py
+    |   |-- init_db.py
+    |   |-- requirements.txt
+    |   |
+    |   |-- app/
+    |   |   |-- __init__.py
+    |   |   |-- main.py
+    |   |   |-- database.py
+    |   |   |-- exceptions.py
+    |   |   |
+    |   |   |-- api/
+    |   |   |   |-- __init__.py
+    |   |   |   |-- notes.py
+    |   |   |
+    |   |   |-- models/
+    |   |   |   |-- __init__.py
+    |   |   |   |-- information.py
+    |   |   |
+    |   |   |-- schemas/
+    |   |   |   |-- __init__.py
+    |   |   |   |-- information.py
+    |   |   |
+    |   |   |-- services/
+    |   |   |   |-- __init__.py
+    |   |   |   |-- note_service.py
+    |   |   |
+    |   |   |-- utils/
+    |   |       |-- __init__.py
+    |   |       |-- hashing.py
+    |   |
+    |   |-- tests/
+    |
+    |-- frontend/
+    |-- data/
+    |-- docs/
+    |-- .env
+    |-- .env.example
+    |-- .gitignore
+    |-- README.md
+    |-- LEARNING.md
+
+## Database Schema
+
+### Information Table
+
+| Column | Data Type | Description |
+|--------|-----------|-------------|
+| note_id | BIGINT | Auto-generated primary key |
+| title | VARCHAR(200) | Information title |
+| content | TEXT | Raw textual information |
+| source | VARCHAR(20) | Information source |
+| content_hash | VARCHAR(64) | Unique SHA-256 hash |
+| created_at | TIMESTAMPTZ | Record creation timestamp |
+| updated_at | TIMESTAMPTZ | Last modification timestamp |
+
+### Database Constraints
+
+- Primary key constraint on note_id.
+- Unique constraint on content_hash.
+- NOT NULL constraints on required columns.
+- CHECK constraints for supported information sources.
+- CHECK constraints for title and content lengths.
+- Automatic identity-based ID generation.
+
+### Supported Information Sources
+
+- note
+- email
+- document
+- calendar
+
+Currently, these sources can be supplied through manual ingestion.
+Automated email, document and calendar integrations are planned.
+
+## API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | / | Welcome endpoint |
-| GET | /health | Basic health check |
-| GET | /docs | Interactive API documentation |
+| GET | / | Application information |
+| GET | /health | Application health check |
+| POST | /ingest | Create new information |
+| GET | /notes | List and filter information |
+| GET | /notes/{note_id} | Retrieve specific information |
+| PUT | /notes/{note_id} | Replace existing information |
+| PATCH | /notes/{note_id} | Partially update information |
+| DELETE | /notes/{note_id} | Delete information |
+
+## HTTP Status Codes
+
+| Status Code | Meaning |
+|-------------|---------|
+| 200 | Successful retrieval or update |
+| 201 | Information created successfully |
+| 204 | Information deleted successfully |
+| 404 | Information not found |
+| 409 | Duplicate information conflict |
+| 422 | Request validation error |
+| 500 | Internal server error |
+
+## Duplicate Detection
+
+MEMORA uses SHA-256 hashing to identify exact duplicate information.
+
+The duplicate detection process includes:
+
+1. Validate and normalize incoming information.
+2. Extract the title, content and source.
+3. Serialize the selected fields deterministically.
+4. Generate a SHA-256 hash.
+5. Store the hash alongside the information.
+6. Enforce uniqueness through PostgreSQL.
+7. Return HTTP 409 when duplicate information is detected.
+
+Timestamps and record IDs are excluded from hash generation.
+
+This ensures that submitting identical normalized information at
+different times does not create duplicate records.
+
+The current implementation detects exact duplicates rather than
+semantically similar information.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.11
+- Git
+- Supabase PostgreSQL database
+- A terminal or command prompt
+
+### 1. Open the project directory
+
+    cd MEMORA
+
+### 2. Create a virtual environment
+
+Windows:
+
+    py -3.11 -m venv .venv
+
+Linux or macOS:
+
+    python3.11 -m venv .venv
+
+### 3. Activate the virtual environment
+
+Windows PowerShell:
+
+    .\.venv\Scripts\Activate.ps1
+
+Linux or macOS:
+
+    source .venv/bin/activate
+
+### 4. Install dependencies
+
+    python -m pip install -r backend/requirements.txt
+
+### 5. Configure environment variables
+
+Create a .env file in the project root.
+
+Add the PostgreSQL connection string:
+
+    DATABASE_URL="postgresql+psycopg://USERNAME:PASSWORD@HOST:5432/postgres?sslmode=require"
+
+Replace the placeholders with your own database credentials.
+
+For Supabase, use the appropriate connection string from the
+project dashboard. URL-encode special characters in the password
+when necessary.
+
+Never commit the .env file to version control.
+
+### 6. Initialize the database
+
+    python -m backend.init_db
+
+Expected output:
+
+    Database tables created successfully
+
+### 7. Start the backend server
+
+    python -m uvicorn backend.app.main:app --reload
+
+The application will be available at:
+
+http://127.0.0.1:8000
+
+## API Documentation
+
+FastAPI automatically generates interactive API documentation.
+
+- Swagger UI: http://127.0.0.1:8000/docs
+- ReDoc: http://127.0.0.1:8000/redoc
+- OpenAPI specification: http://127.0.0.1:8000/openapi.json
+
+## Example API Usage
+
+### Create Information
+
+POST /ingest
+
+    {
+        "title": "Technical Interview",
+        "content": "Prepare machine learning concepts.",
+        "source": "note"
+    }
+
+### Example Response
+
+    {
+        "note_id": 1,
+        "data": {
+            "title": "Technical Interview",
+            "content": "Prepare machine learning concepts.",
+            "source": "note",
+            "created_at": "2026-12-03T10:00:00Z",
+            "updated_at": "2026-12-03T10:00:00Z"
+        },
+        "message": "Information stored successfully"
+    }
+
+The ID and timestamps above are illustrative.
+
+### Retrieve Information
+
+    GET /notes/1
+
+### Filter Information
+
+    GET /notes?source=email&limit=10
+
+### Replace Information
+
+PUT /notes/1
+
+    {
+        "title": "Updated Interview",
+        "content": "Prepare Python and machine learning.",
+        "source": "note"
+    }
+
+### Partially Update Information
+
+PATCH /notes/1
+
+    {
+        "title": "AI/ML Technical Interview"
+    }
+
+### Delete Information
+
+    DELETE /notes/1
+
+## Testing
+
+The following operations have been manually tested:
+
+- Information creation.
+- Information retrieval.
+- Source-based filtering.
+- Duplicate detection.
+- Full information replacement.
+- Partial information updates.
+- Timestamp preservation.
+- Information deletion.
+- Database persistence after server restart.
+- Invalid request handling.
+- Nonexistent record handling.
+- Transaction rollback during duplicate conflicts.
+
+Automated unit and integration testing using Pytest is planned.
+
+## Security and Privacy
+
+MEMORA follows a privacy-conscious development approach.
+
+Current security measures include:
+
+- Environment-based credential management.
+- Exclusion of credentials from version control.
+- Encrypted database connections using SSL.
+- Request validation.
+- Database integrity constraints.
+- Row Level Security enabled on the information table.
+- SQLAlchemy parameterized query construction.
+- Transaction rollback during failed operations.
+
+Planned security improvements include:
+
+- User authentication and authorization.
+- User-specific information isolation.
+- OAuth-based external integrations.
+- Least-privilege database access.
+- API rate limiting.
+- Audit logging.
+- Stronger database certificate verification.
+- Explicit user approval for external actions.
+
+The current application is a single-user development prototype.
+It should only be used with synthetic or non-sensitive information
+until authentication and authorization are implemented.
+
+## Development Roadmap
+
+### Phase 1 — Backend and Data Engineering
+
+- [x] Development environment setup
+- [x] Git initialization
+- [x] FastAPI backend
+- [x] Modular architecture
+- [x] Request and response validation
+- [x] CRUD operations
+- [x] SHA-256 duplicate detection
+- [x] PostgreSQL integration
+- [x] SQLAlchemy ORM
+- [x] Database session management
+- [x] Persistent information storage
+- [x] Manual integration testing
+- [ ] Automated testing
+- [ ] Application logging
+- [ ] Database migrations
+- [ ] Information ingestion pipelines
+- [ ] Document processing
+
+### Phase 2 — Machine Learning and NLP
+
+- [ ] Dataset preparation
+- [ ] Text preprocessing
+- [ ] Feature engineering
+- [ ] TF-IDF vectorization
+- [ ] Information classification
+- [ ] Logistic Regression
+- [ ] Naive Bayes
+- [ ] Model evaluation
+- [ ] Model comparison
+- [ ] ML pipeline integration
+
+### Phase 3 — Generative AI and Intelligent Memory
+
+- [ ] LLM integration
+- [ ] Prompt engineering
+- [ ] Structured information extraction
+- [ ] Text embeddings
+- [ ] Vector database integration
+- [ ] Semantic similarity search
+- [ ] Retrieval-Augmented Generation (RAG)
+- [ ] Context-aware question answering
+- [ ] Task and deadline extraction
+- [ ] AI agent development
+- [ ] Tool calling and action approval
+
+### Phase 4 — Integrations and Deployment
+
+- [ ] Microsoft Graph API integration
+- [ ] Outlook email ingestion
+- [ ] Calendar integration
+- [ ] User authentication
+- [ ] Intelligent reminders
+- [ ] React frontend
+- [ ] Interactive user dashboard
+- [ ] Background task processing
+- [ ] Docker containerization
+- [ ] CI/CD pipeline
+- [ ] Application monitoring
+- [ ] Cloud deployment
+
+## Current Limitations
+
+- Single-user development prototype.
+- Manual information ingestion only.
+- No authentication or user-level authorization.
+- No machine learning models integrated yet.
+- No LLM or vector search integration yet.
+- Exact duplicate detection only.
+- No automated testing framework yet.
+- No concurrent update protection.
+- Hard deletion without recovery.
+- No frontend application yet.
+
+## Learning Objectives
+
+MEMORA is being developed as an end-to-end engineering project
+to gain practical experience in:
+
+- Python software engineering
+- Backend development
+- REST API design
+- Database engineering
+- Data engineering
+- Machine learning
+- Natural language processing
+- Generative AI
+- Retrieval-Augmented Generation
+- Agentic AI
+- System design
+- MLOps and LLMOps
+- Cloud deployment
+
+Detailed learning notes and implementation milestones are
+maintained in LEARNING.md.
 
 ## Project Status
 
-Under active development.
+**Active Development**
+
+Current milestone: Persistent backend and database engineering.
+
+The core information management API has been implemented and
+integrated with PostgreSQL.
+
+Next milestone: Backend reliability, automated testing and
+information ingestion pipelines.
+
+## Author
+
+**Suvani Kapila**
+
+B.E. Computer Science and Engineering (Artificial Intelligence
+and Machine Learning)
+
+Chandigarh University
+
+GitHub: https://github.com/suvanikapila
