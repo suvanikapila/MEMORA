@@ -229,3 +229,36 @@ Model-specific preprocessing should be performed separately.
 ### Next Milestone
 
 Natural Language Processing and Machine Learning.
+## Day 4 — Machine Learning and NLP Foundations
+
+### Concepts Learned
+- Supervised and multiclass classification
+- Dataset preparation and exploratory data analysis
+- Class balance and shortcut learning
+- Stratified train-test splitting
+- Data leakage and reproducibility
+- Tokenization and n-grams
+- Bag of Words and TF-IDF
+- Sparse matrices and L2 normalization
+- Bayes theorem and Laplace smoothing
+- Logistic Regression, sigmoid and softmax
+- Cross-entropy loss and gradient descent
+- L1 and L2 regularization
+- Scikit-learn pipelines
+- Cross-validation and baseline models
+- Accuracy, precision, recall and F1-score
+- Confusion matrix and error analysis
+
+### Practical Achievements
+- Created a labelled classification dataset
+- Implemented text vectorization
+- Compared five ML configurations
+- Selected the best model using macro-F1
+- Prepared evaluation and interpretability scripts
+
+### Key Observations
+- TF-IDF improved Logistic Regression performance.
+- Naive Bayes performed competitively.
+- Unknown words can produce meaningless predictions.
+- Correct predictions do not guarantee high confidence.
+- Small datasets can produce unstable evaluation results.

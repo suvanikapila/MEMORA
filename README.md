@@ -640,3 +640,37 @@ GitHub: https://github.com/suvanikapila
 - Email verification and password recovery are pending.
 - Production security hardening is pending.
 - AI-based information understanding is not yet implemented.
+## Machine Learning — Initial Classification
+
+MEMORA uses supervised multiclass text classification
+to categorize incoming information.
+
+### Dataset
+- 120 synthetic labelled samples
+- 6 balanced categories
+- 80:20 stratified train-test split
+- 4-fold stratified cross-validation
+
+### Models Evaluated
+- Dummy Classifier
+- Multinomial Naive Bayes
+- Logistic Regression
+
+### Feature Representation
+- Bag of Words
+- TF-IDF
+- Unigrams and bigrams
+
+### Initial Results
+- Selected model: TF-IDF + Logistic Regression
+- Cross-validation accuracy: 71.88%
+- Cross-validation macro-F1: 68.87%
+- Baseline accuracy: 16.67%
+
+### Current Limitations
+- Small synthetic training dataset
+- Low predicted class probabilities
+- Limited contextual understanding
+- Out-of-vocabulary words
+- Single-label classification
+- Real-world generalization not yet established

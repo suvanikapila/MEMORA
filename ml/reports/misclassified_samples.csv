@@ -1,0 +1,7 @@
+text,actual_category,predicted_category,max_probability,correct
+Viva preparation Study dependency parsing and feature structures.,academic,personal,0.21044007479624285,False
+Offer letter Review the employment terms and joining date.,career,finance,0.2204341257817951,False
+Research paper Complete the literature review for crop classification.,academic,career,0.18644673136757847,False
+Insurance premium Renew the insurance policy before expiration.,finance,academic,0.18834194223440381,False
+Doctor appointment Attend the scheduled health checkup.,personal,meeting,0.26845563403410555,False
+Project evaluation Prepare the academic project presentation.,academic,career,0.19152407593417164,False

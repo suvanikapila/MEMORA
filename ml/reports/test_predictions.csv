@@ -1,0 +1,25 @@
+text,actual_category,predicted_category,max_probability,correct
+Transport notice Bus routes have been temporarily changed.,general,general,0.28345246005989205,True
+Product review Present product updates to stakeholders.,meeting,meeting,0.18481742120375833,True
+General information The facility remains closed on public holidays.,general,general,0.24819690589528473,True
+Reading list Finish reading the novel this weekend.,personal,personal,0.21108977348849994,True
+Tax documents Collect receipts for income tax filing.,finance,finance,0.1990345575281092,True
+Viva preparation Study dependency parsing and feature structures.,academic,personal,0.21044007479624285,False
+Offer letter Review the employment terms and joining date.,career,finance,0.2204341257817951,False
+Research paper Complete the literature review for crop classification.,academic,career,0.18644673136757847,False
+Refund status The refund has been credited to your bank account.,finance,finance,0.23060241362134967,True
+Public holiday Government offices will remain closed tomorrow.,general,general,0.19723580662121115,True
+"Grocery shopping Buy vegetables, milk and household supplies.",personal,personal,0.27055288362861807,True
+Hair appointment Visit the salon on Friday evening.,personal,personal,0.20074159325382376,True
+Interview preparation Revise Python and SQL for the technical interview.,career,career,0.21622882641282093,True
+Referral request Request an employee referral for the open position.,career,career,0.1973702746152106,True
+Team discussion Discuss project progress with the team at 3 PM.,meeting,meeting,0.3800602742843909,True
+Software update A new version of the application is available.,general,general,0.2683411279230046,True
+Discussion notes Summarize decisions from today's conversation.,meeting,meeting,0.25303275162434596,True
+Fee receipt The payment receipt contains the transaction reference.,finance,finance,0.254966241953255,True
+Class schedule Attend the operating systems lecture.,academic,academic,0.22139277740625532,True
+Joining formalities Submit employment verification documents.,career,career,0.1981487189137199,True
+Insurance premium Renew the insurance policy before expiration.,finance,academic,0.18834194223440381,False
+Doctor appointment Attend the scheduled health checkup.,personal,meeting,0.26845563403410555,False
+Project evaluation Prepare the academic project presentation.,academic,career,0.19152407593417164,False
+Weekly sync Review completed tasks and upcoming milestones.,meeting,meeting,0.20853355845005955,True
