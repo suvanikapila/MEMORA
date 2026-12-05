@@ -598,3 +598,45 @@ and Machine Learning)
 Chandigarh University
 
 GitHub: https://github.com/suvanikapila
+
+## Backend Milestone — v0.4.0
+
+### Authentication and Security
+- User registration and login
+- Argon2 password hashing
+- JWT-based authentication
+- Protected API endpoints
+- User-specific data ownership
+- User-specific duplicate detection
+
+### Database Management
+- PostgreSQL hosted on Supabase
+- SQLAlchemy ORM
+- Alembic database migrations
+- Foreign key relationships
+- Composite unique constraints
+- Database indexing
+
+### Document Ingestion
+- PDF and TXT file uploads
+- Text extraction using pypdf
+- Unicode normalization
+- Regex-based text cleaning
+- ETL pipeline
+- File size and content validation
+- Duplicate document detection
+
+### Reliability
+- Automated testing using Pytest
+- Mock database sessions
+- API, authentication and authorization tests
+- Rotating application logs
+- Request duration monitoring
+
+### Current Limitations
+- Scanned PDFs requiring OCR are not supported.
+- Maximum file size is 5 MB.
+- Maximum extracted content is 20,000 characters.
+- Email verification and password recovery are pending.
+- Production security hardening is pending.
+- AI-based information understanding is not yet implemented.

@@ -13,6 +13,8 @@ from fastapi import (
 from sqlalchemy.orm import Session
 
 from backend.app.database import get_db
+from backend.app.models.user import User
+from backend.app.dependencies.auth import get_current_user
 from backend.app.exceptions import DuplicateNoteError
 
 from backend.app.schemas.information import (
@@ -36,8 +38,6 @@ from backend.app.services.note_service import (
 router = APIRouter(tags=["Information"])
 
 
-
-
 @router.post(
     "/ingest",
     status_code=201,
@@ -45,13 +45,20 @@ router = APIRouter(tags=["Information"])
 )
 def ingest_information(
     info: InformationInput,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
 
     try:
-        result = create_note(db, info.model_dump())
+
+        result = create_note(
+            db,
+            info.model_dump(),
+            current_user.user_id
+        )
 
     except DuplicateNoteError as error:
+
         raise HTTPException(
             status_code=409,
             detail=str(error)
@@ -63,28 +70,30 @@ def ingest_information(
     }
 
 
-
-
 @router.get(
     "/notes/{note_id}",
     response_model=InformationResponse
 )
 def get_note(
     note_id: int = Path(gt=0),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
 
-    result = retrieve_note(db, note_id)
+    result = retrieve_note(
+        db,
+        note_id,
+        current_user.user_id
+    )
 
     if result is None:
+
         raise HTTPException(
             status_code=404,
             detail="Note not found"
         )
 
     return result
-
-
 
 
 @router.get(
@@ -96,22 +105,24 @@ def get_notes(
         "note", "email", "document", "calendar"
     ] | None = None,
 
-    limit: int = Query(
-        default=10,
-        ge=1,
-        le=100
-    ),
+    limit: int = Query(default=10, ge=1, le=100),
 
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+
+    current_user: User = Depends(get_current_user)
 ):
 
-    results = list_notes(db, source, limit)
+    results = list_notes(
+        db,
+        current_user.user_id,
+        source,
+        limit
+    )
 
     return {
         "count": len(results),
         "data": results
     }
-
 
 
 @router.put(
@@ -121,33 +132,34 @@ def get_notes(
 def update_note(
     info: InformationInput,
     note_id: int = Path(gt=0),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
 
     try:
+
         result = replace_note(
             db,
             note_id,
-            info.model_dump()
+            info.model_dump(),
+            current_user.user_id
         )
 
     except DuplicateNoteError as error:
+
         raise HTTPException(
             status_code=409,
             detail=str(error)
         ) from error
 
     if result is None:
+
         raise HTTPException(
             status_code=404,
             detail="Note not found"
         )
 
     return result
-
-
-
-
 
 
 @router.patch(
@@ -157,23 +169,28 @@ def update_note(
 def partially_update_note(
     info: InformationUpdate,
     note_id: int = Path(gt=0),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
 
     try:
+
         result = patch_note(
             db,
             note_id,
-            info.model_dump(exclude_unset=True)
+            info.model_dump(exclude_unset=True),
+            current_user.user_id
         )
 
     except DuplicateNoteError as error:
+
         raise HTTPException(
             status_code=409,
             detail=str(error)
         ) from error
 
     if result is None:
+
         raise HTTPException(
             status_code=404,
             detail="Note not found"
@@ -182,25 +199,27 @@ def partially_update_note(
     return result
 
 
-
-
-
 @router.delete(
     "/notes/{note_id}",
     status_code=204
 )
 def remove_note(
     note_id: int = Path(gt=0),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
 
-    deleted = delete_note(db, note_id)
+    deleted = delete_note(
+        db,
+        note_id,
+        current_user.user_id
+    )
 
     if not deleted:
+
         raise HTTPException(
             status_code=404,
             detail="Note not found"
         )
 
     return Response(status_code=204)
-

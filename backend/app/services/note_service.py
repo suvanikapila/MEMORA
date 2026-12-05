@@ -1,6 +1,4 @@
 
-from datetime import datetime, timezone
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
@@ -9,63 +7,6 @@ from backend.app.models.information import Information
 from backend.app.utils.hashing import generate_content_hash
 from backend.app.exceptions import DuplicateNoteError
 
-
-# ---------------- TIME UTILITY ----------------
-
-def get_current_time() -> datetime:
-    return datetime.now(timezone.utc)
-
-
-# ---------------- TEMPORARY STORAGE ----------------
-# Will be removed after complete database migration
-
-sample_notes = {
-    1: {
-        "title": "Technical Interview",
-        "content": "Prepare ML concepts",
-        "source": "note"
-    },
-    2: {
-        "title": "Project Deadline",
-        "content": "Submit project by Friday",
-        "source": "email"
-    },
-    3: {
-        "title": "Team Meeting",
-        "content": "Meeting at 11 AM",
-        "source": "calendar"
-    }
-}
-
-for note in sample_notes.values():
-    now = get_current_time()
-    note["created_at"] = now
-    note["updated_at"] = now
-
-
-hash_index = {}
-
-for note_id, note in sample_notes.items():
-    content_hash = generate_content_hash(note)
-    hash_index[content_hash] = note_id
-
-
-# ---------------- DUPLICATE CHECK ----------------
-
-def check_duplicate(
-    content_hash: str,
-    current_note_id: int
-) -> None:
-
-    existing_id = hash_index.get(content_hash)
-
-    if existing_id is not None and existing_id != current_note_id:
-        raise DuplicateNoteError(
-            "Information already exists"
-        )
-
-
-# ---------------- SERIALIZATION ----------------
 
 def serialize_note(note: Information) -> dict:
 
@@ -78,33 +19,63 @@ def serialize_note(note: Information) -> dict:
     }
 
 
-# ---------------- CREATE (POST) ----------------
-# PostgreSQL
+def find_owned_note(
+    db: Session,
+    note_id: int,
+    user_id: int
+) -> Information | None:
 
-def create_note(db: Session, data: dict) -> dict:
-
-    content_hash = generate_content_hash(data)
-
-    note = Information(
-        title=data["title"],
-        content=data["content"],
-        source=data["source"],
-        content_hash=content_hash
+    statement = select(Information).where(
+        Information.note_id == note_id,
+        Information.user_id == user_id
     )
 
+    return db.scalar(statement)
+
+
+def commit_changes(db: Session):
+
     try:
-        db.add(note)
+
         db.commit()
 
     except IntegrityError as error:
+
         db.rollback()
 
-        if error.orig.diag.constraint_name == "information_content_hash_key":
+        if (
+            getattr(error.orig.diag, "constraint_name", None)
+            == "uq_user_content_hash"
+        ):
             raise DuplicateNoteError(
                 "Information already exists"
             ) from error
 
         raise
+
+    except Exception:
+
+        db.rollback()
+        raise
+
+
+def create_note(
+    db: Session,
+    data: dict,
+    user_id: int
+) -> dict:
+
+    note = Information(
+        user_id=user_id,
+        title=data["title"],
+        content=data["content"],
+        source=data["source"],
+        content_hash=generate_content_hash(data)
+    )
+
+    db.add(note)
+
+    commit_changes(db)
 
     db.refresh(note)
 
@@ -114,15 +85,13 @@ def create_note(db: Session, data: dict) -> dict:
     }
 
 
-# ---------------- RETRIEVE (GET) ----------------
-# PostgreSQL
-
 def retrieve_note(
     db: Session,
-    note_id: int
+    note_id: int,
+    user_id: int
 ) -> dict | None:
 
-    note = db.get(Information, note_id)
+    note = find_owned_note(db, note_id, user_id)
 
     if note is None:
         return None
@@ -133,18 +102,19 @@ def retrieve_note(
     }
 
 
-# ---------------- LIST (GET) ----------------
-# PostgreSQL
-
 def list_notes(
     db: Session,
+    user_id: int,
     source: str | None = None,
     limit: int = 10
 ) -> list:
 
-    statement = select(Information)
+    statement = select(Information).where(
+        Information.user_id == user_id
+    )
 
     if source is not None:
+
         statement = statement.where(
             Information.source == source
         )
@@ -164,16 +134,14 @@ def list_notes(
     ]
 
 
-
-
-
 def replace_note(
     db: Session,
     note_id: int,
-    data: dict
+    data: dict,
+    user_id: int
 ) -> dict | None:
 
-    note = db.get(Information, note_id)
+    note = find_owned_note(db, note_id, user_id)
 
     if note is None:
         return None
@@ -187,18 +155,7 @@ def replace_note(
         note.source = data["source"]
         note.content_hash = new_hash
 
-        try:
-            db.commit()
-
-        except IntegrityError as error:
-            db.rollback()
-
-            if error.orig.diag.constraint_name == "information_content_hash_key":
-                raise DuplicateNoteError(
-                    "Information already exists"
-                ) from error
-
-            raise
+        commit_changes(db)
 
         db.refresh(note)
 
@@ -208,17 +165,14 @@ def replace_note(
     }
 
 
-
-
-
-
 def patch_note(
     db: Session,
     note_id: int,
-    data: dict
+    data: dict,
+    user_id: int
 ) -> dict | None:
 
-    note = db.get(Information, note_id)
+    note = find_owned_note(db, note_id, user_id)
 
     if note is None:
         return None
@@ -237,28 +191,24 @@ def patch_note(
     return replace_note(
         db,
         note_id,
-        updated_data
+        updated_data,
+        user_id
     )
-
 
 
 def delete_note(
     db: Session,
-    note_id: int
+    note_id: int,
+    user_id: int
 ) -> bool:
 
-    note = db.get(Information, note_id)
+    note = find_owned_note(db, note_id, user_id)
 
     if note is None:
         return False
 
-    try:
-        db.delete(note)
-        db.commit()
+    db.delete(note)
 
-    except Exception:
-        db.rollback()
-        raise
+    commit_changes(db)
 
     return True
-

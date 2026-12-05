@@ -1,0 +1,4 @@
+﻿Company: Microsoft
+Application Deadline: 15 December 2026
+Required Skills: Python, SQL, Machine Learning
+Task: Prepare resume and submit application.

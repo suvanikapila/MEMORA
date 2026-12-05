@@ -1,12 +1,12 @@
 
-from datetime import datetime
-
 from sqlalchemy import (
     BigInteger,
     String,
     Text,
     DateTime,
     Identity,
+    ForeignKey,
+    UniqueConstraint,
     CheckConstraint,
     func
 )
@@ -20,10 +20,44 @@ class Information(Base):
 
     __tablename__ = "information"
 
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "content_hash",
+            name="uq_user_content_hash"
+        ),
+
+        CheckConstraint(
+            "char_length(trim(title)) > 0",
+            name="ck_information_title_not_empty"
+        ),
+
+        CheckConstraint(
+            "char_length(trim(content)) > 0",
+            name="ck_information_content_not_empty"
+        ),
+
+        CheckConstraint(
+            "source IN ('note', 'email', 'document', 'calendar')",
+            name="ck_information_source"
+        ),
+    )
+
     note_id: Mapped[int] = mapped_column(
         BigInteger,
         Identity(always=True),
         primary_key=True
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        BigInteger,
+        ForeignKey(
+            "users.user_id",
+            ondelete="CASCADE",
+            name="fk_information_user"
+        ),
+        nullable=False,
+        index=True
     )
 
     title: Mapped[str] = mapped_column(
@@ -43,34 +77,18 @@ class Information(Base):
 
     content_hash: Mapped[str] = mapped_column(
         String(64),
-        unique=True,
         nullable=False
     )
 
-    created_at: Mapped[datetime] = mapped_column(
+    created_at = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False
     )
 
-    updated_at: Mapped[datetime] = mapped_column(
+    updated_at = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         onupdate=func.now(),
         nullable=False
-    )
-
-    __table_args__ = (
-        CheckConstraint(
-            "source IN ('note', 'email', 'document', 'calendar')",
-            name="check_valid_source"
-        ),
-        CheckConstraint(
-            "char_length(trim(title)) BETWEEN 1 AND 200",
-            name="check_title_length"
-        ),
-        CheckConstraint(
-            "char_length(trim(content)) BETWEEN 1 AND 20000",
-            name="check_content_length"
-        ),
     )

@@ -174,3 +174,58 @@ Date: December 2-3, 2026
 MEMORA now supports persistent information storage,
 retrieval, filtering, updating and deletion through
 a modular REST API.
+
+## Day 3 — Backend Reliability, Security and ETL
+
+Date: 5 December 2026
+
+### Concepts Learned
+
+- Unit testing and integration testing
+- Pytest fixtures and mocking
+- Dependency overrides
+- Application logging and log rotation
+- Authentication vs authorization
+- Password hashing and salting
+- Argon2
+- JSON Web Tokens
+- JWT signature and expiration validation
+- Bearer token authentication
+- User-level data isolation
+- Database schema migrations
+- Alembic revision management
+- Foreign keys and cascade deletion
+- Composite unique constraints
+- Circular imports and debugging
+- ETL pipelines
+- Binary file handling
+- Multipart form data
+- UTF-8 encoding and decoding
+- Unicode normalization
+- Regular expressions
+- PDF text extraction vs OCR
+
+### Practical Achievements
+
+- Implemented user authentication.
+- Migrated the database to support user ownership.
+- Protected information endpoints.
+- Implemented PDF and TXT ingestion.
+- Created 75 automated tests.
+- Completed manual integration testing.
+
+### Important Lessons
+
+Database migrations and ORM models must remain synchronized.
+
+Authentication identifies the user, while authorization
+determines what that user is allowed to access.
+
+Mocked tests cannot replace real database integration tests.
+
+Stored text should preserve semantic meaning.
+Model-specific preprocessing should be performed separately.
+
+### Next Milestone
+
+Natural Language Processing and Machine Learning.
