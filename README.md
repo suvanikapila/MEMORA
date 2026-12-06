@@ -782,3 +782,176 @@ Advanced classification experiment:
 
 The serialized model is a development candidate and is not yet
 considered production-ready.
+## Advanced Machine Learning and Model Reliability
+
+MEMORA includes an advanced document classification pipeline
+with uncertainty handling and probability calibration.
+
+### Dataset Engineering
+
+- Expanded development dataset to 600 synthetic documents.
+- Six balanced document categories.
+- Held-out synthetic benchmark of 120 documents.
+- 16 unknown and ambiguous diagnostic inputs.
+- Group-based dataset organization to reduce data leakage.
+- Automated dataset quality and duplicate checks.
+- Preservation of previous dataset versions.
+
+### Unsupervised Learning
+
+- Principal Component Analysis (PCA).
+- Truncated Singular Value Decomposition (SVD).
+- K-Means clustering.
+- Hierarchical clustering.
+- DBSCAN.
+- Elbow method and silhouette analysis.
+- Internal and external clustering evaluation metrics.
+
+### Classification Pipeline
+
+- Logistic Regression.
+- Linear Support Vector Machine.
+- Multinomial Naive Bayes.
+- SVD-based classification.
+- Stratified group-aware cross-validation.
+- Model selection using Macro-F1.
+- Sigmoid probability calibration.
+- Out-of-fold probability estimation.
+
+### Model Reliability
+
+- Confidence threshold optimization.
+- Confidence margin analysis.
+- Unknown vocabulary detection.
+- Model abstention for uncertain predictions.
+- Coverage and selective accuracy analysis.
+- Multiclass ROC-AUC evaluation.
+- Brier Score, Log Loss and Expected Calibration Error.
+- Model serialization and inference smoke tests.
+
+### Model Artifacts
+
+The training pipeline generates:
+
+- memora_classifier.joblib
+- memora_classifier_metadata.json
+- Classification and clustering evaluation reports.
+- Confusion matrix and ROC curves.
+- Calibration and risk-coverage visualizations.
+
+### Current Limitations
+
+- Training and benchmark datasets are synthetic.
+- Generated documents contain related template variations.
+- Real-world generalization remains unverified.
+- Confidence calibration does not guarantee correctness.
+- Unknown input detection remains heuristic.
+- Backend integration and production monitoring are pending.
+- Experimental results require verification.
+
+### Reliability Roadmap
+
+- Real-world dataset validation with explicit consent.
+- Hybrid ML and LLM classification.
+- Evidence-based structured information extraction.
+- Grounded retrieval-augmented generation.
+- Secure OAuth integrations.
+- Persistent background processing and retries.
+- Human approval for consequential agent actions.
+- Model monitoring, feedback and versioning.
+- Automated end-to-end and security testing.
+
+## Day 6 - Advanced ML Evaluation and Reliability
+
+### Concepts Learned
+
+#### Unsupervised Learning
+- Supervised vs unsupervised learning.
+- K-Means and K-Means++.
+- Centroids, inertia and WCSS.
+- Elbow method and silhouette score.
+- Hierarchical clustering and linkage methods.
+- DBSCAN: core, border and noise points.
+- Gaussian Mixture Models.
+- Davies-Bouldin and Calinski-Harabasz scores.
+- Adjusted Rand Index and Normalized Mutual Information.
+
+#### Dimensionality Reduction
+- Curse of dimensionality.
+- Feature selection vs feature extraction.
+- PCA, covariance, eigenvalues and eigenvectors.
+- Explained variance ratio.
+- SVD and Truncated SVD.
+- Latent Semantic Analysis.
+- t-SNE and UMAP.
+- Dimensionality reduction inside ML pipelines.
+
+#### Dataset Engineering
+- Data-centric vs model-centric AI.
+- Data quality and augmentation.
+- Class imbalance and class weighting.
+- Oversampling, undersampling, SMOTE and ADASYN.
+- Hard negatives and ambiguous samples.
+- Annotation guidelines.
+- Dataset versioning.
+- Group-aware splitting and leakage prevention.
+
+#### Advanced Evaluation
+- ROC curve and AUC.
+- True Positive Rate and False Positive Rate.
+- Sensitivity and specificity.
+- Precision-Recall curve.
+- One-vs-Rest and One-vs-One evaluation.
+- Held-out benchmark evaluation.
+- Model selection bias and error analysis.
+
+#### Model Reliability
+- Decision scores vs probabilities.
+- Probability calibration.
+- Platt Scaling.
+- Isotonic Regression.
+- Temperature Scaling.
+- Reliability diagrams.
+- Brier Score and Expected Calibration Error.
+- Out-of-fold predictions.
+- Confidence thresholds and margins.
+- Model abstention.
+- Coverage, selective accuracy and selective risk.
+- Aleatoric and epistemic uncertainty.
+- Out-of-distribution detection.
+- Hybrid AI and model cascading.
+
+### Practical Implementation
+
+- Dataset V2 generation script.
+- Automated dataset quality checks.
+- PCA and Truncated SVD experiments.
+- Clustering algorithm comparison.
+- Group-aware classifier comparison.
+- Calibrated classification pipeline.
+- Confidence threshold selection.
+- Held-out benchmark evaluation pipeline.
+- Model serialization and metadata generation.
+- Inference smoke tests.
+
+### Key Takeaways
+
+- More data does not necessarily mean better data.
+- Related samples must remain in the same validation partition.
+- ROC-AUC measures ranking ability, not accuracy.
+- High confidence does not guarantee correctness.
+- Reliable AI systems should abstain when uncertain.
+- Synthetic evaluation cannot establish real-world reliability.
+- Deployment requires security, monitoring and failure recovery.
+
+### Next Milestone
+
+Day 7 - ML Backend Integration
+
+- Reusable inference service.
+- Persistent classification metadata.
+- Automatic document classification.
+- Graceful failure handling.
+- Model versioning.
+- User feedback and category correction.
+- Automated integration testing.

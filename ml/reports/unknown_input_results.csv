@@ -1,0 +1,17 @@
+content,challenge_type,category,confidence,margin,status,recognized_features,reason
+xyzqwertyblorp,nonsense,unknown,,,abstained,0,No recognized vocabulary
+zzzzqqqqxxxx,nonsense,unknown,,,abstained,0,No recognized vocabulary
+123456789,numeric,unknown,,,abstained,0,No recognized vocabulary
+!!! ??? ...,symbols,unknown,,,abstained,0,No recognized vocabulary
+def foo(x): return x ** 2,source_code,personal,0.7705146932015423,0.5709957499797698,classified,1,
+SELECT * FROM products WHERE id = 10,source_code,personal,0.7805892396339804,0.6778619747001896,classified,2,
+Bonjour tout le monde,unfamiliar_language,unknown,,,abstained,0,No recognized vocabulary
+"Guten Morgen, wie geht es Ihnen?",unfamiliar_language,unknown,,,abstained,0,No recognized vocabulary
+Please complete it soon.,insufficient_context,academic,0.663565835093762,0.427651426236186,classified,3,
+The thing we discussed is ready.,insufficient_context,finance,0.6172926693385483,0.46389902085022555,classified,2,
+"Yes, that works for me.",insufficient_context,unknown,0.43758758834867995,0.08543545490270771,abstained,1,Ambiguous category prediction
+Do not forget about tomorrow.,insufficient_context,general,0.7820097001473149,0.6365971801223452,classified,2,
+Pay the examination fee and prepare for the interview.,ambiguous,unknown,0.4457868045203451,0.11137598811660415,abstained,8,Ambiguous category prediction
+Attend the recruitment assessment and finish the assignment.,ambiguous,academic,0.6700416809879872,0.35793472631948803,classified,7,
+Discuss the household budget with the project team.,ambiguous,meeting,0.7119236584394161,0.44169828134806705,classified,7,
+Prepare the seminar report and purchase groceries.,ambiguous,personal,0.6443488121790162,0.30784099038901813,classified,6,

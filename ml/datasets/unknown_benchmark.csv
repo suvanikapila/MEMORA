@@ -1,0 +1,17 @@
+content,challenge_type
+xyzqwertyblorp,nonsense
+zzzzqqqqxxxx,nonsense
+123456789,numeric
+!!! ??? ...,symbols
+def foo(x): return x ** 2,source_code
+SELECT * FROM products WHERE id = 10,source_code
+Bonjour tout le monde,unfamiliar_language
+"Guten Morgen, wie geht es Ihnen?",unfamiliar_language
+Please complete it soon.,insufficient_context
+The thing we discussed is ready.,insufficient_context
+"Yes, that works for me.",insufficient_context
+Do not forget about tomorrow.,insufficient_context
+Pay the examination fee and prepare for the interview.,ambiguous
+Attend the recruitment assessment and finish the assignment.,ambiguous
+Discuss the household budget with the project team.,ambiguous
+Prepare the seminar report and purchase groceries.,ambiguous

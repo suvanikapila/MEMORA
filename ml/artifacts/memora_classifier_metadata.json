@@ -1,0 +1,41 @@
+{
+    "model_name": "Logistic Regression",
+    "model_version": "1.0.0",
+    "dataset_version": "v2",
+    "dataset_type": "synthetic",
+    "development_samples": 600,
+    "development_groups": 180,
+    "benchmark_samples": 120,
+    "benchmark_groups": 60,
+    "categories": [
+        "academic",
+        "career",
+        "finance",
+        "general",
+        "meeting",
+        "personal"
+    ],
+    "calibration_method": "sigmoid",
+    "confidence_threshold": 0.3,
+    "margin_threshold": 0.15,
+    "development_target_met": true,
+    "development_cv_macro_f1": 0.7620621884318157,
+    "benchmark_metrics": {
+        "accuracy": 0.7,
+        "macro_precision": 0.8170289855072465,
+        "macro_recall": 0.6999999999999998,
+        "macro_f1": 0.7107568059602943,
+        "weighted_f1": 0.7107568059602943,
+        "roc_auc_ovr_macro": 0.9458333333333333,
+        "macro_average_precision": 0.8474050190852234,
+        "log_loss": 0.9004848276338006,
+        "multiclass_brier_score": 0.41424399680841467,
+        "expected_calibration_error": 0.13053052259639816
+    },
+    "benchmark_coverage": 0.9,
+    "benchmark_selective_accuracy": 0.7592592592592593,
+    "challenge_abstention_rate": 0.5,
+    "held_out_synthetic_evaluation_completed": true,
+    "real_world_validation_completed": false,
+    "status": "prototype"
+}

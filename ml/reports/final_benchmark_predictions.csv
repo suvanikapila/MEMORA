@@ -1,0 +1,121 @@
+title,content,source,category,group_id,origin,prediction_category,prediction_confidence,prediction_margin,prediction_status,prediction_recognized_features,prediction_reason,forced_prediction,forced_correct
+Message,Your subscription renewal will be charged automatically.,email,finance,benchmark_finance_2,benchmark,finance,0.8294227076991717,0.7422679769685048,classified,6,,finance,True
+Saved information,Saved for reference: The remaining tuition fee balance is payable this month.,note,finance,benchmark_finance_3,benchmark,finance,0.7466238094953356,0.5824799741594343,classified,9,,finance,True
+Message,The laboratory instructor requested a corrected observation table.,email,academic,benchmark_academic_2,benchmark,academic,0.8147899216106017,0.6916165135691423,classified,3,,academic,True
+Saved information,Saved for reference: Please verify the beneficiary details before sending funds.,note,finance,benchmark_finance_7,benchmark,finance,0.7470593719435048,0.5645364148465918,classified,7,,finance,True
+Message,The talent acquisition team has confirmed the selection round.,email,career,benchmark_career_3,benchmark,career,0.679102508683743,0.4167476219172079,classified,6,,career,True
+Message,Please reserve the boardroom for tomorrow's coordination session.,email,meeting,benchmark_meeting_2,benchmark,meeting,0.6680994627211069,0.5000322985473064,classified,7,,meeting,True
+Saved information,Saved for reference: The agenda includes progress updates and open questions.,note,meeting,benchmark_meeting_6,benchmark,meeting,0.6481737568989356,0.4734423797596835,classified,9,,meeting,True
+Message,The seminar abstract must include three scholarly references.,email,academic,benchmark_academic_5,benchmark,academic,0.7146496422966129,0.588581449710816,classified,4,,academic,True
+Message,An amount of Rs 2400 was debited from your account.,email,finance,benchmark_finance_0,benchmark,finance,0.7753079320082795,0.6565661050183785,classified,9,,finance,True
+Saved information,Saved for reference: The public reading room will operate on revised hours.,note,general,benchmark_general_3,benchmark,general,0.8384723215120168,0.729736862576267,classified,9,,general,True
+Message,The thesis evaluation panel requested methodological revisions.,email,academic,benchmark_academic_9,benchmark,unknown,0.37566447733494385,0.019980926929883958,abstained,3,Ambiguous category prediction,career,False
+Message,The placement committee needs to agree on a common time.,email,meeting,benchmark_meeting_1,benchmark,career,0.6154450115242666,0.48617982151871897,classified,8,,career,False
+Saved information,Saved for reference: The seminar abstract must include three scholarly references.,note,academic,benchmark_academic_5,benchmark,academic,0.7072438534689403,0.5848106638961676,classified,5,,academic,True
+Message,The assessment centre will evaluate communication and reasoning.,email,career,benchmark_career_8,benchmark,career,0.6985310115592045,0.5545813463190215,classified,5,,career,True
+Saved information,Saved for reference: Send anniversary wishes to your relatives.,note,personal,benchmark_personal_4,benchmark,personal,0.5377364788702347,0.29451188403798406,classified,7,,personal,True
+Saved information,Saved for reference: The kitchen cupboard needs reorganizing.,note,personal,benchmark_personal_5,benchmark,personal,0.5602200499933894,0.2506461439037263,classified,4,,personal,True
+Saved information,Saved for reference: Internet connectivity may be intermittent this afternoon.,note,general,benchmark_general_4,benchmark,personal,0.5368161126717531,0.35615572227517023,classified,7,,personal,False
+Message,The lecturer uploaded the marking rubric for the term paper.,email,academic,benchmark_academic_0,benchmark,career,0.7486857721190685,0.6230884957660553,classified,3,,career,False
+Message,Send anniversary wishes to your relatives.,email,personal,benchmark_personal_4,benchmark,personal,0.45118564500248537,0.23716826049885015,classified,6,,personal,True
+Message,The municipal authority has issued a traffic diversion notice.,email,general,benchmark_general_2,benchmark,general,0.7949643677454982,0.6993831784138735,classified,6,,general,True
+Saved information,Saved for reference: Please reserve the boardroom for tomorrow's coordination session.,note,meeting,benchmark_meeting_2,benchmark,meeting,0.6486121782247288,0.4000604732550319,classified,7,,meeting,True
+Saved information,Saved for reference: Your subscription renewal will be charged automatically.,note,finance,benchmark_finance_2,benchmark,finance,0.8005730433972693,0.7115545518667837,classified,7,,finance,True
+Saved information,Saved for reference: Candidates should provide references before joining.,note,career,benchmark_career_5,benchmark,career,0.7957494057957731,0.6818244389717524,classified,4,,career,True
+Message,Share your availability so we can finalize the consultation.,email,meeting,benchmark_meeting_5,benchmark,meeting,0.8745390406357613,0.8142075624953315,classified,6,,meeting,True
+Message,The merchant has reversed the duplicate transaction.,email,finance,benchmark_finance_1,benchmark,finance,0.7100441154649645,0.5277812160816807,classified,4,,finance,True
+Message,Students should verify their examination registration details.,email,academic,benchmark_academic_6,benchmark,academic,0.6667325745790327,0.3690114273167054,classified,7,,academic,True
+Saved information,Saved for reference: The faculty has assigned a case study on distributed computing.,note,academic,benchmark_academic_7,benchmark,academic,0.6680912127731249,0.4510252344844998,classified,7,,academic,True
+Message,The service interruption has now been resolved.,email,general,benchmark_general_7,benchmark,general,0.8461448278598476,0.7621841616280279,classified,7,,general,True
+Message,Please circulate the invitation among all stakeholders.,email,meeting,benchmark_meeting_8,benchmark,unknown,0.34217302872886346,0.049806621392663286,abstained,4,Ambiguous category prediction,career,False
+Saved information,Saved for reference: The bicycle needs servicing before the trip.,note,personal,benchmark_personal_8,benchmark,personal,0.7138993263802094,0.4676793980426148,classified,5,,personal,True
+Message,Graduate applicants must complete the pre-employment questionnaire.,email,career,benchmark_career_2,benchmark,career,0.8297189548706804,0.6896975769997218,classified,6,,career,True
+Message,We need a fifteen-minute conversation before the demonstration.,email,meeting,benchmark_meeting_9,benchmark,career,0.6889318396802994,0.5505371732163413,classified,4,,career,False
+Message,The hiring manager requested examples of previous technical work.,email,career,benchmark_career_1,benchmark,career,0.9240327102044052,0.8807555049740201,classified,7,,career,True
+Message,The bicycle needs servicing before the trip.,email,personal,benchmark_personal_8,benchmark,personal,0.6484030937367361,0.4067780909816454,classified,4,,personal,True
+Message,The account statement contains an unexpected service charge.,email,finance,benchmark_finance_8,benchmark,finance,0.7573586770199286,0.5784650685599688,classified,6,,finance,True
+Message,The organization has published its annual activity bulletin.,email,general,benchmark_general_5,benchmark,career,0.582940691509664,0.26948813324661336,classified,9,,career,False
+Message,Candidates should provide references before joining.,email,career,benchmark_career_5,benchmark,career,0.7743643060599238,0.669866419408852,classified,3,,career,True
+Saved information,Saved for reference: The reimbursement for conference registration is approved.,note,finance,benchmark_finance_6,benchmark,meeting,0.5155874012811814,0.22909212752605407,classified,7,,meeting,False
+Message,The digital portal will undergo routine infrastructure upgrades.,email,general,benchmark_general_9,benchmark,personal,0.40684081679981654,0.1911385787606196,classified,5,,personal,False
+Saved information,Saved for reference: The university published the internal assessment marks.,note,academic,benchmark_academic_4,benchmark,academic,0.6757019829762896,0.3931743662588902,classified,7,,academic,True
+Saved information,Saved for reference: The employer has shared the compensation and joining details.,note,career,benchmark_career_6,benchmark,unknown,0.48398500756646734,0.00474631905235956,abstained,7,Ambiguous category prediction,personal,False
+Saved information,Saved for reference: Graduate applicants must complete the pre-employment questionnaire.,note,career,benchmark_career_2,benchmark,career,0.8522891382221477,0.7379020241730876,classified,7,,career,True
+Saved information,Saved for reference: Let us connect over video to resolve the pending decisions.,note,meeting,benchmark_meeting_4,benchmark,unknown,0.446559833699033,0.10876388068619913,abstained,9,Ambiguous category prediction,meeting,True
+Message,The organization is accepting applications for its analyst program.,email,career,benchmark_career_4,benchmark,career,0.9027984382069792,0.8577955061443885,classified,7,,career,True
+Message,Remember to bring the reusable shopping bag.,email,personal,benchmark_personal_9,benchmark,personal,0.8376510054694335,0.7492629175604327,classified,5,,personal,True
+Saved information,Saved for reference: The tailor has finished altering the jacket.,note,personal,benchmark_personal_2,benchmark,career,0.6488885656798021,0.5032703332495994,classified,4,,career,False
+Saved information,Saved for reference: The laboratory instructor requested a corrected observation table.,note,academic,benchmark_academic_2,benchmark,academic,0.8010798180750243,0.6755373236147265,classified,4,,academic,True
+Message,The kitchen cupboard needs reorganizing.,email,personal,benchmark_personal_5,benchmark,unknown,0.37315318905858896,0.0851190977050294,abstained,3,Ambiguous category prediction,career,False
+Message,Let us connect over video to resolve the pending decisions.,email,meeting,benchmark_meeting_4,benchmark,career,0.43207079122514713,0.1800730789363894,classified,8,,career,False
+Saved information,Saved for reference: Successful applicants will proceed to the final hiring stage.,note,career,benchmark_career_9,benchmark,career,0.6848242204538382,0.42514306670247903,classified,7,,career,True
+Saved information,Saved for reference: The invoice for interview-related transportation has been settled.,note,finance,benchmark_finance_4,benchmark,career,0.7580202093809563,0.5415106761298175,classified,8,,career,False
+Saved information,Saved for reference: A referral opportunity is available for entry-level developers.,note,career,benchmark_career_7,benchmark,career,0.6791029612976875,0.4713148227824095,classified,5,,career,True
+Message,Bring the completed engineering drawing sheets to class.,email,academic,benchmark_academic_8,benchmark,career,0.7963695776802668,0.7228092773473371,classified,4,,career,False
+Message,The participants have requested a different discussion slot.,email,meeting,benchmark_meeting_3,benchmark,meeting,0.8432530084722352,0.7875565824321118,classified,4,,meeting,True
+Message,A referral opportunity is available for entry-level developers.,email,career,benchmark_career_7,benchmark,career,0.7608985650144108,0.6532532533710402,classified,5,,career,True
+Saved information,Saved for reference: The help centre has updated its frequently asked questions.,note,general,benchmark_general_6,benchmark,unknown,0.521935236029925,0.07343038757409653,abstained,7,Ambiguous category prediction,career,False
+Saved information,Saved for reference: Read chapters four and five before the tutorial.,note,academic,benchmark_academic_3,benchmark,general,0.46712080367080583,0.23132750398512442,classified,8,,general,False
+Saved information,Saved for reference: The merchant has reversed the duplicate transaction.,note,finance,benchmark_finance_1,benchmark,finance,0.6294252377395115,0.386774564113615,classified,5,,finance,True
+Message,The agenda includes progress updates and open questions.,email,meeting,benchmark_meeting_6,benchmark,meeting,0.5167366218775549,0.26943487835287494,classified,8,,meeting,True
+Saved information,Saved for reference: The participants have requested a different discussion slot.,note,meeting,benchmark_meeting_3,benchmark,meeting,0.888094016695066,0.8464372886395563,classified,5,,meeting,True
+Saved information,Saved for reference: Pick up some fruit on the way back from college.,note,personal,benchmark_personal_1,benchmark,personal,0.8248503609332597,0.7090023453571686,classified,8,,personal,True
+Saved information,Saved for reference: The talent acquisition team has confirmed the selection round.,note,career,benchmark_career_3,benchmark,unknown,0.5358096613663746,0.09722111860227417,abstained,7,Ambiguous category prediction,career,True
+Saved information,Saved for reference: The thesis evaluation panel requested methodological revisions.,note,academic,benchmark_academic_9,benchmark,unknown,0.41213262542271606,0.14871809937362346,abstained,4,Ambiguous category prediction,career,False
+Saved information,Saved for reference: Choose an outfit for the family gathering.,note,personal,benchmark_personal_7,benchmark,personal,0.6128018205016518,0.24023573856447733,classified,6,,personal,True
+Message,The pedestrian entrance will remain closed for renovation.,email,general,benchmark_general_0,benchmark,career,0.6848183221541392,0.584506839591309,classified,4,,career,False
+Message,The university published the internal assessment marks.,email,academic,benchmark_academic_4,benchmark,academic,0.6786901433156056,0.41123232345035154,classified,6,,academic,True
+Saved information,Saved for reference: Students should verify their examination registration details.,note,academic,benchmark_academic_6,benchmark,academic,0.7382130804984959,0.5185390688953131,classified,8,,academic,True
+Message,The tailor has finished altering the jacket.,email,personal,benchmark_personal_2,benchmark,career,0.5493903629540626,0.38848105213426454,classified,3,,career,False
+Saved information,Saved for reference: Our compiler design quiz has been moved to next Wednesday.,note,academic,benchmark_academic_1,benchmark,unknown,0.37726547470280825,0.08883641797924802,abstained,8,Ambiguous category prediction,career,False
+Saved information,Saved for reference: Bring the completed engineering drawing sheets to class.,note,academic,benchmark_academic_8,benchmark,career,0.8009726467254453,0.6644964893807166,classified,5,,career,False
+Message,Successful applicants will proceed to the final hiring stage.,email,career,benchmark_career_9,benchmark,career,0.6206142367228751,0.3301362648027673,classified,6,,career,True
+Saved information,Saved for reference: The local authority has released a seasonal advisory.,note,general,benchmark_general_8,benchmark,general,0.8419977693291344,0.7625689609230131,classified,8,,general,True
+Message,Read chapters four and five before the tutorial.,email,academic,benchmark_academic_3,benchmark,general,0.506071452086806,0.2307885648187375,classified,7,,general,False
+Saved information,Saved for reference: Please circulate the invitation among all stakeholders.,note,meeting,benchmark_meeting_8,benchmark,personal,0.5619126433498625,0.29645695771032515,classified,5,,personal,False
+Saved information,Saved for reference: The organization has published its annual activity bulletin.,note,general,benchmark_general_5,benchmark,career,0.6806042898287568,0.46069029201603207,classified,10,,career,False
+Message,Choose an outfit for the family gathering.,email,personal,benchmark_personal_7,benchmark,personal,0.5909227445884487,0.2046644065128691,classified,6,,personal,True
+Message,Please verify the beneficiary details before sending funds.,email,finance,benchmark_finance_7,benchmark,finance,0.776937707254417,0.6130178278539562,classified,6,,finance,True
+Message,Your recurring deposit has reached its maturity date.,email,finance,benchmark_finance_5,benchmark,finance,0.6173589046643337,0.3913597346140019,classified,7,,finance,True
+Message,Remember to take the umbrella when leaving home.,email,personal,benchmark_personal_0,benchmark,personal,0.6041781672595385,0.3920760110963832,classified,6,,personal,True
+Message,The remaining tuition fee balance is payable this month.,email,finance,benchmark_finance_3,benchmark,finance,0.8061077696155231,0.7164035725157893,classified,8,,finance,True
+Saved information,Saved for reference: Remember to take the umbrella when leaving home.,note,personal,benchmark_personal_0,benchmark,personal,0.7532919212723802,0.5792367412459772,classified,7,,personal,True
+Saved information,Saved for reference: Can everyone join a short discussion at half past three?,note,meeting,benchmark_meeting_0,benchmark,meeting,0.847506476593662,0.7657151798188887,classified,6,,meeting,True
+Message,The local authority has released a seasonal advisory.,email,general,benchmark_general_8,benchmark,general,0.8322933584944099,0.7507459414767714,classified,7,,general,True
+Saved information,Saved for reference: We need a fifteen-minute conversation before the demonstration.,note,meeting,benchmark_meeting_9,benchmark,career,0.7219447930503303,0.5456745562368285,classified,5,,career,False
+Saved information,Saved for reference: Collect the parcel from the neighbour.,note,personal,benchmark_personal_6,benchmark,personal,0.7378102244539557,0.5860482909380413,classified,6,,personal,True
+Saved information,Saved for reference: An amount of Rs 2400 was debited from your account.,note,finance,benchmark_finance_0,benchmark,finance,0.7250848091148284,0.5712755745924399,classified,10,,finance,True
+Message,Your instalment payment is overdue.,email,finance,benchmark_finance_9,benchmark,finance,0.821615970222116,0.6815524360430337,classified,4,,finance,True
+Message,The invoice for interview-related transportation has been settled.,email,finance,benchmark_finance_4,benchmark,career,0.7051441703086657,0.4307170546662046,classified,8,,career,False
+Saved information,Saved for reference: The pedestrian entrance will remain closed for renovation.,note,general,benchmark_general_0,benchmark,career,0.5682898668460806,0.3593872590288091,classified,4,,career,False
+Saved information,Saved for reference: The account statement contains an unexpected service charge.,note,finance,benchmark_finance_8,benchmark,finance,0.7533179716152679,0.5591295774797989,classified,7,,finance,True
+Saved information,Saved for reference: Today's catch-up has been postponed until Thursday.,note,meeting,benchmark_meeting_7,benchmark,career,0.5152773494799239,0.2448934985430719,classified,6,,career,False
+Message,The employer has shared the compensation and joining details.,email,career,benchmark_career_6,benchmark,career,0.5635638654367242,0.21873794697158894,classified,6,,career,True
+Message,The help centre has updated its frequently asked questions.,email,general,benchmark_general_6,benchmark,unknown,0.506806781368077,0.056622365555275445,abstained,6,Ambiguous category prediction,career,False
+Saved information,Saved for reference: Your instalment payment is overdue.,note,finance,benchmark_finance_9,benchmark,finance,0.7979797867637938,0.6516760247458796,classified,5,,finance,True
+Saved information,Saved for reference: The placement committee needs to agree on a common time.,note,meeting,benchmark_meeting_1,benchmark,career,0.5257255266958699,0.2740186072700089,classified,9,,career,False
+Saved information,Saved for reference: The municipal authority has issued a traffic diversion notice.,note,general,benchmark_general_2,benchmark,general,0.8118586799131914,0.7181221990050454,classified,7,,general,True
+Saved information,Saved for reference: The assessment centre will evaluate communication and reasoning.,note,career,benchmark_career_8,benchmark,career,0.6485039655107465,0.37342938834022016,classified,6,,career,True
+Saved information,Saved for reference: The organization is accepting applications for its analyst program.,note,career,benchmark_career_4,benchmark,career,0.8872623485567374,0.813782410241703,classified,7,,career,True
+Saved information,Saved for reference: The service interruption has now been resolved.,note,general,benchmark_general_7,benchmark,general,0.8592236710115218,0.7768046608702168,classified,8,,general,True
+Saved information,Saved for reference: The lecturer uploaded the marking rubric for the term paper.,note,academic,benchmark_academic_0,benchmark,career,0.5658152655977223,0.28864783768233176,classified,3,,career,False
+Message,The reimbursement for conference registration is approved.,email,finance,benchmark_finance_6,benchmark,finance,0.44285902175756464,0.15701392464217367,classified,7,,finance,True
+Saved information,Saved for reference: Shortlisted applicants will receive an online screening link.,note,career,benchmark_career_0,benchmark,career,0.7484759658213143,0.5930288545403481,classified,6,,career,True
+Message,Our compiler design quiz has been moved to next Wednesday.,email,academic,benchmark_academic_1,benchmark,unknown,0.3549398875383965,0.05959177841463498,abstained,7,Ambiguous category prediction,career,False
+Saved information,Saved for reference: The hiring manager requested examples of previous technical work.,note,career,benchmark_career_1,benchmark,career,0.9489169803072828,0.9299352243284834,classified,8,,career,True
+Saved information,Saved for reference: A new version of the application is available.,note,general,benchmark_general_1,benchmark,general,0.6738307859422503,0.388594050714622,classified,8,,general,True
+Saved information,Saved for reference: Remember to bring the reusable shopping bag.,note,personal,benchmark_personal_9,benchmark,personal,0.8813753311095373,0.7940745780709207,classified,6,,personal,True
+Saved information,Saved for reference: Pack the suitcase for the weekend visit.,note,personal,benchmark_personal_3,benchmark,personal,0.8428702537612381,0.7153931174403287,classified,6,,personal,True
+Message,Internet connectivity may be intermittent this afternoon.,email,general,benchmark_general_4,benchmark,unknown,0.3127441544411633,0.08876980850650334,abstained,6,Ambiguous category prediction,personal,False
+Message,Today's catch-up has been postponed until Thursday.,email,meeting,benchmark_meeting_7,benchmark,career,0.5535721268743223,0.41902375802384306,classified,5,,career,False
+Message,Pack the suitcase for the weekend visit.,email,personal,benchmark_personal_3,benchmark,personal,0.7978227362630879,0.6370724134745486,classified,6,,personal,True
+Message,Pick up some fruit on the way back from college.,email,personal,benchmark_personal_1,benchmark,personal,0.797929645474874,0.6854633206017812,classified,7,,personal,True
+Saved information,Saved for reference: The digital portal will undergo routine infrastructure upgrades.,note,general,benchmark_general_9,benchmark,personal,0.6409836720673604,0.49238755728589906,classified,6,,personal,False
+Message,Shortlisted applicants will receive an online screening link.,email,career,benchmark_career_0,benchmark,career,0.694292726890423,0.5126829339470242,classified,5,,career,True
+Message,Can everyone join a short discussion at half past three?,email,meeting,benchmark_meeting_0,benchmark,meeting,0.8264468358155587,0.719159976409872,classified,5,,meeting,True
+Saved information,Saved for reference: Share your availability so we can finalize the consultation.,note,meeting,benchmark_meeting_5,benchmark,meeting,0.8947542054257986,0.8374661870677031,classified,7,,meeting,True
+Message,The public reading room will operate on revised hours.,email,general,benchmark_general_3,benchmark,general,0.8167065573931198,0.686715257933199,classified,8,,general,True
+Message,The faculty has assigned a case study on distributed computing.,email,academic,benchmark_academic_7,benchmark,academic,0.6663344953315399,0.4611439574350594,classified,6,,academic,True
+Message,Collect the parcel from the neighbour.,email,personal,benchmark_personal_6,benchmark,personal,0.6444527948522478,0.4753621405522503,classified,5,,personal,True
+Saved information,Saved for reference: Your recurring deposit has reached its maturity date.,note,finance,benchmark_finance_5,benchmark,finance,0.5447364313297077,0.2705891551161838,classified,8,,finance,True
+Message,A new version of the application is available.,email,general,benchmark_general_1,benchmark,general,0.6765588601156662,0.413737981139871,classified,7,,general,True

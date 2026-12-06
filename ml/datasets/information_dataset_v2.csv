@@ -1,0 +1,601 @@
+title,content,source,category,group_id,origin
+Scheduled activity,Upcoming activity: submit the computer vision laboratory record. Set aside sufficient time for completion.,calendar,academic,v2_academic_2,synthetic_v2
+Follow-up notification,"Following the earlier update, please send invitations for the planning workshop at the earliest convenient opportunity.",email,meeting,v2_meeting_11,synthetic_v2
+Important update,"Hello, this is a reminder to review the updated application privacy policy. Kindly complete the necessary arrangements.",email,general,v2_general_8,synthetic_v2
+Lab practical,Implement the perceptron algorithm in Python.,note,academic,original_77,original
+Important update,"Hello, this is a reminder to submit an updated CV for the graduate trainee role. Kindly complete the necessary arrangements.",email,career,v2_career_0,synthetic_v2
+Scheduled activity,Upcoming activity: transfer the monthly accommodation rent. Set aside sufficient time for completion.,calendar,finance,v2_finance_3,synthetic_v2
+Electricity bill,Pay the electricity charges before the due date.,email,finance,original_10,original
+Important update,"Hello, this is a reminder to replace the damaged phone charger. Kindly complete the necessary arrangements.",email,personal,v2_personal_6,synthetic_v2
+Study material,Chapter four explains neural network architectures.,document,academic,original_78,original
+Important update,"Hello, this is a reminder to coordinate a discussion with the project team. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_0,synthetic_v2
+Friend invitation,Join the birthday celebration on Saturday.,email,personal,original_55,original
+Information record,The following activity has been recorded: prepare for the natural language processing viva. Additional details may be provided later.,document,academic,v2_academic_3,synthetic_v2
+Important update,"Hello, this is a reminder to submit the computer vision laboratory record. Kindly complete the necessary arrangements.",email,academic,v2_academic_2,synthetic_v2
+Action reminder,Please remember to read the latest institutional circular before Friday.,note,general,v2_general_12,synthetic_v2
+Pending item,Pending: reschedule the client discussion. Need to take care of this soon.,note,meeting,v2_meeting_3,synthetic_v2
+Action reminder,Please remember to update the professional networking profile before Friday.,note,career,v2_career_9,synthetic_v2
+Sprint planning,Decide priorities for the upcoming sprint.,calendar,meeting,original_30,original
+Scheduled activity,Upcoming activity: review the employment offer letter. Set aside sufficient time for completion.,calendar,career,v2_career_5,synthetic_v2
+Information record,The following activity has been recorded: submit an updated CV for the graduate trainee role. Additional details may be provided later.,document,career,v2_career_0,synthetic_v2
+Recruiter message,Your application has been shortlisted.,email,career,original_86,original
+Exercise routine,Go for a morning walk and complete stretching.,note,personal,original_2,original
+Follow-up notification,"Following the earlier update, please review the community service announcement at the earliest convenient opportunity.",email,general,v2_general_11,synthetic_v2
+Important update,"Hello, this is a reminder to read the community newsletter. Kindly complete the necessary arrangements.",email,general,v2_general_3,synthetic_v2
+Scheduled activity,Upcoming activity: check the notification about water supply interruption. Set aside sufficient time for completion.,calendar,general,v2_general_13,synthetic_v2
+Scheduled activity,Upcoming activity: reschedule the client discussion. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_3,synthetic_v2
+Follow-up notification,"Following the earlier update, please read the community newsletter at the earliest convenient opportunity.",email,general,v2_general_3,synthetic_v2
+Assignment submission,Submit the NLP assignment before Friday.,email,academic,original_72,original
+Pending item,Pending: review the lecture on neural networks. Need to take care of this soon.,note,academic,v2_academic_6,synthetic_v2
+Information record,The following activity has been recorded: read the announcement about road closures. Additional details may be provided later.,document,general,v2_general_6,synthetic_v2
+Follow-up notification,"Following the earlier update, please purchase vegetables and household groceries at the earliest convenient opportunity.",email,personal,v2_personal_0,synthetic_v2
+Important update,"Hello, this is a reminder to check the notification about water supply interruption. Kindly complete the necessary arrangements.",email,general,v2_general_13,synthetic_v2
+Important update,"Hello, this is a reminder to review the professor's feedback on the report. Kindly complete the necessary arrangements.",email,academic,v2_academic_11,synthetic_v2
+Budget planning,Allocate monthly income across expenses.,note,finance,original_82,original
+Follow-up notification,"Following the earlier update, please follow up on the internship selection process at the earliest convenient opportunity.",email,career,v2_career_12,synthetic_v2
+Action reminder,Please remember to complete the internship application form before Friday.,note,career,v2_career_2,synthetic_v2
+Pending item,Pending: organize the bedroom wardrobe. Need to take care of this soon.,note,personal,v2_personal_3,synthetic_v2
+Action reminder,Please remember to review the lecture on neural networks before Friday.,note,academic,v2_academic_6,synthetic_v2
+Follow-up notification,"Following the earlier update, please return the borrowed novel at the earliest convenient opportunity.",email,personal,v2_personal_13,synthetic_v2
+Pending item,Pending: collect clothes from the laundry. Need to take care of this soon.,note,personal,v2_personal_1,synthetic_v2
+Follow-up notification,"Following the earlier update, please review the monthly bank account statement at the earliest convenient opportunity.",email,finance,v2_finance_1,synthetic_v2
+Information record,The following activity has been recorded: confirm availability for the weekly review. Additional details may be provided later.,document,meeting,v2_meeting_2,synthetic_v2
+Monthly expenses,Track spending on transportation and utilities.,note,finance,original_29,original
+Scheduled activity,Upcoming activity: arrange decorations for the family celebration. Set aside sufficient time for completion.,calendar,personal,v2_personal_12,synthetic_v2
+Action reminder,Please remember to read the information about public holidays before Friday.,note,general,v2_general_9,synthetic_v2
+Workshop coordination,Discuss arrangements with the organizing committee.,calendar,meeting,original_24,original
+Scheduled activity,Upcoming activity: submit an updated CV for the graduate trainee role. Set aside sufficient time for completion.,calendar,career,v2_career_0,synthetic_v2
+Follow-up notification,"Following the earlier update, please replace the damaged phone charger at the earliest convenient opportunity.",email,personal,v2_personal_6,synthetic_v2
+Scheduled activity,Upcoming activity: revise operating system scheduling algorithms. Set aside sufficient time for completion.,calendar,academic,v2_academic_1,synthetic_v2
+Professional profile,Improve the resume summary and work experience.,document,career,original_63,original
+Information record,The following activity has been recorded: pick up the repaired shoes. Additional details may be provided later.,document,personal,v2_personal_9,synthetic_v2
+Follow-up notification,"Following the earlier update, please apply for the data scientist vacancy at the earliest convenient opportunity.",email,career,v2_career_10,synthetic_v2
+Scheduled activity,Upcoming activity: collect documents for employee onboarding. Set aside sufficient time for completion.,calendar,career,v2_career_11,synthetic_v2
+Follow-up notification,"Following the earlier update, please complete the database management assignment at the earliest convenient opportunity.",email,academic,v2_academic_0,synthetic_v2
+Pending item,Pending: read the announcement about road closures. Need to take care of this soon.,note,general,v2_general_6,synthetic_v2
+Pending item,Pending: read the latest institutional circular. Need to take care of this soon.,note,general,v2_general_12,synthetic_v2
+Scheduled activity,Upcoming activity: arrange a call with the department coordinator. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_1,synthetic_v2
+Follow-up notification,"Following the earlier update, please upload the portfolio for the software engineer opening at the earliest convenient opportunity.",email,career,v2_career_4,synthetic_v2
+Pending item,Pending: review the professor's feedback on the report. Need to take care of this soon.,note,academic,v2_academic_11,synthetic_v2
+Follow-up notification,"Following the earlier update, please review the lecture on neural networks at the earliest convenient opportunity.",email,academic,v2_academic_6,synthetic_v2
+Pending item,Pending: complete the internship application form. Need to take care of this soon.,note,career,v2_career_2,synthetic_v2
+University notice,Students must collect their examination admit cards.,email,academic,original_76,original
+Scheduled activity,Upcoming activity: attend the remedial mathematics lecture. Set aside sufficient time for completion.,calendar,academic,v2_academic_13,synthetic_v2
+Follow-up notification,"Following the earlier update, please clear the outstanding invoice amount at the earliest convenient opportunity.",email,finance,v2_finance_10,synthetic_v2
+Scheduled activity,Upcoming activity: read the community newsletter. Set aside sufficient time for completion.,calendar,general,v2_general_3,synthetic_v2
+Scheduled activity,Upcoming activity: review the revised building access guidelines. Set aside sufficient time for completion.,calendar,general,v2_general_5,synthetic_v2
+Operating hours,The facility will open at nine in the morning.,document,general,original_70,original
+Pending item,Pending: check the weather advisory. Need to take care of this soon.,note,general,v2_general_7,synthetic_v2
+Important update,"Hello, this is a reminder to read the latest institutional circular. Kindly complete the necessary arrangements.",email,general,v2_general_12,synthetic_v2
+Client call,Discuss customer requirements over a video call.,email,meeting,original_81,original
+Information record,The following activity has been recorded: download the income tax receipt. Additional details may be provided later.,document,finance,v2_finance_8,synthetic_v2
+Information record,The following activity has been recorded: check the status of the payment refund. Additional details may be provided later.,document,finance,v2_finance_6,synthetic_v2
+Feedback session,Discuss performance and improvement suggestions.,calendar,meeting,original_6,original
+Pending item,Pending: confirm the timing of the group discussion. Need to take care of this soon.,note,meeting,v2_meeting_12,synthetic_v2
+Scheduled activity,Upcoming activity: organize the team planning session. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_4,synthetic_v2
+Pending item,Pending: organize a progress update with team members. Need to take care of this soon.,note,meeting,v2_meeting_13,synthetic_v2
+Pending item,Pending: read the community newsletter. Need to take care of this soon.,note,general,v2_general_3,synthetic_v2
+Action reminder,Please remember to download the income tax receipt before Friday.,note,finance,v2_finance_8,synthetic_v2
+Information record,The following activity has been recorded: update the professional networking profile. Additional details may be provided later.,document,career,v2_career_9,synthetic_v2
+Important update,"Hello, this is a reminder to check the weather advisory. Kindly complete the necessary arrangements.",email,general,v2_general_7,synthetic_v2
+Action reminder,Please remember to purchase vegetables and household groceries before Friday.,note,personal,v2_personal_0,synthetic_v2
+Information record,The following activity has been recorded: transfer the monthly accommodation rent. Additional details may be provided later.,document,finance,v2_finance_3,synthetic_v2
+Action reminder,Please remember to organize a progress update with team members before Friday.,note,meeting,v2_meeting_13,synthetic_v2
+Information record,The following activity has been recorded: check the notification about water supply interruption. Additional details may be provided later.,document,general,v2_general_13,synthetic_v2
+Important update,"Hello, this is a reminder to confirm availability for the weekly review. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_2,synthetic_v2
+Lecture schedule,Machine learning lecture starts at 10 AM.,calendar,academic,original_73,original
+Brainstorming,Exchange ideas with the project team.,note,meeting,original_39,original
+Follow-up notification,"Following the earlier update, please collect the examination admit card at the earliest convenient opportunity.",email,academic,v2_academic_9,synthetic_v2
+Scheduled activity,Upcoming activity: practice aptitude questions for campus placements. Set aside sufficient time for completion.,calendar,career,v2_career_6,synthetic_v2
+Information record,The following activity has been recorded: reschedule the client discussion. Additional details may be provided later.,document,meeting,v2_meeting_3,synthetic_v2
+Action reminder,Please remember to review the employment offer letter before Friday.,note,career,v2_career_5,synthetic_v2
+Important update,"Hello, this is a reminder to update the professional networking profile. Kindly complete the necessary arrangements.",email,career,v2_career_9,synthetic_v2
+Action reminder,Please remember to review the revised building access guidelines before Friday.,note,general,v2_general_5,synthetic_v2
+Job description,The position requires experience with machine learning.,document,career,original_60,original
+Action reminder,Please remember to check the status of the payment refund before Friday.,note,finance,v2_finance_6,synthetic_v2
+Important update,"Hello, this is a reminder to research the organization before the interview. Kindly complete the necessary arrangements.",email,career,v2_career_13,synthetic_v2
+Information record,The following activity has been recorded: verify the credit card transaction. Additional details may be provided later.,document,finance,v2_finance_2,synthetic_v2
+Action reminder,Please remember to prepare for the human resources interview before Friday.,note,career,v2_career_8,synthetic_v2
+Home repair,Arrange for the leaking tap to be repaired.,note,personal,original_11,original
+Information record,The following activity has been recorded: coordinate the stakeholder review session. Additional details may be provided later.,document,meeting,v2_meeting_10,synthetic_v2
+Payment confirmation,Your payment has been processed successfully.,email,finance,original_83,original
+Attendance,Check the attendance requirement for laboratory classes.,email,academic,original_90,original
+Information record,The following activity has been recorded: upload the portfolio for the software engineer opening. Additional details may be provided later.,document,career,v2_career_4,synthetic_v2
+Information record,The following activity has been recorded: read the community newsletter. Additional details may be provided later.,document,general,v2_general_3,synthetic_v2
+Follow-up notification,"Following the earlier update, please review the savings account balance at the earliest convenient opportunity.",email,finance,v2_finance_11,synthetic_v2
+Review call,Present the current status during the scheduled call.,email,meeting,original_79,original
+Scheduled activity,Upcoming activity: purchase vegetables and household groceries. Set aside sufficient time for completion.,calendar,personal,v2_personal_0,synthetic_v2
+Scheduled activity,Upcoming activity: complete the research methodology coursework. Set aside sufficient time for completion.,calendar,academic,v2_academic_7,synthetic_v2
+Follow-up notification,"Following the earlier update, please verify the credit card transaction at the earliest convenient opportunity.",email,finance,v2_finance_2,synthetic_v2
+Information record,The following activity has been recorded: pay the outstanding electricity charges. Additional details may be provided later.,document,finance,v2_finance_0,synthetic_v2
+Action reminder,Please remember to send invitations for the planning workshop before Friday.,note,meeting,v2_meeting_11,synthetic_v2
+Important update,"Hello, this is a reminder to respond to the recruiter about the job opportunity. Kindly complete the necessary arrangements.",email,career,v2_career_3,synthetic_v2
+Scheduled activity,Upcoming activity: visit the family during the weekend. Set aside sufficient time for completion.,calendar,personal,v2_personal_5,synthetic_v2
+Follow-up notification,"Following the earlier update, please read the information about public holidays at the earliest convenient opportunity.",email,general,v2_general_9,synthetic_v2
+Scheduled activity,Upcoming activity: review the community service announcement. Set aside sufficient time for completion.,calendar,general,v2_general_11,synthetic_v2
+Follow-up notification,"Following the earlier update, please reschedule the client discussion at the earliest convenient opportunity.",email,meeting,v2_meeting_3,synthetic_v2
+Pending item,Pending: arrange a video call with collaborators. Need to take care of this soon.,note,meeting,v2_meeting_8,synthetic_v2
+Information record,The following activity has been recorded: confirm the scholarship payment. Additional details may be provided later.,document,finance,v2_finance_12,synthetic_v2
+Information record,The following activity has been recorded: prepare the final year project presentation. Additional details may be provided later.,document,academic,v2_academic_8,synthetic_v2
+Scheduled activity,Upcoming activity: renew the gym membership. Set aside sufficient time for completion.,calendar,personal,v2_personal_10,synthetic_v2
+Important update,"Hello, this is a reminder to collect clothes from the laundry. Kindly complete the necessary arrangements.",email,personal,v2_personal_1,synthetic_v2
+Important update,"Hello, this is a reminder to prepare the final year project presentation. Kindly complete the necessary arrangements.",email,academic,v2_academic_8,synthetic_v2
+Information bulletin,Updated contact information is available online.,email,general,original_9,original
+Pending item,Pending: organize the team planning session. Need to take care of this soon.,note,meeting,v2_meeting_4,synthetic_v2
+Important update,"Hello, this is a reminder to check the updated public transport timetable. Kindly complete the necessary arrangements.",email,general,v2_general_1,synthetic_v2
+Scheduled activity,Upcoming activity: prepare for the technical recruitment assessment. Set aside sufficient time for completion.,calendar,career,v2_career_1,synthetic_v2
+Follow-up notification,"Following the earlier update, please register for the supplementary examination at the earliest convenient opportunity.",email,academic,v2_academic_5,synthetic_v2
+Scheduled activity,Upcoming activity: read the information about public holidays. Set aside sufficient time for completion.,calendar,general,v2_general_9,synthetic_v2
+Information record,The following activity has been recorded: renew the annual insurance premium. Additional details may be provided later.,document,finance,v2_finance_5,synthetic_v2
+Information record,The following activity has been recorded: review the community service announcement. Additional details may be provided later.,document,general,v2_general_11,synthetic_v2
+Scheduled activity,Upcoming activity: buy a birthday present for a friend. Set aside sufficient time for completion.,calendar,personal,v2_personal_2,synthetic_v2
+Transaction alert,An amount was debited from your savings account.,email,finance,original_84,original
+Information record,The following activity has been recorded: read the latest institutional circular. Additional details may be provided later.,document,general,v2_general_12,synthetic_v2
+Pending item,Pending: attend the remedial mathematics lecture. Need to take care of this soon.,note,academic,v2_academic_13,synthetic_v2
+Pending item,Pending: collect the examination admit card. Need to take care of this soon.,note,academic,v2_academic_9,synthetic_v2
+Scheduled activity,Upcoming activity: organize the bedroom wardrobe. Set aside sufficient time for completion.,calendar,personal,v2_personal_3,synthetic_v2
+Information record,The following activity has been recorded: complete the internship application form. Additional details may be provided later.,document,career,v2_career_2,synthetic_v2
+Thesis submission,Submit the final dissertation to the department.,email,academic,original_75,original
+Planning session,Discuss responsibilities and resource allocation.,calendar,meeting,original_92,original
+Scheduled activity,Upcoming activity: renew the annual insurance premium. Set aside sufficient time for completion.,calendar,finance,v2_finance_5,synthetic_v2
+Product announcement,The latest software features are now available.,document,general,original_68,original
+Daily routine,Sleep early and prepare breakfast tomorrow.,note,personal,original_15,original
+Action reminder,Please remember to upload the portfolio for the software engineer opening before Friday.,note,career,v2_career_4,synthetic_v2
+Scheduled activity,Upcoming activity: finish the machine learning practical. Set aside sufficient time for completion.,calendar,academic,v2_academic_10,synthetic_v2
+Bank deposit,Deposit the received cheque into the account.,note,finance,original_88,original
+Follow-up notification,"Following the earlier update, please renew the gym membership at the earliest convenient opportunity.",email,personal,v2_personal_10,synthetic_v2
+Pending item,Pending: prepare for the natural language processing viva. Need to take care of this soon.,note,academic,v2_academic_3,synthetic_v2
+Information record,The following activity has been recorded: share the agenda for the committee meeting. Additional details may be provided later.,document,meeting,v2_meeting_5,synthetic_v2
+Pending item,Pending: schedule a consultation with the supervisor. Need to take care of this soon.,note,meeting,v2_meeting_9,synthetic_v2
+Newsletter,Read the latest updates from the community.,email,general,original_33,original
+Security announcement,The platform has released a security update.,email,general,original_0,original
+Follow-up notification,"Following the earlier update, please read the latest institutional circular at the earliest convenient opportunity.",email,general,v2_general_12,synthetic_v2
+Pending item,Pending: review the announcement about library opening hours. Need to take care of this soon.,note,general,v2_general_2,synthetic_v2
+Follow-up notification,"Following the earlier update, please coordinate a discussion with the project team at the earliest convenient opportunity.",email,meeting,v2_meeting_0,synthetic_v2
+Scheduled activity,Upcoming activity: review the savings account balance. Set aside sufficient time for completion.,calendar,finance,v2_finance_11,synthetic_v2
+Action reminder,Please remember to read the community newsletter before Friday.,note,general,v2_general_3,synthetic_v2
+Information record,The following activity has been recorded: apply for the data scientist vacancy. Additional details may be provided later.,document,career,v2_career_10,synthetic_v2
+Family dinner,Visit relatives for dinner on Sunday.,calendar,personal,original_22,original
+Scheduled activity,Upcoming activity: collect clothes from the laundry. Set aside sufficient time for completion.,calendar,personal,v2_personal_1,synthetic_v2
+Scheduled activity,Upcoming activity: prepare for the natural language processing viva. Set aside sufficient time for completion.,calendar,academic,v2_academic_3,synthetic_v2
+Expense report,Calculate total travel and food expenditure.,document,finance,original_89,original
+Follow-up notification,"Following the earlier update, please confirm availability for the weekly review at the earliest convenient opportunity.",email,meeting,v2_meeting_2,synthetic_v2
+Important update,"Hello, this is a reminder to review the employment offer letter. Kindly complete the necessary arrangements.",email,career,v2_career_5,synthetic_v2
+Holiday plans,Plan a vacation with family next month.,note,personal,original_18,original
+Follow-up notification,"Following the earlier update, please schedule a consultation with the supervisor at the earliest convenient opportunity.",email,meeting,v2_meeting_9,synthetic_v2
+Scheduled activity,Upcoming activity: verify the salary deposit. Set aside sufficient time for completion.,calendar,finance,v2_finance_9,synthetic_v2
+Action reminder,Please remember to prepare the final year project presentation before Friday.,note,academic,v2_academic_8,synthetic_v2
+Important update,"Hello, this is a reminder to submit the travel reimbursement claim. Kindly complete the necessary arrangements.",email,finance,v2_finance_4,synthetic_v2
+Information record,The following activity has been recorded: review the monthly bank account statement. Additional details may be provided later.,document,finance,v2_finance_1,synthetic_v2
+Important update,"Hello, this is a reminder to check the notification about network downtime. Kindly complete the necessary arrangements.",email,general,v2_general_4,synthetic_v2
+Action reminder,Please remember to confirm availability for the weekly review before Friday.,note,meeting,v2_meeting_2,synthetic_v2
+Information record,The following activity has been recorded: collect documents for employee onboarding. Additional details may be provided later.,document,career,v2_career_11,synthetic_v2
+Follow-up notification,"Following the earlier update, please transfer the monthly accommodation rent at the earliest convenient opportunity.",email,finance,v2_finance_3,synthetic_v2
+Action reminder,Please remember to review the announcement about library opening hours before Friday.,note,general,v2_general_2,synthetic_v2
+Information record,The following activity has been recorded: arrange a video call with collaborators. Additional details may be provided later.,document,meeting,v2_meeting_8,synthetic_v2
+Follow-up notification,"Following the earlier update, please review the professor's feedback on the report at the earliest convenient opportunity.",email,academic,v2_academic_11,synthetic_v2
+Semester examination,Revise computer vision for the final exam.,note,academic,original_54,original
+Important update,"Hello, this is a reminder to renew the gym membership. Kindly complete the necessary arrangements.",email,personal,v2_personal_10,synthetic_v2
+Career fair,Explore employment opportunities at the campus fair.,calendar,career,original_46,original
+Scholarship coursework,Maintain the required academic credits this semester.,document,academic,original_93,original
+Action reminder,Please remember to pay the outstanding electricity charges before Friday.,note,finance,v2_finance_0,synthetic_v2
+Action reminder,Please remember to submit the computer vision laboratory record before Friday.,note,academic,v2_academic_2,synthetic_v2
+Scheduled activity,Upcoming activity: review the monthly bank account statement. Set aside sufficient time for completion.,calendar,finance,v2_finance_1,synthetic_v2
+Follow-up notification,"Following the earlier update, please check the notification about water supply interruption at the earliest convenient opportunity.",email,general,v2_general_13,synthetic_v2
+Follow-up notification,"Following the earlier update, please book transport for a personal trip at the earliest convenient opportunity.",email,personal,v2_personal_7,synthetic_v2
+Information record,The following activity has been recorded: purchase vegetables and household groceries. Additional details may be provided later.,document,personal,v2_personal_0,synthetic_v2
+Follow-up notification,"Following the earlier update, please share the agenda for the committee meeting at the earliest convenient opportunity.",email,meeting,v2_meeting_5,synthetic_v2
+Scheduled activity,Upcoming activity: share the agenda for the committee meeting. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_5,synthetic_v2
+Action reminder,Please remember to visit the family during the weekend before Friday.,note,personal,v2_personal_5,synthetic_v2
+Information record,The following activity has been recorded: book a conference room for the discussion. Additional details may be provided later.,document,meeting,v2_meeting_7,synthetic_v2
+Important update,"Hello, this is a reminder to pay the outstanding electricity charges. Kindly complete the necessary arrangements.",email,finance,v2_finance_0,synthetic_v2
+Action reminder,Please remember to water the plants on the balcony before Friday.,note,personal,v2_personal_8,synthetic_v2
+Important update,"Hello, this is a reminder to read the notice about scheduled website maintenance. Kindly complete the necessary arrangements.",email,general,v2_general_0,synthetic_v2
+Community bulletin,Information about local events has been published.,document,general,original_69,original
+Pending item,Pending: prepare for the human resources interview. Need to take care of this soon.,note,career,v2_career_8,synthetic_v2
+Important update,"Hello, this is a reminder to schedule a consultation with the supervisor. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_9,synthetic_v2
+Scheduled activity,Upcoming activity: verify the credit card transaction. Set aside sufficient time for completion.,calendar,finance,v2_finance_2,synthetic_v2
+Information record,The following activity has been recorded: replace the damaged phone charger. Additional details may be provided later.,document,personal,v2_personal_6,synthetic_v2
+Scheduled activity,Upcoming activity: coordinate a discussion with the project team. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_0,synthetic_v2
+Follow-up notification,"Following the earlier update, please arrange decorations for the family celebration at the earliest convenient opportunity.",email,personal,v2_personal_12,synthetic_v2
+Follow-up notification,"Following the earlier update, please prepare the final year project presentation at the earliest convenient opportunity.",email,academic,v2_academic_8,synthetic_v2
+Information record,The following activity has been recorded: download the revised semester syllabus. Additional details may be provided later.,document,academic,v2_academic_4,synthetic_v2
+Scheduled activity,Upcoming activity: organize a progress update with team members. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_13,synthetic_v2
+Pending item,Pending: visit the family during the weekend. Need to take care of this soon.,note,personal,v2_personal_5,synthetic_v2
+Follow-up notification,"Following the earlier update, please submit an updated CV for the graduate trainee role at the earliest convenient opportunity.",email,career,v2_career_0,synthetic_v2
+Follow-up notification,"Following the earlier update, please complete the company's coding challenge at the earliest convenient opportunity.",email,career,v2_career_7,synthetic_v2
+Pending item,Pending: submit the travel reimbursement claim. Need to take care of this soon.,note,finance,v2_finance_4,synthetic_v2
+Important update,"Hello, this is a reminder to collect documents for employee onboarding. Kindly complete the necessary arrangements.",email,career,v2_career_11,synthetic_v2
+Scheduled activity,Upcoming activity: submit the travel reimbursement claim. Set aside sufficient time for completion.,calendar,finance,v2_finance_4,synthetic_v2
+Pending item,Pending: collect documents for employee onboarding. Need to take care of this soon.,note,career,v2_career_11,synthetic_v2
+Follow-up notification,"Following the earlier update, please collect clothes from the laundry at the earliest convenient opportunity.",email,personal,v2_personal_1,synthetic_v2
+Follow-up notification,"Following the earlier update, please review the revised building access guidelines at the earliest convenient opportunity.",email,general,v2_general_5,synthetic_v2
+Action reminder,Please remember to read the announcement about road closures before Friday.,note,general,v2_general_6,synthetic_v2
+Information record,The following activity has been recorded: review the revised building access guidelines. Additional details may be provided later.,document,general,v2_general_5,synthetic_v2
+Action reminder,Please remember to prepare for the natural language processing viva before Friday.,note,academic,v2_academic_3,synthetic_v2
+Follow-up notification,"Following the earlier update, please respond to the recruiter about the job opportunity at the earliest convenient opportunity.",email,career,v2_career_3,synthetic_v2
+Pending item,Pending: complete the research methodology coursework. Need to take care of this soon.,note,academic,v2_academic_7,synthetic_v2
+Scheduled activity,Upcoming activity: confirm the scholarship payment. Set aside sufficient time for completion.,calendar,finance,v2_finance_12,synthetic_v2
+Management discussion,Review operational challenges with managers.,calendar,meeting,original_7,original
+Follow-up notification,"Following the earlier update, please read the notice about scheduled website maintenance at the earliest convenient opportunity.",email,general,v2_general_0,synthetic_v2
+Job application,Submit the resume before the application deadline.,email,career,original_19,original
+Information record,The following activity has been recorded: submit the dissertation literature review. Additional details may be provided later.,document,academic,v2_academic_12,synthetic_v2
+Important update,"Hello, this is a reminder to organize the bedroom wardrobe. Kindly complete the necessary arrangements.",email,personal,v2_personal_3,synthetic_v2
+HR interview,Prepare answers for the human resources round.,calendar,career,original_56,original
+Important update,"Hello, this is a reminder to check the status of the payment refund. Kindly complete the necessary arrangements.",email,finance,v2_finance_6,synthetic_v2
+Action reminder,Please remember to confirm the scholarship payment before Friday.,note,finance,v2_finance_12,synthetic_v2
+Action reminder,Please remember to organize the bedroom wardrobe before Friday.,note,personal,v2_personal_3,synthetic_v2
+Information record,The following activity has been recorded: verify the salary deposit. Additional details may be provided later.,document,finance,v2_finance_9,synthetic_v2
+Information record,The following activity has been recorded: record the household expenditure. Additional details may be provided later.,document,finance,v2_finance_7,synthetic_v2
+Network update,Internet services have been restored.,email,general,original_49,original
+Scheduled activity,Upcoming activity: update the monthly expense budget. Set aside sufficient time for completion.,calendar,finance,v2_finance_13,synthetic_v2
+Resume update,Add recent projects and technical certifications.,note,career,original_25,original
+Information record,The following activity has been recorded: collect clothes from the laundry. Additional details may be provided later.,document,personal,v2_personal_1,synthetic_v2
+Information record,The following activity has been recorded: practice aptitude questions for campus placements. Additional details may be provided later.,document,career,v2_career_6,synthetic_v2
+Pending item,Pending: water the plants on the balcony. Need to take care of this soon.,note,personal,v2_personal_8,synthetic_v2
+Action reminder,Please remember to check the notification about network downtime before Friday.,note,general,v2_general_4,synthetic_v2
+Recruitment assessment,Complete the online coding assessment.,calendar,career,original_42,original
+Scheduled activity,Upcoming activity: send invitations for the planning workshop. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_11,synthetic_v2
+Pending item,Pending: research the organization before the interview. Need to take care of this soon.,note,career,v2_career_13,synthetic_v2
+Action reminder,Please remember to coordinate the stakeholder review session before Friday.,note,meeting,v2_meeting_10,synthetic_v2
+Important update,"Hello, this is a reminder to verify the credit card transaction. Kindly complete the necessary arrangements.",email,finance,v2_finance_2,synthetic_v2
+Follow-up notification,"Following the earlier update, please review the updated application privacy policy at the earliest convenient opportunity.",email,general,v2_general_8,synthetic_v2
+Pending item,Pending: share the agenda for the committee meeting. Need to take care of this soon.,note,meeting,v2_meeting_5,synthetic_v2
+Pending item,Pending: coordinate the stakeholder review session. Need to take care of this soon.,note,meeting,v2_meeting_10,synthetic_v2
+Information record,The following activity has been recorded: collect the examination admit card. Additional details may be provided later.,document,academic,v2_academic_9,synthetic_v2
+Action reminder,Please remember to register for the supplementary examination before Friday.,note,academic,v2_academic_5,synthetic_v2
+Pending item,Pending: record the household expenditure. Need to take care of this soon.,note,finance,v2_finance_7,synthetic_v2
+Pending item,Pending: read the notice about scheduled website maintenance. Need to take care of this soon.,note,general,v2_general_0,synthetic_v2
+Important update,"Hello, this is a reminder to buy a birthday present for a friend. Kindly complete the necessary arrangements.",email,personal,v2_personal_2,synthetic_v2
+Action reminder,Please remember to attend the remedial mathematics lecture before Friday.,note,academic,v2_academic_13,synthetic_v2
+Bank statement,Review monthly account transactions.,document,finance,original_31,original
+Follow-up notification,"Following the earlier update, please submit the computer vision laboratory record at the earliest convenient opportunity.",email,academic,v2_academic_2,synthetic_v2
+Delivery notification,The parcel has reached the distribution center.,email,general,original_23,original
+Follow-up notification,"Following the earlier update, please submit the dissertation literature review at the earliest convenient opportunity.",email,academic,v2_academic_12,synthetic_v2
+Follow-up notification,"Following the earlier update, please read the announcement about road closures at the earliest convenient opportunity.",email,general,v2_general_6,synthetic_v2
+Family visit,Spend the afternoon with grandparents.,calendar,personal,original_66,original
+Meeting agenda,Review the agenda before the scheduled discussion.,document,meeting,original_57,original
+Pending item,Pending: verify the salary deposit. Need to take care of this soon.,note,finance,v2_finance_9,synthetic_v2
+Action reminder,Please remember to complete the company's coding challenge before Friday.,note,career,v2_career_7,synthetic_v2
+Weather notice,Heavy rainfall is expected in the region.,email,general,original_17,original
+Follow-up notification,"Following the earlier update, please renew the annual insurance premium at the earliest convenient opportunity.",email,finance,v2_finance_5,synthetic_v2
+Pending item,Pending: follow up on the internship selection process. Need to take care of this soon.,note,career,v2_career_12,synthetic_v2
+Follow-up notification,"Following the earlier update, please check the status of the payment refund at the earliest convenient opportunity.",email,finance,v2_finance_6,synthetic_v2
+Pending item,Pending: read the information about public holidays. Need to take care of this soon.,note,general,v2_general_9,synthetic_v2
+Information record,The following activity has been recorded: prepare for the technical recruitment assessment. Additional details may be provided later.,document,career,v2_career_1,synthetic_v2
+Action reminder,Please remember to verify the salary deposit before Friday.,note,finance,v2_finance_9,synthetic_v2
+Follow-up notification,"Following the earlier update, please check the updated public transport timetable at the earliest convenient opportunity.",email,general,v2_general_1,synthetic_v2
+Important update,"Hello, this is a reminder to review the monthly bank account statement. Kindly complete the necessary arrangements.",email,finance,v2_finance_1,synthetic_v2
+Career planning,Explore opportunities in artificial intelligence.,note,career,original_94,original
+Action reminder,Please remember to submit an updated CV for the graduate trainee role before Friday.,note,career,v2_career_0,synthetic_v2
+Important update,"Hello, this is a reminder to review the savings account balance. Kindly complete the necessary arrangements.",email,finance,v2_finance_11,synthetic_v2
+Information record,The following activity has been recorded: clear the outstanding invoice amount. Additional details may be provided later.,document,finance,v2_finance_10,synthetic_v2
+Follow-up notification,"Following the earlier update, please record the household expenditure at the earliest convenient opportunity.",email,finance,v2_finance_7,synthetic_v2
+Meeting minutes,Record decisions and discussion outcomes.,document,meeting,original_5,original
+Technical round,Prepare system design concepts for the interview.,calendar,career,original_45,original
+Scheduled activity,Upcoming activity: arrange a video call with collaborators. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_8,synthetic_v2
+Action reminder,Please remember to check the notice about software updates before Friday.,note,general,v2_general_10,synthetic_v2
+Action reminder,Please remember to replace the damaged phone charger before Friday.,note,personal,v2_personal_6,synthetic_v2
+Website notice,Some online services may be temporarily unavailable.,email,general,original_16,original
+Gift shopping,Choose a present for the anniversary.,note,personal,original_48,original
+Pending item,Pending: check the notice about software updates. Need to take care of this soon.,note,general,v2_general_10,synthetic_v2
+Important update,"Hello, this is a reminder to pick up the repaired shoes. Kindly complete the necessary arrangements.",email,personal,v2_personal_9,synthetic_v2
+Professional networking,Connect with recruiters on LinkedIn.,note,career,original_3,original
+Action reminder,Please remember to pick up the repaired shoes before Friday.,note,personal,v2_personal_9,synthetic_v2
+Action reminder,Please remember to collect clothes from the laundry before Friday.,note,personal,v2_personal_1,synthetic_v2
+Scheduled activity,Upcoming activity: confirm availability for the weekly review. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_2,synthetic_v2
+Important update,"Hello, this is a reminder to purchase vegetables and household groceries. Kindly complete the necessary arrangements.",email,personal,v2_personal_0,synthetic_v2
+Scheduled activity,Upcoming activity: check the status of the payment refund. Set aside sufficient time for completion.,calendar,finance,v2_finance_6,synthetic_v2
+Pending item,Pending: complete the company's coding challenge. Need to take care of this soon.,note,career,v2_career_7,synthetic_v2
+Travel plan,Pack clothes and essentials for the weekend trip.,note,personal,original_26,original
+Information record,The following activity has been recorded: confirm the timing of the group discussion. Additional details may be provided later.,document,meeting,v2_meeting_12,synthetic_v2
+Follow-up notification,"Following the earlier update, please research the organization before the interview at the earliest convenient opportunity.",email,career,v2_career_13,synthetic_v2
+Technology news,A new computing technology has been announced.,document,general,original_50,original
+Important update,"Hello, this is a reminder to prepare for the human resources interview. Kindly complete the necessary arrangements.",email,career,v2_career_8,synthetic_v2
+Home cleaning,Organize the bedroom and clean the kitchen.,note,personal,original_37,original
+Important update,"Hello, this is a reminder to finish the machine learning practical. Kindly complete the necessary arrangements.",email,academic,v2_academic_10,synthetic_v2
+Pending item,Pending: update the professional networking profile. Need to take care of this soon.,note,career,v2_career_9,synthetic_v2
+Information record,The following activity has been recorded: read the information about public holidays. Additional details may be provided later.,document,general,v2_general_9,synthetic_v2
+Important update,"Hello, this is a reminder to attend the remedial mathematics lecture. Kindly complete the necessary arrangements.",email,academic,v2_academic_13,synthetic_v2
+Information record,The following activity has been recorded: return the borrowed novel. Additional details may be provided later.,document,personal,v2_personal_13,synthetic_v2
+Pending item,Pending: arrange a call with the department coordinator. Need to take care of this soon.,note,meeting,v2_meeting_1,synthetic_v2
+Scheduled activity,Upcoming activity: complete the internship application form. Set aside sufficient time for completion.,calendar,career,v2_career_2,synthetic_v2
+Follow-up notification,"Following the earlier update, please prepare the shopping list at the earliest convenient opportunity.",email,personal,v2_personal_11,synthetic_v2
+Scheduled activity,Upcoming activity: check the notice about software updates. Set aside sufficient time for completion.,calendar,general,v2_general_10,synthetic_v2
+Important update,"Hello, this is a reminder to return the borrowed novel. Kindly complete the necessary arrangements.",email,personal,v2_personal_13,synthetic_v2
+Internal assessment,The internal test covers three units.,document,academic,original_67,original
+Important update,"Hello, this is a reminder to verify the salary deposit. Kindly complete the necessary arrangements.",email,finance,v2_finance_9,synthetic_v2
+Action reminder,Please remember to submit the dissertation literature review before Friday.,note,academic,v2_academic_12,synthetic_v2
+Important update,"Hello, this is a reminder to reschedule the client discussion. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_3,synthetic_v2
+Action reminder,Please remember to review the professor's feedback on the report before Friday.,note,academic,v2_academic_11,synthetic_v2
+Important update,"Hello, this is a reminder to complete the internship application form. Kindly complete the necessary arrangements.",email,career,v2_career_2,synthetic_v2
+Scheduled activity,Upcoming activity: collect the examination admit card. Set aside sufficient time for completion.,calendar,academic,v2_academic_9,synthetic_v2
+Pending item,Pending: prepare the shopping list. Need to take care of this soon.,note,personal,v2_personal_11,synthetic_v2
+Information record,The following activity has been recorded: update the monthly expense budget. Additional details may be provided later.,document,finance,v2_finance_13,synthetic_v2
+Follow-up notification,"Following the earlier update, please water the plants on the balcony at the earliest convenient opportunity.",email,personal,v2_personal_8,synthetic_v2
+Pending item,Pending: review the savings account balance. Need to take care of this soon.,note,finance,v2_finance_11,synthetic_v2
+Important update,"Hello, this is a reminder to revise operating system scheduling algorithms. Kindly complete the necessary arrangements.",email,academic,v2_academic_1,synthetic_v2
+Action reminder,Please remember to book a conference room for the discussion before Friday.,note,meeting,v2_meeting_7,synthetic_v2
+Portfolio,Publish the completed AI project on GitHub.,note,career,original_74,original
+Scheduled activity,Upcoming activity: confirm the timing of the group discussion. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_12,synthetic_v2
+Important update,"Hello, this is a reminder to check the notice about software updates. Kindly complete the necessary arrangements.",email,general,v2_general_10,synthetic_v2
+Follow-up notification,"Following the earlier update, please prepare for the natural language processing viva at the earliest convenient opportunity.",email,academic,v2_academic_3,synthetic_v2
+Action reminder,Please remember to arrange a video call with collaborators before Friday.,note,meeting,v2_meeting_8,synthetic_v2
+Important update,"Hello, this is a reminder to coordinate the stakeholder review session. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_10,synthetic_v2
+Important update,"Hello, this is a reminder to water the plants on the balcony. Kindly complete the necessary arrangements.",email,personal,v2_personal_8,synthetic_v2
+Pending item,Pending: upload the portfolio for the software engineer opening. Need to take care of this soon.,note,career,v2_career_4,synthetic_v2
+Information record,The following activity has been recorded: review the savings account balance. Additional details may be provided later.,document,finance,v2_finance_11,synthetic_v2
+Information record,The following activity has been recorded: coordinate a discussion with the project team. Additional details may be provided later.,document,meeting,v2_meeting_0,synthetic_v2
+Follow-up notification,"Following the earlier update, please confirm the scholarship payment at the earliest convenient opportunity.",email,finance,v2_finance_12,synthetic_v2
+Scheduled activity,Upcoming activity: schedule a consultation with the supervisor. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_9,synthetic_v2
+Salary negotiation,Discuss compensation with the hiring manager.,note,career,original_8,original
+Follow-up notification,"Following the earlier update, please organize the team planning session at the earliest convenient opportunity.",email,meeting,v2_meeting_4,synthetic_v2
+Meeting rescheduled,The discussion has moved to Thursday afternoon.,email,meeting,original_36,original
+Important update,"Hello, this is a reminder to complete the research methodology coursework. Kindly complete the necessary arrangements.",email,academic,v2_academic_7,synthetic_v2
+Important update,"Hello, this is a reminder to follow up on the internship selection process. Kindly complete the necessary arrangements.",email,career,v2_career_12,synthetic_v2
+Pending item,Pending: check the status of the payment refund. Need to take care of this soon.,note,finance,v2_finance_6,synthetic_v2
+Scheduled activity,Upcoming activity: check the notification about network downtime. Set aside sufficient time for completion.,calendar,general,v2_general_4,synthetic_v2
+Shopping list,Purchase shoes and a new backpack.,note,personal,original_59,original
+Pending item,Pending: submit the computer vision laboratory record. Need to take care of this soon.,note,academic,v2_academic_2,synthetic_v2
+Pending item,Pending: confirm availability for the weekly review. Need to take care of this soon.,note,meeting,v2_meeting_2,synthetic_v2
+Action reminder,Please remember to arrange a call with the department coordinator before Friday.,note,meeting,v2_meeting_1,synthetic_v2
+Information record,The following activity has been recorded: research the organization before the interview. Additional details may be provided later.,document,career,v2_career_13,synthetic_v2
+Pending item,Pending: check the updated public transport timetable. Need to take care of this soon.,note,general,v2_general_1,synthetic_v2
+Pending item,Pending: renew the annual insurance premium. Need to take care of this soon.,note,finance,v2_finance_5,synthetic_v2
+Action reminder,Please remember to collect the examination admit card before Friday.,note,academic,v2_academic_9,synthetic_v2
+Scheduled activity,Upcoming activity: pay the outstanding electricity charges. Set aside sufficient time for completion.,calendar,finance,v2_finance_0,synthetic_v2
+Scheduled activity,Upcoming activity: read the notice about scheduled website maintenance. Set aside sufficient time for completion.,calendar,general,v2_general_0,synthetic_v2
+Scheduled activity,Upcoming activity: review the announcement about library opening hours. Set aside sufficient time for completion.,calendar,general,v2_general_2,synthetic_v2
+Stakeholder alignment,Arrange a discussion to agree on project objectives.,note,meeting,original_38,original
+Follow-up notification,"Following the earlier update, please organize a progress update with team members at the earliest convenient opportunity.",email,meeting,v2_meeting_13,synthetic_v2
+Important update,"Hello, this is a reminder to record the household expenditure. Kindly complete the necessary arrangements.",email,finance,v2_finance_7,synthetic_v2
+Action reminder,Please remember to respond to the recruiter about the job opportunity before Friday.,note,career,v2_career_3,synthetic_v2
+Important update,"Hello, this is a reminder to arrange a call with the department coordinator. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_1,synthetic_v2
+Scheduled activity,Upcoming activity: prepare the final year project presentation. Set aside sufficient time for completion.,calendar,academic,v2_academic_8,synthetic_v2
+Scheduled activity,Upcoming activity: replace the damaged phone charger. Set aside sufficient time for completion.,calendar,personal,v2_personal_6,synthetic_v2
+Information record,The following activity has been recorded: review the announcement about library opening hours. Additional details may be provided later.,document,general,v2_general_2,synthetic_v2
+Pending item,Pending: prepare the final year project presentation. Need to take care of this soon.,note,academic,v2_academic_8,synthetic_v2
+Action reminder,Please remember to confirm the timing of the group discussion before Friday.,note,meeting,v2_meeting_12,synthetic_v2
+Action reminder,Please remember to coordinate a discussion with the project team before Friday.,note,meeting,v2_meeting_0,synthetic_v2
+Important update,"Hello, this is a reminder to clear the outstanding invoice amount. Kindly complete the necessary arrangements.",email,finance,v2_finance_10,synthetic_v2
+Pending item,Pending: return the borrowed novel. Need to take care of this soon.,note,personal,v2_personal_13,synthetic_v2
+Pending item,Pending: download the revised semester syllabus. Need to take care of this soon.,note,academic,v2_academic_4,synthetic_v2
+Information record,The following activity has been recorded: prepare the shopping list. Additional details may be provided later.,document,personal,v2_personal_11,synthetic_v2
+Action reminder,Please remember to complete the database management assignment before Friday.,note,academic,v2_academic_0,synthetic_v2
+Follow-up notification,"Following the earlier update, please complete the research methodology coursework at the earliest convenient opportunity.",email,academic,v2_academic_7,synthetic_v2
+Follow-up notification,"Following the earlier update, please update the professional networking profile at the earliest convenient opportunity.",email,career,v2_career_9,synthetic_v2
+Follow-up notification,"Following the earlier update, please confirm the timing of the group discussion at the earliest convenient opportunity.",email,meeting,v2_meeting_12,synthetic_v2
+Important update,"Hello, this is a reminder to complete the database management assignment. Kindly complete the necessary arrangements.",email,academic,v2_academic_0,synthetic_v2
+Action reminder,Please remember to clear the outstanding invoice amount before Friday.,note,finance,v2_finance_10,synthetic_v2
+Pending item,Pending: verify the credit card transaction. Need to take care of this soon.,note,finance,v2_finance_2,synthetic_v2
+Follow-up notification,"Following the earlier update, please submit the travel reimbursement claim at the earliest convenient opportunity.",email,finance,v2_finance_4,synthetic_v2
+Pending item,Pending: book transport for a personal trip. Need to take care of this soon.,note,personal,v2_personal_7,synthetic_v2
+Scheduled activity,Upcoming activity: download the revised semester syllabus. Set aside sufficient time for completion.,calendar,academic,v2_academic_4,synthetic_v2
+Pending item,Pending: submit an updated CV for the graduate trainee role. Need to take care of this soon.,note,career,v2_career_0,synthetic_v2
+Information record,The following activity has been recorded: respond to the recruiter about the job opportunity. Additional details may be provided later.,document,career,v2_career_3,synthetic_v2
+Follow-up notification,"Following the earlier update, please verify the salary deposit at the earliest convenient opportunity.",email,finance,v2_finance_9,synthetic_v2
+Action reminder,Please remember to collect documents for employee onboarding before Friday.,note,career,v2_career_11,synthetic_v2
+Scheduled activity,Upcoming activity: return the borrowed novel. Set aside sufficient time for completion.,calendar,personal,v2_personal_13,synthetic_v2
+Important update,"Hello, this is a reminder to prepare meals for the upcoming week. Kindly complete the necessary arrangements.",email,personal,v2_personal_4,synthetic_v2
+Information record,The following activity has been recorded: book transport for a personal trip. Additional details may be provided later.,document,personal,v2_personal_7,synthetic_v2
+Important update,"Hello, this is a reminder to prepare the shopping list. Kindly complete the necessary arrangements.",email,personal,v2_personal_11,synthetic_v2
+Important update,"Hello, this is a reminder to review the announcement about library opening hours. Kindly complete the necessary arrangements.",email,general,v2_general_2,synthetic_v2
+Information record,The following activity has been recorded: confirm attendance at the project briefing. Additional details may be provided later.,document,meeting,v2_meeting_6,synthetic_v2
+Follow-up notification,"Following the earlier update, please download the revised semester syllabus at the earliest convenient opportunity.",email,academic,v2_academic_4,synthetic_v2
+Follow-up notification,"Following the earlier update, please check the notice about software updates at the earliest convenient opportunity.",email,general,v2_general_10,synthetic_v2
+Important update,"Hello, this is a reminder to complete the company's coding challenge. Kindly complete the necessary arrangements.",email,career,v2_career_7,synthetic_v2
+Action reminder,Please remember to update the monthly expense budget before Friday.,note,finance,v2_finance_13,synthetic_v2
+Meal preparation,Prepare vegetables and plan meals for the week.,note,personal,original_53,original
+Pending item,Pending: practice aptitude questions for campus placements. Need to take care of this soon.,note,career,v2_career_6,synthetic_v2
+Pending item,Pending: register for the supplementary examination. Need to take care of this soon.,note,academic,v2_academic_5,synthetic_v2
+Pending item,Pending: check the notification about network downtime. Need to take care of this soon.,note,general,v2_general_4,synthetic_v2
+Pending item,Pending: book a conference room for the discussion. Need to take care of this soon.,note,meeting,v2_meeting_7,synthetic_v2
+Pending item,Pending: buy a birthday present for a friend. Need to take care of this soon.,note,personal,v2_personal_2,synthetic_v2
+Follow-up notification,"Following the earlier update, please check the notification about network downtime at the earliest convenient opportunity.",email,general,v2_general_4,synthetic_v2
+Follow-up notification,"Following the earlier update, please book a conference room for the discussion at the earliest convenient opportunity.",email,meeting,v2_meeting_7,synthetic_v2
+Scheduled activity,Upcoming activity: review the updated application privacy policy. Set aside sufficient time for completion.,calendar,general,v2_general_8,synthetic_v2
+Action reminder,Please remember to schedule a consultation with the supervisor before Friday.,note,meeting,v2_meeting_9,synthetic_v2
+Scheduled activity,Upcoming activity: confirm attendance at the project briefing. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_6,synthetic_v2
+Information record,The following activity has been recorded: check the notice about software updates. Additional details may be provided later.,document,general,v2_general_10,synthetic_v2
+Action reminder,Please remember to renew the annual insurance premium before Friday.,note,finance,v2_finance_5,synthetic_v2
+Scheduled activity,Upcoming activity: prepare the shopping list. Set aside sufficient time for completion.,calendar,personal,v2_personal_11,synthetic_v2
+Scheduled activity,Upcoming activity: water the plants on the balcony. Set aside sufficient time for completion.,calendar,personal,v2_personal_8,synthetic_v2
+Important update,"Hello, this is a reminder to send invitations for the planning workshop. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_11,synthetic_v2
+Information record,The following activity has been recorded: submit the computer vision laboratory record. Additional details may be provided later.,document,academic,v2_academic_2,synthetic_v2
+Follow-up notification,"Following the earlier update, please attend the remedial mathematics lecture at the earliest convenient opportunity.",email,academic,v2_academic_13,synthetic_v2
+Important update,"Hello, this is a reminder to confirm the timing of the group discussion. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_12,synthetic_v2
+Follow-up notification,"Following the earlier update, please visit the family during the weekend at the earliest convenient opportunity.",email,personal,v2_personal_5,synthetic_v2
+Follow-up notification,"Following the earlier update, please buy a birthday present for a friend at the earliest convenient opportunity.",email,personal,v2_personal_2,synthetic_v2
+Important update,"Hello, this is a reminder to organize the team planning session. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_4,synthetic_v2
+Scheduled activity,Upcoming activity: download the income tax receipt. Set aside sufficient time for completion.,calendar,finance,v2_finance_8,synthetic_v2
+Important update,"Hello, this is a reminder to collect the examination admit card. Kindly complete the necessary arrangements.",email,academic,v2_academic_9,synthetic_v2
+Action reminder,Please remember to review the community service announcement before Friday.,note,general,v2_general_11,synthetic_v2
+Follow-up notification,"Following the earlier update, please prepare for the human resources interview at the earliest convenient opportunity.",email,career,v2_career_8,synthetic_v2
+Action reminder,Please remember to record the household expenditure before Friday.,note,finance,v2_finance_7,synthetic_v2
+Pending item,Pending: review the revised building access guidelines. Need to take care of this soon.,note,general,v2_general_5,synthetic_v2
+Scheduled activity,Upcoming activity: review the professor's feedback on the report. Set aside sufficient time for completion.,calendar,academic,v2_academic_11,synthetic_v2
+Follow-up notification,"Following the earlier update, please download the income tax receipt at the earliest convenient opportunity.",email,finance,v2_finance_8,synthetic_v2
+Information record,The following activity has been recorded: review the lecture on neural networks. Additional details may be provided later.,document,academic,v2_academic_6,synthetic_v2
+Scheduled activity,Upcoming activity: coordinate the stakeholder review session. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_10,synthetic_v2
+Follow-up notification,"Following the earlier update, please complete the internship application form at the earliest convenient opportunity.",email,career,v2_career_2,synthetic_v2
+Information record,The following activity has been recorded: review the updated application privacy policy. Additional details may be provided later.,document,general,v2_general_8,synthetic_v2
+Action reminder,Please remember to research the organization before the interview before Friday.,note,career,v2_career_13,synthetic_v2
+Information record,The following activity has been recorded: prepare for the human resources interview. Additional details may be provided later.,document,career,v2_career_8,synthetic_v2
+Important update,"Hello, this is a reminder to prepare for the natural language processing viva. Kindly complete the necessary arrangements.",email,academic,v2_academic_3,synthetic_v2
+Action reminder,Please remember to download the revised semester syllabus before Friday.,note,academic,v2_academic_4,synthetic_v2
+Scheduled activity,Upcoming activity: pick up the repaired shoes. Set aside sufficient time for completion.,calendar,personal,v2_personal_9,synthetic_v2
+Information record,The following activity has been recorded: organize the team planning session. Additional details may be provided later.,document,meeting,v2_meeting_4,synthetic_v2
+Action reminder,Please remember to confirm attendance at the project briefing before Friday.,note,meeting,v2_meeting_6,synthetic_v2
+Scheduled activity,Upcoming activity: complete the company's coding challenge. Set aside sufficient time for completion.,calendar,career,v2_career_7,synthetic_v2
+Pending item,Pending: review the updated application privacy policy. Need to take care of this soon.,note,general,v2_general_8,synthetic_v2
+Action reminder,Please remember to prepare meals for the upcoming week before Friday.,note,personal,v2_personal_4,synthetic_v2
+Follow-up notification,"Following the earlier update, please update the monthly expense budget at the earliest convenient opportunity.",email,finance,v2_finance_13,synthetic_v2
+Important update,"Hello, this is a reminder to register for the supplementary examination. Kindly complete the necessary arrangements.",email,academic,v2_academic_5,synthetic_v2
+Scheduled activity,Upcoming activity: read the latest institutional circular. Set aside sufficient time for completion.,calendar,general,v2_general_12,synthetic_v2
+Pending item,Pending: transfer the monthly accommodation rent. Need to take care of this soon.,note,finance,v2_finance_3,synthetic_v2
+Important update,"Hello, this is a reminder to read the announcement about road closures. Kindly complete the necessary arrangements.",email,general,v2_general_6,synthetic_v2
+System notification,The server has restarted successfully.,email,general,original_43,original
+Follow-up notification,"Following the earlier update, please revise operating system scheduling algorithms at the earliest convenient opportunity.",email,academic,v2_academic_1,synthetic_v2
+Action reminder,Please remember to review the updated application privacy policy before Friday.,note,general,v2_general_8,synthetic_v2
+Action reminder,Please remember to buy a birthday present for a friend before Friday.,note,personal,v2_personal_2,synthetic_v2
+Important update,"Hello, this is a reminder to review the lecture on neural networks. Kindly complete the necessary arrangements.",email,academic,v2_academic_6,synthetic_v2
+Pending item,Pending: renew the gym membership. Need to take care of this soon.,note,personal,v2_personal_10,synthetic_v2
+Academic results,Semester examination grades have been published.,email,academic,original_44,original
+Important update,"Hello, this is a reminder to submit the dissertation literature review. Kindly complete the necessary arrangements.",email,academic,v2_academic_12,synthetic_v2
+Personal goals,Develop a consistent daily exercise habit.,note,personal,original_65,original
+Important update,"Hello, this is a reminder to transfer the monthly accommodation rent. Kindly complete the necessary arrangements.",email,finance,v2_finance_3,synthetic_v2
+Service announcement,The website will undergo scheduled maintenance.,email,general,original_85,original
+Scheduled activity,Upcoming activity: apply for the data scientist vacancy. Set aside sufficient time for completion.,calendar,career,v2_career_10,synthetic_v2
+Action reminder,Please remember to prepare for the technical recruitment assessment before Friday.,note,career,v2_career_1,synthetic_v2
+Scheduled activity,Upcoming activity: clear the outstanding invoice amount. Set aside sufficient time for completion.,calendar,finance,v2_finance_10,synthetic_v2
+Pending item,Pending: finish the machine learning practical. Need to take care of this soon.,note,academic,v2_academic_10,synthetic_v2
+Laundry,Wash clothes and arrange the wardrobe.,note,personal,original_12,original
+Standup,Share progress and blockers with team members.,calendar,meeting,original_35,original
+Hiring update,The company has announced its selected candidates.,email,career,original_28,original
+Scheduled activity,Upcoming activity: submit the dissertation literature review. Set aside sufficient time for completion.,calendar,academic,v2_academic_12,synthetic_v2
+Information record,The following activity has been recorded: complete the research methodology coursework. Additional details may be provided later.,document,academic,v2_academic_7,synthetic_v2
+Scheduled activity,Upcoming activity: update the professional networking profile. Set aside sufficient time for completion.,calendar,career,v2_career_9,synthetic_v2
+Important update,"Hello, this is a reminder to visit the family during the weekend. Kindly complete the necessary arrangements.",email,personal,v2_personal_5,synthetic_v2
+Information record,The following activity has been recorded: renew the gym membership. Additional details may be provided later.,document,personal,v2_personal_10,synthetic_v2
+Follow-up notification,"Following the earlier update, please practice aptitude questions for campus placements at the earliest convenient opportunity.",email,career,v2_career_6,synthetic_v2
+Information record,The following activity has been recorded: check the notification about network downtime. Additional details may be provided later.,document,general,v2_general_4,synthetic_v2
+Loan installment,The next EMI is due on Monday.,email,finance,original_95,original
+Tutorial,Solve the questions provided by the professor.,document,academic,original_51,original
+Action reminder,Please remember to apply for the data scientist vacancy before Friday.,note,career,v2_career_10,synthetic_v2
+Pending item,Pending: arrange decorations for the family celebration. Need to take care of this soon.,note,personal,v2_personal_12,synthetic_v2
+Pending item,Pending: coordinate a discussion with the project team. Need to take care of this soon.,note,meeting,v2_meeting_0,synthetic_v2
+Action reminder,Please remember to read the notice about scheduled website maintenance before Friday.,note,general,v2_general_0,synthetic_v2
+Information record,The following activity has been recorded: attend the remedial mathematics lecture. Additional details may be provided later.,document,academic,v2_academic_13,synthetic_v2
+Information record,The following activity has been recorded: prepare meals for the upcoming week. Additional details may be provided later.,document,personal,v2_personal_4,synthetic_v2
+Information record,The following activity has been recorded: check the updated public transport timetable. Additional details may be provided later.,document,general,v2_general_1,synthetic_v2
+Credit card,Clear the outstanding credit card balance.,email,finance,original_41,original
+Scheduled activity,Upcoming activity: read the announcement about road closures. Set aside sufficient time for completion.,calendar,general,v2_general_6,synthetic_v2
+Action reminder,Please remember to check the updated public transport timetable before Friday.,note,general,v2_general_1,synthetic_v2
+Scheduled activity,Upcoming activity: upload the portfolio for the software engineer opening. Set aside sufficient time for completion.,calendar,career,v2_career_4,synthetic_v2
+Scheduled activity,Upcoming activity: book a conference room for the discussion. Set aside sufficient time for completion.,calendar,meeting,v2_meeting_7,synthetic_v2
+Action reminder,Please remember to transfer the monthly accommodation rent before Friday.,note,finance,v2_finance_3,synthetic_v2
+Information record,The following activity has been recorded: arrange a call with the department coordinator. Additional details may be provided later.,document,meeting,v2_meeting_1,synthetic_v2
+Important update,"Hello, this is a reminder to arrange a video call with collaborators. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_8,synthetic_v2
+Scheduled activity,Upcoming activity: follow up on the internship selection process. Set aside sufficient time for completion.,calendar,career,v2_career_12,synthetic_v2
+Important update,"Hello, this is a reminder to practice aptitude questions for campus placements. Kindly complete the necessary arrangements.",email,career,v2_career_6,synthetic_v2
+Team invitation,Please confirm your availability for the discussion.,email,meeting,original_4,original
+Information record,The following activity has been recorded: follow up on the internship selection process. Additional details may be provided later.,document,career,v2_career_12,synthetic_v2
+Follow-up notification,"Following the earlier update, please check the weather advisory at the earliest convenient opportunity.",email,general,v2_general_7,synthetic_v2
+Follow-up notification,"Following the earlier update, please review the announcement about library opening hours at the earliest convenient opportunity.",email,general,v2_general_2,synthetic_v2
+Information record,The following activity has been recorded: organize a progress update with team members. Additional details may be provided later.,document,meeting,v2_meeting_13,synthetic_v2
+Information record,The following activity has been recorded: complete the database management assignment. Additional details may be provided later.,document,academic,v2_academic_0,synthetic_v2
+Information record,The following activity has been recorded: complete the company's coding challenge. Additional details may be provided later.,document,career,v2_career_7,synthetic_v2
+Information record,The following activity has been recorded: buy a birthday present for a friend. Additional details may be provided later.,document,personal,v2_personal_2,synthetic_v2
+Important update,"Hello, this is a reminder to review the revised building access guidelines. Kindly complete the necessary arrangements.",email,general,v2_general_5,synthetic_v2
+Important update,"Hello, this is a reminder to read the information about public holidays. Kindly complete the necessary arrangements.",email,general,v2_general_9,synthetic_v2
+Pending item,Pending: review the employment offer letter. Need to take care of this soon.,note,career,v2_career_5,synthetic_v2
+Follow-up notification,"Following the earlier update, please arrange a call with the department coordinator at the earliest convenient opportunity.",email,meeting,v2_meeting_1,synthetic_v2
+Pending item,Pending: submit the dissertation literature review. Need to take care of this soon.,note,academic,v2_academic_12,synthetic_v2
+Scheduled activity,Upcoming activity: complete the database management assignment. Set aside sufficient time for completion.,calendar,academic,v2_academic_0,synthetic_v2
+Information record,The following activity has been recorded: submit the travel reimbursement claim. Additional details may be provided later.,document,finance,v2_finance_4,synthetic_v2
+Follow-up notification,"Following the earlier update, please review the employment offer letter at the earliest convenient opportunity.",email,career,v2_career_5,synthetic_v2
+Homework,Complete exercises on probability distributions.,note,academic,original_61,original
+Information record,The following activity has been recorded: schedule a consultation with the supervisor. Additional details may be provided later.,document,meeting,v2_meeting_9,synthetic_v2
+Policy update,Updated terms of service are now available.,document,general,original_47,original
+Conference call,Join the scheduled online conference.,email,meeting,original_32,original
+Pending item,Pending: send invitations for the planning workshop. Need to take care of this soon.,note,meeting,v2_meeting_11,synthetic_v2
+Pending item,Pending: pay the outstanding electricity charges. Need to take care of this soon.,note,finance,v2_finance_0,synthetic_v2
+Pending item,Pending: clear the outstanding invoice amount. Need to take care of this soon.,note,finance,v2_finance_10,synthetic_v2
+Scheduled activity,Upcoming activity: respond to the recruiter about the job opportunity. Set aside sufficient time for completion.,calendar,career,v2_career_3,synthetic_v2
+Scheduled activity,Upcoming activity: review the lecture on neural networks. Set aside sufficient time for completion.,calendar,academic,v2_academic_6,synthetic_v2
+Study plan,Revise probability and linear algebra this week.,note,academic,original_27,original
+Scheduled activity,Upcoming activity: check the updated public transport timetable. Set aside sufficient time for completion.,calendar,general,v2_general_1,synthetic_v2
+Important update,"Hello, this is a reminder to arrange decorations for the family celebration. Kindly complete the necessary arrangements.",email,personal,v2_personal_12,synthetic_v2
+Scheduled activity,Upcoming activity: prepare for the human resources interview. Set aside sufficient time for completion.,calendar,career,v2_career_8,synthetic_v2
+Pending item,Pending: pick up the repaired shoes. Need to take care of this soon.,note,personal,v2_personal_9,synthetic_v2
+Scheduled activity,Upcoming activity: research the organization before the interview. Set aside sufficient time for completion.,calendar,career,v2_career_13,synthetic_v2
+Action reminder,Please remember to share the agenda for the committee meeting before Friday.,note,meeting,v2_meeting_5,synthetic_v2
+Action reminder,Please remember to submit the travel reimbursement claim before Friday.,note,finance,v2_finance_4,synthetic_v2
+Information record,The following activity has been recorded: send invitations for the planning workshop. Additional details may be provided later.,document,meeting,v2_meeting_11,synthetic_v2
+Important update,"Hello, this is a reminder to book a conference room for the discussion. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_7,synthetic_v2
+Action reminder,Please remember to prepare the shopping list before Friday.,note,personal,v2_personal_11,synthetic_v2
+Action reminder,Please remember to complete the research methodology coursework before Friday.,note,academic,v2_academic_7,synthetic_v2
+Rent payment,Transfer the monthly rent to the landlord.,note,finance,original_62,original
+Pending item,Pending: replace the damaged phone charger. Need to take care of this soon.,note,personal,v2_personal_6,synthetic_v2
+Scheduled activity,Upcoming activity: register for the supplementary examination. Set aside sufficient time for completion.,calendar,academic,v2_academic_5,synthetic_v2
+Important update,"Hello, this is a reminder to review the community service announcement. Kindly complete the necessary arrangements.",email,general,v2_general_11,synthetic_v2
+Information record,The following activity has been recorded: read the notice about scheduled website maintenance. Additional details may be provided later.,document,general,v2_general_0,synthetic_v2
+Investment statement,Review the performance of the investment portfolio.,document,finance,original_64,original
+Public announcement,The local authority has issued new guidelines.,document,general,original_14,original
+Action reminder,Please remember to finish the machine learning practical before Friday.,note,academic,v2_academic_10,synthetic_v2
+Birthday reminder,Wish your friend a happy birthday tomorrow.,calendar,personal,original_40,original
+Action reminder,Please remember to renew the gym membership before Friday.,note,personal,v2_personal_10,synthetic_v2
+Important update,"Hello, this is a reminder to share the agenda for the committee meeting. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_5,synthetic_v2
+Important update,"Hello, this is a reminder to prepare for the technical recruitment assessment. Kindly complete the necessary arrangements.",email,career,v2_career_1,synthetic_v2
+Action reminder,Please remember to practice aptitude questions for campus placements before Friday.,note,career,v2_career_6,synthetic_v2
+Subscription renewal,The annual subscription fee will be deducted.,email,finance,original_52,original
+Important update,"Hello, this is a reminder to confirm the scholarship payment. Kindly complete the necessary arrangements.",email,finance,v2_finance_12,synthetic_v2
+Important update,"Hello, this is a reminder to renew the annual insurance premium. Kindly complete the necessary arrangements.",email,finance,v2_finance_5,synthetic_v2
+Follow-up notification,"Following the earlier update, please collect documents for employee onboarding at the earliest convenient opportunity.",email,career,v2_career_11,synthetic_v2
+Follow-up notification,"Following the earlier update, please prepare meals for the upcoming week at the earliest convenient opportunity.",email,personal,v2_personal_4,synthetic_v2
+Follow-up notification,"Following the earlier update, please organize the bedroom wardrobe at the earliest convenient opportunity.",email,personal,v2_personal_3,synthetic_v2
+Pending item,Pending: check the notification about water supply interruption. Need to take care of this soon.,note,general,v2_general_13,synthetic_v2
+Follow-up notification,"Following the earlier update, please pay the outstanding electricity charges at the earliest convenient opportunity.",email,finance,v2_finance_0,synthetic_v2
+Pending item,Pending: respond to the recruiter about the job opportunity. Need to take care of this soon.,note,career,v2_career_3,synthetic_v2
+Follow-up notification,"Following the earlier update, please finish the machine learning practical at the earliest convenient opportunity.",email,academic,v2_academic_10,synthetic_v2
+Follow-up notification,"Following the earlier update, please arrange a video call with collaborators at the earliest convenient opportunity.",email,meeting,v2_meeting_8,synthetic_v2
+Scheduled activity,Upcoming activity: book transport for a personal trip. Set aside sufficient time for completion.,calendar,personal,v2_personal_7,synthetic_v2
+Pending item,Pending: revise operating system scheduling algorithms. Need to take care of this soon.,note,academic,v2_academic_1,synthetic_v2
+Follow-up notification,"Following the earlier update, please confirm attendance at the project briefing at the earliest convenient opportunity.",email,meeting,v2_meeting_6,synthetic_v2
+Course registration,Register for elective subjects next semester.,email,academic,original_1,original
+Action reminder,Please remember to check the weather advisory before Friday.,note,general,v2_general_7,synthetic_v2
+Savings goal,Set aside money for emergency expenses.,note,finance,original_80,original
+Important update,"Hello, this is a reminder to upload the portfolio for the software engineer opening. Kindly complete the necessary arrangements.",email,career,v2_career_4,synthetic_v2
+Library books,Return the database textbook before Monday.,note,academic,original_34,original
+Information record,The following activity has been recorded: arrange decorations for the family celebration. Additional details may be provided later.,document,personal,v2_personal_12,synthetic_v2
+Important update,"Hello, this is a reminder to organize a progress update with team members. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_13,synthetic_v2
+Information record,The following activity has been recorded: organize the bedroom wardrobe. Additional details may be provided later.,document,personal,v2_personal_3,synthetic_v2
+Action reminder,Please remember to reschedule the client discussion before Friday.,note,meeting,v2_meeting_3,synthetic_v2
+Committee session,Members will discuss proposed changes.,calendar,meeting,original_91,original
+Pending item,Pending: confirm the scholarship payment. Need to take care of this soon.,note,finance,v2_finance_12,synthetic_v2
+Pending item,Pending: update the monthly expense budget. Need to take care of this soon.,note,finance,v2_finance_13,synthetic_v2
+Important update,"Hello, this is a reminder to apply for the data scientist vacancy. Kindly complete the necessary arrangements.",email,career,v2_career_10,synthetic_v2
+Internship opening,Applications are open for data science interns.,email,career,original_13,original
+Pending item,Pending: download the income tax receipt. Need to take care of this soon.,note,finance,v2_finance_8,synthetic_v2
+Pending item,Pending: confirm attendance at the project briefing. Need to take care of this soon.,note,meeting,v2_meeting_6,synthetic_v2
+Pending item,Pending: review the monthly bank account statement. Need to take care of this soon.,note,finance,v2_finance_1,synthetic_v2
+Information record,The following activity has been recorded: review the professor's feedback on the report. Additional details may be provided later.,document,academic,v2_academic_11,synthetic_v2
+Action reminder,Please remember to check the notification about water supply interruption before Friday.,note,general,v2_general_13,synthetic_v2
+Information record,The following activity has been recorded: water the plants on the balcony. Additional details may be provided later.,document,personal,v2_personal_8,synthetic_v2
+Pending item,Pending: review the community service announcement. Need to take care of this soon.,note,general,v2_general_11,synthetic_v2
+Action reminder,Please remember to arrange decorations for the family celebration before Friday.,note,personal,v2_personal_12,synthetic_v2
+Pending item,Pending: apply for the data scientist vacancy. Need to take care of this soon.,note,career,v2_career_10,synthetic_v2
+Information record,The following activity has been recorded: check the weather advisory. Additional details may be provided later.,document,general,v2_general_7,synthetic_v2
+Pending item,Pending: prepare for the technical recruitment assessment. Need to take care of this soon.,note,career,v2_career_1,synthetic_v2
+Important update,"Hello, this is a reminder to book transport for a personal trip. Kindly complete the necessary arrangements.",email,personal,v2_personal_7,synthetic_v2
+Action reminder,Please remember to return the borrowed novel before Friday.,note,personal,v2_personal_13,synthetic_v2
+Community update,New public facilities have been inaugurated.,document,general,original_58,original
+Action reminder,Please remember to book transport for a personal trip before Friday.,note,personal,v2_personal_7,synthetic_v2
+Scheduled activity,Upcoming activity: check the weather advisory. Set aside sufficient time for completion.,calendar,general,v2_general_7,synthetic_v2
+Action reminder,Please remember to follow up on the internship selection process before Friday.,note,career,v2_career_12,synthetic_v2
+Weekend activity,Watch a movie with friends.,calendar,personal,original_21,original
+Important update,"Hello, this is a reminder to download the income tax receipt. Kindly complete the necessary arrangements.",email,finance,v2_finance_8,synthetic_v2
+Pending item,Pending: prepare meals for the upcoming week. Need to take care of this soon.,note,personal,v2_personal_4,synthetic_v2
+Information record,The following activity has been recorded: finish the machine learning practical. Additional details may be provided later.,document,academic,v2_academic_10,synthetic_v2
+Action reminder,Please remember to verify the credit card transaction before Friday.,note,finance,v2_finance_2,synthetic_v2
+Follow-up notification,"Following the earlier update, please prepare for the technical recruitment assessment at the earliest convenient opportunity.",email,career,v2_career_1,synthetic_v2
+Important update,"Hello, this is a reminder to confirm attendance at the project briefing. Kindly complete the necessary arrangements.",email,meeting,v2_meeting_6,synthetic_v2
+Follow-up notification,"Following the earlier update, please coordinate the stakeholder review session at the earliest convenient opportunity.",email,meeting,v2_meeting_10,synthetic_v2
+Follow-up notification,"Following the earlier update, please pick up the repaired shoes at the earliest convenient opportunity.",email,personal,v2_personal_9,synthetic_v2
+Important update,"Hello, this is a reminder to update the monthly expense budget. Kindly complete the necessary arrangements.",email,finance,v2_finance_13,synthetic_v2
+Scheduled activity,Upcoming activity: record the household expenditure. Set aside sufficient time for completion.,calendar,finance,v2_finance_7,synthetic_v2
+Information record,The following activity has been recorded: register for the supplementary examination. Additional details may be provided later.,document,academic,v2_academic_5,synthetic_v2
+Pending item,Pending: complete the database management assignment. Need to take care of this soon.,note,academic,v2_academic_0,synthetic_v2
+Action reminder,Please remember to organize the team planning session before Friday.,note,meeting,v2_meeting_4,synthetic_v2
+Invoice,Review the amount payable for purchased services.,document,finance,original_87,original
+Scheduled activity,Upcoming activity: prepare meals for the upcoming week. Set aside sufficient time for completion.,calendar,personal,v2_personal_4,synthetic_v2
+Action reminder,Please remember to review the savings account balance before Friday.,note,finance,v2_finance_11,synthetic_v2
+Information record,The following activity has been recorded: review the employment offer letter. Additional details may be provided later.,document,career,v2_career_5,synthetic_v2
+Information record,The following activity has been recorded: visit the family during the weekend. Additional details may be provided later.,document,personal,v2_personal_5,synthetic_v2
+Important update,"Hello, this is a reminder to download the revised semester syllabus. Kindly complete the necessary arrangements.",email,academic,v2_academic_4,synthetic_v2
+Placement drive,Microsoft is hiring machine learning engineers.,email,career,original_20,original
+Financial planning,Estimate expected income and expenditure.,note,finance,original_71,original
+Information record,The following activity has been recorded: revise operating system scheduling algorithms. Additional details may be provided later.,document,academic,v2_academic_1,synthetic_v2
+Action reminder,Please remember to review the monthly bank account statement before Friday.,note,finance,v2_finance_1,synthetic_v2
+Pending item,Pending: purchase vegetables and household groceries. Need to take care of this soon.,note,personal,v2_personal_0,synthetic_v2
+Action reminder,Please remember to revise operating system scheduling algorithms before Friday.,note,academic,v2_academic_1,synthetic_v2
