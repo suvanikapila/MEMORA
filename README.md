@@ -674,3 +674,111 @@ to categorize incoming information.
 - Out-of-vocabulary words
 - Single-label classification
 - Real-world generalization not yet established
+## Advanced Machine Learning Experimentation
+
+MEMORA includes a consolidated machine learning experimentation
+framework for document classification and model optimization.
+
+### Implemented Features
+
+- Linear and Polynomial Regression experiments
+- Ridge, Lasso and Elastic Net regularization
+- Comparison of nine classification algorithms
+- Stratified 4-fold cross-validation
+- Hyperparameter optimization using GridSearchCV
+- TF-IDF feature optimization
+- Bias-variance and generalization gap analysis
+- Automated performance reports and visualizations
+- Model serialization using Joblib
+- Model metadata and traceability
+
+### Baseline Model Comparison
+
+| Algorithm | CV Accuracy | CV Macro-F1 |
+|---|---:|---:|
+| Logistic Regression | 71.88% | 68.87% |
+| Linear SVM | 70.83% | 67.95% |
+| Naive Bayes | 70.83% | 67.90% |
+| RBF SVM | 69.79% | 66.59% |
+| KNN | 64.58% | 62.33% |
+| Random Forest | 41.67% | 37.91% |
+| Gradient Boosting | 37.50% | 34.52% |
+| Decision Tree | 35.42% | 32.92% |
+| AdaBoost | 23.96% | 22.14% |
+
+### Hyperparameter Optimization Results
+
+| Model | Baseline F1 | Tuned F1 | Improvement |
+|---|---:|---:|---:|
+| Linear SVM | 67.95% | 72.55% | +4.60 pp |
+| Logistic Regression | 68.87% | 71.28% | +2.41 pp |
+| Naive Bayes | 67.90% | 69.56% | +1.66 pp |
+
+### Selected Development Candidate
+
+TF-IDF + Linear SVM
+
+- Development CV Accuracy: 73.96%
+- Development CV Macro-F1: 72.55%
+- Total dataset samples: 120
+- Development samples: 96
+- Excluded previous test samples: 24
+- Number of categories: 6
+- Cross-validation folds: 4
+- Hyperparameter configurations evaluated: 48
+- Total model fits: 231
+- Experiment runtime: 15.12 seconds
+
+### Best Hyperparameters
+
+- Classifier: LinearSVC
+- C: 10
+- N-gram range: (1, 1)
+- Sublinear TF: False
+
+### Model Artifacts
+
+- `ml/artifacts/candidate_classifier.joblib`
+- `ml/artifacts/candidate_metadata.json`
+
+### Experiment Reports
+
+- `ml/reports/regression_comparison.csv`
+- `ml/reports/regression_comparison.png`
+- `ml/reports/advanced_baseline_comparison.csv`
+- `ml/reports/tuned_model_comparison.csv`
+- `ml/reports/advanced_model_comparison.png`
+- `ml/reports/generalization_analysis.png`
+- `ml/reports/tuning_improvement.png`
+
+### Run Experiments
+
+Regression experiment:
+
+    python ml/experiments/regression_experiment.py
+
+Advanced classification experiment:
+
+    python ml/experiments/advanced_model_comparison.py
+
+### Key Findings
+
+- Linear classifiers performed better than tree-based models
+  on the current sparse text dataset.
+- Hyperparameter optimization improved development performance.
+- Unigrams performed better than unigrams combined with bigrams
+  in the selected configurations.
+- Perfect training performance did not guarantee generalization.
+- Unknown vocabulary can produce unreliable predictions.
+
+### Current Limitations
+
+- Small and synthetic training dataset.
+- Significant generalization gaps across multiple classifiers.
+- Potential optimism in hyperparameter selection scores.
+- Independent evaluation is pending.
+- Model abstention and uncertainty handling are not implemented.
+- ML pipeline integration with FastAPI is pending.
+
+The serialized model is a development candidate and is not yet
+considered production-ready.

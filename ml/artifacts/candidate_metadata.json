@@ -1,0 +1,25 @@
+{
+    "model_name": "Linear SVM",
+    "cv_macro_f1": 0.7255411255411256,
+    "cv_folds": 4,
+    "training_samples": 96,
+    "categories": [
+        "academic",
+        "career",
+        "finance",
+        "general",
+        "meeting",
+        "personal"
+    ],
+    "best_parameters": {
+        "classifier__C": 10,
+        "vectorizer__ngram_range": [
+            1,
+            1
+        ],
+        "vectorizer__sublinear_tf": false
+    },
+    "status": "development_candidate",
+    "dataset_type": "synthetic",
+    "independent_evaluation_completed": false
+}

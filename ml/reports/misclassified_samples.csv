@@ -1,4 +1,4 @@
-text,actual_category,predicted_category,max_probability,correct
+git log --oneline -5text,actual_category,predicted_category,max_probability,correct
 Viva preparation Study dependency parsing and feature structures.,academic,personal,0.21044007479624285,False
 Offer letter Review the employment terms and joining date.,career,finance,0.2204341257817951,False
 Research paper Complete the literature review for crop classification.,academic,career,0.18644673136757847,False

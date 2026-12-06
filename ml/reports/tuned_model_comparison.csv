@@ -1,0 +1,4 @@
+model,baseline_macro_f1,tuned_macro_f1,improvement,tuned_accuracy,train_macro_f1,std_macro_f1,generalization_gap,configurations_tested,best_parameters
+Linear SVM,0.6795424482924483,0.7255411255411256,0.045998677248677344,0.7395833333333334,1.0,0.0687408673855951,0.2744588744588744,16,"{""classifier__C"": 10, ""vectorizer__ngram_range"": [1, 1], ""vectorizer__sublinear_tf"": false}"
+Logistic Regression,0.6886821511821513,0.7127765752765753,0.024094424094424083,0.7291666666666666,1.0,0.06917870457554674,0.28722342472342466,16,"{""classifier__C"": 100, ""vectorizer__ngram_range"": [1, 1], ""vectorizer__sublinear_tf"": true}"
+Naive Bayes,0.6790133477633478,0.6955597643097643,0.01654641654641653,0.7187499999999999,1.0,0.08525745795604295,0.3044402356902357,16,"{""classifier__alpha"": 0.5, ""vectorizer__ngram_range"": [1, 1], ""vectorizer__sublinear_tf"": true}"

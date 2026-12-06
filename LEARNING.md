@@ -262,3 +262,185 @@ Natural Language Processing and Machine Learning.
 - Unknown words can produce meaningless predictions.
 - Correct predictions do not guarantee high confidence.
 - Small datasets can produce unstable evaluation results.
+## Day 5 - Advanced Machine Learning and Model Optimization
+
+### Learning Objectives
+
+- Understand major classical machine learning algorithms.
+- Understand model complexity and generalization.
+- Learn hyperparameter optimization techniques.
+- Compare classification algorithms experimentally.
+- Save trained models for future backend integration.
+
+### Concepts Covered
+
+#### Regression
+
+- Linear Regression
+- Ordinary Least Squares
+- Gradient Descent
+- Polynomial Regression
+- MAE, MSE, RMSE and R-squared
+- Bias-variance trade-off
+- Underfitting and overfitting
+- Ridge Regression (L2 regularization)
+- Lasso Regression (L1 regularization)
+- Elastic Net (L1 + L2 regularization)
+
+#### Support Vector Machines
+
+- Hyperplanes and decision boundaries
+- Support vectors
+- Maximum margin classification
+- Hard margin and soft margin
+- Slack variables
+- Hinge loss and squared hinge loss
+- Regularization parameter C
+- Kernel trick
+- Linear, Polynomial, RBF and Sigmoid kernels
+- Gamma parameter
+- One-vs-Rest and One-vs-One classification
+
+#### Decision Trees
+
+- Root, internal and leaf nodes
+- Entropy
+- Information Gain
+- Gini Impurity
+- ID3, C4.5 and CART
+- Pre-pruning and post-pruning
+- Cost-complexity pruning
+
+#### Ensemble Learning
+
+- Bootstrap sampling
+- Bagging
+- Random Forest
+- Out-of-Bag evaluation
+- Boosting
+- AdaBoost
+- Gradient Boosting
+- XGBoost
+- LightGBM
+- CatBoost
+- Stacking and meta-learners
+- Feature importance and interpretability
+
+#### K-Nearest Neighbours
+
+- Lazy learning and eager learning
+- Parametric and non-parametric learning
+- Euclidean distance
+- Manhattan distance
+- Minkowski distance
+- Chebyshev distance
+- Hamming distance
+- Cosine similarity and cosine distance
+- Dot product
+- Feature scaling
+- Weighted KNN
+- Curse of dimensionality
+- Nearest-neighbour search
+- KD-Tree, Ball Tree, ANN, HNSW and IVFFlat
+
+#### Hyperparameter Optimization
+
+- Parameters vs hyperparameters
+- GridSearchCV
+- RandomizedSearchCV
+- Bayesian optimization
+- Exploration vs exploitation
+- Successive Halving
+- Learning curves
+- Validation curves
+- Nested cross-validation
+- Pipeline hyperparameter optimization
+- Multiple evaluation metrics
+
+#### Model Engineering
+
+- Generalization gap
+- Model serialization
+- Joblib
+- Model metadata
+- Model traceability
+- Out-of-vocabulary detection
+- Model abstention
+- Independent model evaluation
+
+### Practical Implementation
+
+Created the following experiments:
+
+- `ml/experiments/regression_experiment.py`
+- `ml/experiments/advanced_model_comparison.py`
+
+Implemented:
+
+- Comparison of seven regression configurations.
+- Comparison of nine classification algorithms.
+- Stratified 4-fold cross-validation.
+- Hyperparameter optimization of the top three classifiers.
+- Automated model selection using Macro-F1.
+- Generalization gap analysis.
+- Automated CSV and visualization reports.
+- Serialization of the selected ML pipeline.
+- Model metadata generation.
+
+### Regression Experiment Results
+
+| Model | Train R2 | Test R2 |
+|---|---:|---:|
+| Linear Regression | 0.2571 | 0.5354 |
+| Polynomial Degree 2 | 0.8268 | 0.8651 |
+| Polynomial Degree 5 | 0.8339 | 0.8731 |
+| Polynomial Degree 15 | 0.8591 | 0.8370 |
+| Ridge | 0.8343 | 0.8748 |
+| Lasso | 0.8257 | 0.8750 |
+| Elastic Net | 0.8203 | 0.8800 |
+
+Elastic Net achieved the highest test R2 on the experimental
+split, while Lasso achieved the lowest MAE.
+
+### Classification Experiment Results
+
+- Previous best model: Logistic Regression
+- Previous best CV Macro-F1: 68.87%
+- New development candidate: Linear SVM
+- Tuned CV Macro-F1: 72.55%
+- Tuned CV Accuracy: 73.96%
+- Overall improvement: 3.68 percentage points
+- Hyperparameter configurations evaluated: 48
+- Total model fits: 231
+- Experiment runtime: 15.12 seconds
+
+### Key Learnings
+
+- Increasing model complexity does not always improve performance.
+- Regularization can improve generalization.
+- Perfect training accuracy can indicate overfitting.
+- Linear classifiers are effective for sparse text features.
+- More features do not necessarily improve classification.
+- Hyperparameters must be optimized using validation data.
+- Preprocessing should be performed inside ML pipelines.
+- Cosine similarity is important for text retrieval and RAG.
+- Dataset quality is as important as algorithm selection.
+- Model serialization avoids unnecessary retraining during inference.
+- Unknown vocabulary can lead to meaningless predictions.
+- Development CV scores are not independent test scores.
+
+### Pending Improvements
+
+- Expand and diversify the classification dataset.
+- Study unsupervised learning and dimensionality reduction.
+- Perform independent model evaluation.
+- Implement model abstention and uncertainty handling.
+- Integrate the trained classifier with FastAPI.
+
+### Day 5 Outcome
+
+Completed advanced classical machine learning experimentation,
+hyperparameter optimization and development candidate selection.
+
+MEMORA now has a serialized classification pipeline that can
+be evaluated further and integrated into the backend.
