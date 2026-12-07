@@ -444,3 +444,59 @@ hyperparameter optimization and development candidate selection.
 
 MEMORA now has a serialized classification pipeline that can
 be evaluated further and integrated into the backend.
+## Day 7: ML Model Serving and Backend Integration
+
+### Concepts Learned
+
+| Concept | Understanding |
+|---------|---------------|
+| Training | Learning model parameters from data |
+| Inference | Using a trained model for predictions |
+| Model Serving | Making inference available to applications |
+| Serialization | Saving and restoring trained models |
+| Model Versioning | Tracking deployed model versions |
+| Model Lifecycle | Loading, validating and serving models |
+| Defensive Programming | Validating inputs and dependencies |
+| Graceful Degradation | Maintaining functionality during failures |
+| Fault Isolation | Preventing one component failure from affecting others |
+| Transaction Boundaries | Separating independent database operations |
+| Abstention | Rejecting unreliable predictions |
+| Human-in-the-loop | Allowing users to correct AI decisions |
+| Stale Predictions | Predictions based on outdated information |
+| Regression Testing | Checking existing functionality after changes |
+| Parameterized Testing | Testing multiple inputs with reusable logic |
+| Deterministic Testing | Testing behaviour with controlled inputs |
+| Fault Injection | Simulating failures to verify reliability |
+| Observability | Monitoring system behaviour and performance |
+| Cold Start | Initial model loading and initialization |
+| Warm Inference | Prediction using an already loaded model |
+| Tail Latency | Latency of the slowest portion of requests |
+
+### Practical Implementation
+
+- Integrated a calibrated scikit-learn classifier with FastAPI.
+- Implemented a reusable ML inference service.
+- Extended PostgreSQL schema with ten AI metadata columns.
+- Applied Alembic migration 0003.
+- Integrated automatic classification into ingestion.
+- Implemented category correction and manual reclassification.
+- Added ML service health monitoring.
+- Created automated ML service and integration tests.
+- Implemented inference performance benchmarking.
+
+### Key Engineering Decisions
+
+1. Load the model once per server process.
+2. Store original information before performing inference.
+3. Preserve model predictions separately from user corrections.
+4. Abstain instead of forcing unreliable classifications.
+5. Reclassify information when its textual content changes.
+6. Avoid logging private user information.
+7. Keep model training separate from production inference.
+
+### Key Learning Outcome
+
+Understood how to transform an offline machine learning
+experiment into a persistent, API-driven ML application
+with uncertainty handling, user feedback, testing and
+performance monitoring.

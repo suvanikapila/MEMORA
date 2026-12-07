@@ -138,7 +138,7 @@ def test_list_information(client, monkeypatch):
 
     monkeypatch.setattr(
         "backend.app.api.notes.list_notes",
-        lambda db, user_id, source, limit: [
+        lambda db, user_id, source=None, limit=10, category=None, classification_status=None: [
             {
                 "note_id": record["note_id"],
                 **record["data"]

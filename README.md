@@ -955,3 +955,57 @@ Day 7 - ML Backend Integration
 - Model versioning.
 - User feedback and category correction.
 - Automated integration testing.
+
+## Phase 5: ML Model Serving and Intelligent Classification
+
+### Implemented Features
+
+- Reusable ML inference service with startup model loading.
+- Model artifact validation and version tracking.
+- Automatic classification of ingested notes and documents.
+- Confidence and margin-based prediction abstention.
+- Persistent AI metadata in PostgreSQL.
+- Alembic migration 0003 for classification metadata.
+- Graceful degradation when the ML model is unavailable.
+- Manual reclassification of existing information.
+- Human-in-the-loop category correction.
+- Filtering by effective category and classification status.
+- Automatic reclassification after content modification.
+- Content-hash-based stale prediction protection.
+- User ownership enforcement for AI operations.
+
+### New API Endpoints
+
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| GET | /ml/health | Check ML service availability |
+| POST | /notes/{note_id}/classify | Reclassify information |
+| PATCH | /notes/{note_id}/category | Correct category |
+
+### Classification Lifecycle
+
+Pending -> Classified / Abstained / Failed
+
+Original information is committed before ML processing,
+allowing information ingestion to survive inference failures.
+
+### Testing and Performance
+
+- Backend regression testing.
+- ML inference and artifact validation tests.
+- Deterministic confidence and margin tests.
+- Fault injection and failure-handling tests.
+- Mocked API integration and authorization tests.
+- Inference latency benchmarking using 600 predictions.
+- Mean, median, p95 and p99 latency measurement.
+
+### Current Limitations
+
+- Training and evaluation datasets are synthetic.
+- Real-world model validation is pending.
+- Inference is currently synchronous.
+- Automatic background retries are not implemented.
+- User corrections are not yet used for retraining.
+- Production load and database integration testing are pending.
+
+Application version: 0.5.0

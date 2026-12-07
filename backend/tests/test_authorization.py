@@ -1,6 +1,6 @@
 
 from unittest.mock import MagicMock
-
+from unittest.mock import patch
 from backend.app.services.note_service import find_owned_note
 from backend.app.models.information import Information
 
@@ -65,21 +65,28 @@ def test_delete_passes_user_id(
     )
 
 
-def test_list_passes_user_id(
-    client, monkeypatch, mock_db
-):
+def test_list_passes_user_id(client, mock_db):
 
-    service = MagicMock(return_value=[])
+    with patch(
+        "backend.app.api.notes.list_notes"
+    ) as mock_list:
 
-    monkeypatch.setattr(
-        "backend.app.api.notes.list_notes",
-        service
-    )
+        mock_list.return_value = []
 
-    response = client.get("/notes")
+        response = client.get("/notes")
 
-    assert response.status_code == 200
+        assert response.status_code == 200
 
-    service.assert_called_once_with(
-        mock_db, 1, None, 10
-    )
+        mock_list.assert_called_once_with(
+            mock_db,
+            1,
+            source=None,
+            limit=10,
+            category=None,
+            classification_status=None,
+        )
+
+        assert response.json() == {
+            "count": 0,
+            "data": [],
+        }

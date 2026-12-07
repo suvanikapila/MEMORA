@@ -1,0 +1,12 @@
+{
+    "total_predictions": 600,
+    "model_loading_ms": 1947.506,
+    "mean_latency_ms": 1.813,
+    "median_latency_ms": 1.786,
+    "p95_latency_ms": 1.982,
+    "p99_latency_ms": 2.236,
+    "maximum_latency_ms": 3.326,
+    "classified": 600,
+    "abstained": 0,
+    "failed": 0
+}

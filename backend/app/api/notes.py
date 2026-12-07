@@ -1,28 +1,33 @@
-
 from typing import Literal
 
 from fastapi import (
     APIRouter,
+    Depends,
+    HTTPException,
     Path,
     Query,
-    HTTPException,
     Response,
-    Depends
 )
 
 from sqlalchemy.orm import Session
 
 from backend.app.database import get_db
-from backend.app.models.user import User
 from backend.app.dependencies.auth import get_current_user
+from backend.app.models.user import User
 from backend.app.exceptions import DuplicateNoteError
 
 from backend.app.schemas.information import (
     InformationInput,
+    InformationUpdate,
     InformationResponse,
     IngestionResponse,
     InformationListResponse,
-    InformationUpdate
+    CategoryCorrection,
+)
+
+from backend.app.utils.classification import (
+    Category,
+    ClassificationStatus,
 )
 
 from backend.app.services.note_service import (
@@ -31,7 +36,9 @@ from backend.app.services.note_service import (
     list_notes,
     replace_note,
     patch_note,
-    delete_note
+    delete_note,
+    reclassify_note,
+    correct_category,
 )
 
 
@@ -40,65 +47,39 @@ router = APIRouter(tags=["Information"])
 
 @router.post(
     "/ingest",
+    response_model=IngestionResponse,
     status_code=201,
-    response_model=IngestionResponse
 )
 def ingest_information(
-    info: InformationInput,
+    data: InformationInput,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user),
 ):
 
     try:
 
         result = create_note(
             db,
-            info.model_dump(),
-            current_user.user_id
+            data.model_dump(),
+            current_user.user_id,
         )
 
-    except DuplicateNoteError as error:
+        return {
+            "message": "Information ingested successfully",
+            **result,
+        }
+
+    except DuplicateNoteError:
 
         raise HTTPException(
             status_code=409,
-            detail=str(error)
-        ) from error
-
-    return {
-        "message": "Information stored successfully",
-        **result
-    }
-
-
-@router.get(
-    "/notes/{note_id}",
-    response_model=InformationResponse
-)
-def get_note(
-    note_id: int = Path(gt=0),
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
-):
-
-    result = retrieve_note(
-        db,
-        note_id,
-        current_user.user_id
-    )
-
-    if result is None:
-
-        raise HTTPException(
-            status_code=404,
-            detail="Note not found"
+            detail="Information already exists",
         )
-
-    return result
 
 
 @router.get(
     "/notes",
-    response_model=InformationListResponse
+    response_model=InformationListResponse,
 )
 def get_notes(
     source: Literal[
@@ -107,33 +88,60 @@ def get_notes(
 
     limit: int = Query(default=10, ge=1, le=100),
 
-    db: Session = Depends(get_db),
+    category: Category | None = None,
 
-    current_user: User = Depends(get_current_user)
+    classification_status: ClassificationStatus | None = None,
+
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
 
-    results = list_notes(
+    notes = list_notes(
         db,
         current_user.user_id,
-        source,
-        limit
+        source=source,
+        limit=limit,
+        category=category,
+        classification_status=classification_status,
     )
 
     return {
-        "count": len(results),
-        "data": results
+        "count": len(notes),
+        "data": notes,
     }
+
+
+@router.get(
+    "/notes/{note_id}",
+    response_model=InformationResponse,
+)
+def get_note(
+    note_id: int = Path(gt=0),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+
+    result = retrieve_note(
+        db,
+        note_id,
+        current_user.user_id,
+    )
+
+    if result is None:
+        raise HTTPException(404, "Information not found")
+
+    return result
 
 
 @router.put(
     "/notes/{note_id}",
-    response_model=InformationResponse
+    response_model=InformationResponse,
 )
 def update_note(
-    info: InformationInput,
+    data: InformationInput,
     note_id: int = Path(gt=0),
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user),
 ):
 
     try:
@@ -141,36 +149,28 @@ def update_note(
         result = replace_note(
             db,
             note_id,
-            info.model_dump(),
-            current_user.user_id
+            data.model_dump(),
+            current_user.user_id,
         )
 
-    except DuplicateNoteError as error:
-
-        raise HTTPException(
-            status_code=409,
-            detail=str(error)
-        ) from error
+    except DuplicateNoteError:
+        raise HTTPException(409, "Information already exists")
 
     if result is None:
-
-        raise HTTPException(
-            status_code=404,
-            detail="Note not found"
-        )
+        raise HTTPException(404, "Information not found")
 
     return result
 
 
 @router.patch(
     "/notes/{note_id}",
-    response_model=InformationResponse
+    response_model=InformationResponse,
 )
 def partially_update_note(
-    info: InformationUpdate,
+    data: InformationUpdate,
     note_id: int = Path(gt=0),
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user),
 ):
 
     try:
@@ -178,48 +178,82 @@ def partially_update_note(
         result = patch_note(
             db,
             note_id,
-            info.model_dump(exclude_unset=True),
-            current_user.user_id
+            data.model_dump(exclude_unset=True),
+            current_user.user_id,
         )
 
-    except DuplicateNoteError as error:
-
-        raise HTTPException(
-            status_code=409,
-            detail=str(error)
-        ) from error
+    except DuplicateNoteError:
+        raise HTTPException(409, "Information already exists")
 
     if result is None:
-
-        raise HTTPException(
-            status_code=404,
-            detail="Note not found"
-        )
+        raise HTTPException(404, "Information not found")
 
     return result
 
 
 @router.delete(
     "/notes/{note_id}",
-    status_code=204
+    status_code=204,
 )
 def remove_note(
     note_id: int = Path(gt=0),
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user),
 ):
 
     deleted = delete_note(
         db,
         note_id,
-        current_user.user_id
+        current_user.user_id,
     )
 
     if not deleted:
-
-        raise HTTPException(
-            status_code=404,
-            detail="Note not found"
-        )
+        raise HTTPException(404, "Information not found")
 
     return Response(status_code=204)
+
+
+@router.post(
+    "/notes/{note_id}/classify",
+    response_model=InformationResponse,
+)
+def classify_note_again(
+    note_id: int = Path(gt=0),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+
+    result = reclassify_note(
+        db,
+        note_id,
+        current_user.user_id,
+    )
+
+    if result is None:
+        raise HTTPException(404, "Information not found")
+
+    return result
+
+
+@router.patch(
+    "/notes/{note_id}/category",
+    response_model=InformationResponse,
+)
+def update_category(
+    data: CategoryCorrection,
+    note_id: int = Path(gt=0),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+
+    result = correct_category(
+        db,
+        note_id,
+        current_user.user_id,
+        data.category,
+    )
+
+    if result is None:
+        raise HTTPException(404, "Information not found")
+
+    return result
