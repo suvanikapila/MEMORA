@@ -1044,3 +1044,80 @@ remains the default backend model.
 
 Develop an authentic, anonymized and validated
 dataset before final model selection.
+## Phase 7 — Generative AI and Real-World Data Preparation
+
+### Authentic Dataset Preparation
+
+- Acquired the Berkeley Annotated Enron email dataset.
+- Analysed 1,702 annotated email messages.
+- Examined 53 original annotation categories.
+- Analysed class distribution, missing values,
+  document lengths and duplicate records.
+- Developed a preprocessing pipeline for:
+  - Email parsing
+  - Text normalization
+  - Quoted-text removal
+  - PII redaction
+  - Exact duplicate detection
+  - Near-duplicate detection
+  - Group-aware dataset preparation
+  - Weak supervision
+  - Human annotation
+
+### Generative AI Integration
+
+- Integrated Google Gemini using the official Python SDK.
+- Configured environment-based API authentication.
+- Successfully performed cloud-based LLM inference.
+- Implemented prompt engineering for information extraction.
+- Developed structured JSON generation using JSON Schema.
+- Implemented Pydantic-based response validation.
+- Developed a reusable LLM extraction service.
+
+### Intelligent Information Extraction
+
+The extraction service supports:
+
+- Document summarization
+- Information categorization
+- Task extraction
+- Deadline extraction
+- Event detection
+- Named entity extraction
+- Relative date interpretation
+- Uncertainty reporting
+- Source evidence verification
+
+### Reliability and Privacy
+
+- External processing disabled by default.
+- Environment-based credential management.
+- Request timeout configuration.
+- Retry mechanism with exponential backoff.
+- API error classification.
+- Graceful failure handling.
+- Prompt injection mitigation.
+- Evidence-based extraction filtering.
+- Token consumption and latency monitoring.
+
+### Initial LLM Inference Results
+
+| Metric | Result |
+|---|---|
+| Model | Gemini 3.5 Flash-Lite |
+| Inference latency | 5.949 seconds |
+| Input tokens | 192 |
+| Output tokens | 177 |
+| Total tokens | 369 |
+| Approximate output throughput | 29.75 tokens/second |
+
+### Current Limitations
+
+- Authentic dataset privacy and usage review is pending.
+- Human-verified dataset labels are pending.
+- Authentic dataset retraining is pending.
+- Structured extraction accuracy requires formal evaluation.
+- Evidence matching does not guarantee semantic correctness.
+- External API availability and quotas may vary.
+- LLM extraction is not yet integrated into ingestion endpoints.
+- Extracted tasks and events are not yet persisted or executed.
