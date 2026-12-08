@@ -1009,3 +1009,38 @@ allowing information ingestion to survive inference failures.
 - Production load and database integration testing are pending.
 
 Application version: 0.5.0
+## Phase 6: Deep Learning Experimentation
+
+MEMORA includes an experimental PyTorch-based
+neural network for information classification.
+
+### Features
+
+- Group-aware training and validation splitting
+- TF-IDF feature representation
+- Multilayer Perceptron architecture
+- ReLU activation and dropout regularization
+- Cross-entropy loss
+- AdamW optimization
+- Mini-batch training
+- Early stopping and checkpoint restoration
+- Independent benchmark evaluation
+- Learning curve visualization
+- Classical ML versus deep learning comparison
+- Model serialization and reload verification
+
+### Experimental Limitations
+
+- Current datasets are synthetic.
+- Real-world generalization remains unverified.
+- Neural network confidence is not calibrated.
+- Classical ML and neural network training
+  conditions are not identical.
+
+The existing calibrated classical ML classifier
+remains the default backend model.
+
+### Next Phase
+
+Develop an authentic, anonymized and validated
+dataset before final model selection.

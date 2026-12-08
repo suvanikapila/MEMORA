@@ -500,3 +500,48 @@ Understood how to transform an offline machine learning
 experiment into a persistent, API-driven ML application
 with uncertainty handling, user feedback, testing and
 performance monitoring.
+## Day 8 — Deep Learning and Generative AI
+
+### Concepts Covered
+
+| Topic | Concepts |
+|---|---|
+| Neural Networks | Perceptron, ANN, MLP |
+| Forward Propagation | Weights, biases, logits |
+| Backpropagation | Chain rule, gradients |
+| Activation Functions | ReLU, Sigmoid, Tanh, GELU, Softmax |
+| Loss Functions | MSE, MAE, BCE, Cross-Entropy |
+| Optimizers | SGD, Momentum, RMSProp, Adam, AdamW |
+| Regularization | Dropout, L1, L2, Early Stopping |
+| Normalization | BatchNorm, LayerNorm, RMSNorm |
+| Sequential Models | RNN, LSTM, GRU |
+| Attention | Query, Key, Value, Self-Attention |
+| Transformers | Multi-Head Attention, Positional Encoding |
+| Language Models | BERT, GPT, T5 |
+| LLM Training | Pretraining, SFT, RLHF, DPO |
+| LLM Inference | Temperature, Top-k, Top-p |
+| Tokenization | BPE, WordPiece, Unigram |
+| Prompt Engineering | Zero-shot, Few-shot, Structured Prompts |
+| Model Adaptation | Transfer Learning, PEFT, LoRA, QLoRA |
+| Model Compression | Quantization, Pruning, Distillation |
+| PyTorch | Tensors, DataLoader, nn.Module, Autograd |
+| Evaluation | Learning Curves, Macro-F1, Checkpoints |
+
+### Practical Implementation
+
+- Implemented a CPU-compatible PyTorch MLP.
+- Developed custom training and evaluation loops.
+- Implemented dropout and early stopping.
+- Generated evaluation reports and visualizations.
+- Compared neural and classical classification approaches.
+
+### Key Engineering Decisions
+
+- Deep learning does not automatically outperform
+  classical machine learning.
+- Reliable data is essential for generalization.
+- Synthetic evaluation is insufficient to establish
+  real-world reliability.
+- Large language models will be accessed through
+  pretrained APIs instead of training from scratch.
+- Final model selection requires authentic evaluation.
