@@ -643,3 +643,76 @@ with Pydantic validation.
 Developed the foundation of a hybrid AI system
 combining classical machine learning, deep learning
 and generative AI.
+
+# Day 10 — Embeddings and Semantic Memory
+
+## Concepts Covered
+
+- Sparse and dense representations
+- Embedding matrices
+- Word2Vec: CBOW and Skip-gram
+- Negative sampling
+- GloVe and FastText
+- Contextual embeddings
+- Sentence Transformers
+- Contrastive learning
+- Triplet loss and InfoNCE
+- Bi-encoders and cross-encoders
+- Cosine similarity
+- Euclidean and Manhattan distance
+- Dot product and vector normalization
+- Gemini embedding models
+- Vector databases and pgvector
+- Exact and approximate nearest-neighbour search
+- HNSW and IVFFlat
+- Document chunking and overlap
+- Persistent semantic memory
+- Atomic transactions and row-level locking
+- Idempotency and stale memory detection
+- Semantic search and metadata filtering
+- BM25 and hybrid retrieval fundamentals
+- Precision@K, Recall@K, MRR, MAP and NDCG
+- Retrieval threshold calibration
+
+## Practical Implementation
+
+- Word embedding experiments
+- Sentence embedding experiments
+- Vector similarity experiments
+- Gemini embedding service
+- Chunking service
+- Alembic migration 0004
+- SQLAlchemy vector model
+- Persistent memory service
+- Semantic search service
+- Retrieval evaluation experiment
+- Semantic memory API router
+
+## Verified Results
+
+Gemini retrieval experiment:
+
+- Top-1 Accuracy: 1.0
+- Recall@3: 1.0
+- MRR@3: 1.0
+- Document batch latency: 2066.895 ms
+- Query batch latency: 1207.776 ms
+
+Chunking experiment:
+
+- Original document: 4936 characters
+- Generated chunks: 5
+- Non-whitespace content coverage: 100%
+- All chunking tests passed
+
+## Pending Verification
+
+- Persistent memory integration tests
+- Database retrieval metrics
+- API integration tests
+- Independent retrieval evaluation
+- Production similarity threshold calibration
+
+## Next Milestone
+
+Retrieval-Augmented Generation (RAG)

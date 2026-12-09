@@ -7,7 +7,7 @@ from backend.app.database import Base, engine
 
 from backend.app.models.user import User
 from backend.app.models.information import Information
-
+from backend.app.models.memory_chunk import MemoryChunk
 
 config = context.config
 

@@ -1121,3 +1121,56 @@ The extraction service supports:
 - External API availability and quotas may vary.
 - LLM extraction is not yet integrated into ingestion endpoints.
 - Extracted tasks and events are not yet persisted or executed.
+
+## Phase 8 — Semantic Memory and Vector Retrieval
+
+MEMORA introduces persistent semantic memory using
+Gemini embeddings and PostgreSQL with pgvector.
+
+### Features
+
+- 768-dimensional Gemini embeddings
+- Boundary-aware document chunking with overlap
+- Persistent vector storage
+- Batched embedding generation
+- Cosine similarity search
+- User-isolated semantic retrieval
+- Source-based metadata filtering
+- Stale embedding detection
+- Idempotent document indexing
+- Atomic embedding persistence
+- Cascade deletion
+- Explicit external processing authorization
+
+### New API Endpoints
+
+- POST /notes/{note_id}/memory
+- GET /notes/{note_id}/memory
+- DELETE /notes/{note_id}/memory
+- POST /search/semantic
+
+### Retrieval Evaluation
+
+The initial Gemini embedding experiment achieved:
+
+- Top-1 Accuracy: 100%
+- Recall@3: 100%
+- MRR@3: 1.0
+
+These results were measured on ten controlled synthetic
+queries and do not establish real-world retrieval quality.
+
+The chunking service passed its validation experiment.
+
+Database persistence, retrieval integration and API
+verification are tracked separately.
+
+### Current Limitations
+
+- Character-based rather than token-aware chunking
+- Experimental similarity threshold
+- Exact vector search without ANN indexing
+- Manual document indexing
+- Synchronous external API requests
+- Independent retrieval benchmark pending
+- Automatic re-indexing and RAG pending

@@ -11,7 +11,7 @@ from backend.app.logging_config import configure_logging
 from backend.app.services.ml_service import ml_service
 from backend.app.dependencies.auth import get_current_user
 from backend.app.models.user import User
-
+from backend.app.api.memory import router as memory_router
 
 logger = configure_logging()
 
@@ -46,7 +46,7 @@ app = FastAPI(
 app.include_router(notes_router)
 app.include_router(auth_router)
 app.include_router(documents_router)
-
+app.include_router(memory_router)
 
 @app.middleware("http")
 async def log_requests(request: Request, call_next):
