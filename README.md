@@ -1174,3 +1174,67 @@ verification are tracked separately.
 - Synchronous external API requests
 - Independent retrieval benchmark pending
 - Automatic re-indexing and RAG pending
+
+## Phase 9 — Advanced Retrieval-Augmented Generation
+
+MEMORA introduces conversational question answering
+over stored personal information using a modular
+Retrieval-Augmented Generation pipeline.
+
+### Features
+
+- Semantic retrieval using Gemini embeddings
+- Lexical retrieval using BM25
+- Hybrid search using Reciprocal Rank Fusion
+- Local cross-encoder reranking
+- Conversational query rewriting
+- Context budgeting and duplicate removal
+- Document diversity control
+- Structured LLM generation
+- Source citations and citation validation
+- Insufficient-context abstention
+- Explicit external processing authorization
+- Token consumption and latency tracking
+- Graceful reranking fallback
+
+### Technology
+
+- Google Gemini
+- PostgreSQL and pgvector
+- rank-bm25
+- Sentence Transformers
+- MiniLM cross-encoder
+- FastAPI and Pydantic
+
+### API
+
+POST /rag/ask
+
+Supports:
+
+- Semantic and hybrid retrieval modes
+- Optional reranking
+- Conversation history
+- Metadata filtering
+- Configurable retrieval parameters
+- Answers with supporting sources
+
+### Evaluation
+
+- Automated context construction tests
+- Citation validation tests
+- Privacy authorization tests
+- Reciprocal Rank Fusion tests
+- Query rewriting tests
+- Functional RAG evaluation
+
+### Current Limitations
+
+- Conversation history is client-managed
+- BM25 index is rebuilt per request
+- Context budget is character-based
+- Retrieval thresholds require calibration
+- Citation validity does not guarantee faithfulness
+- Prompt injection resistance is not guaranteed
+- Independent real-world evaluation is pending
+- External API availability and quotas apply

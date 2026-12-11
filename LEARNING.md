@@ -716,3 +716,68 @@ Chunking experiment:
 ## Next Milestone
 
 Retrieval-Augmented Generation (RAG)
+
+# Day 11 — Retrieval-Augmented Generation
+
+## Concepts Covered
+
+- RAG fundamentals and architecture
+- RAG vs fine-tuning
+- Naive, advanced and agentic RAG
+- Context windows and token budgets
+- Context construction
+- Grounded generation
+- Prompt engineering
+- Structured LLM outputs
+- Source attribution
+- Citation validation
+- Hallucination mitigation
+- Prompt injection
+- Abstention mechanisms
+
+## Implementation
+
+- RAG schemas
+- Context construction service
+- Gemini RAG generation service
+- Citation validation
+- RAG API integration
+- Token and latency monitoring
+
+# Day 12 — Advanced RAG
+
+## Concepts Covered
+
+- Lexical retrieval
+- BM25 ranking
+- Hybrid search
+- Reciprocal Rank Fusion
+- Bi-encoders vs cross-encoders
+- Cross-encoder reranking
+- Conversational RAG
+- Query rewriting
+- Retrieval relevance
+- Context precision and recall
+- Faithfulness
+- Answer correctness
+- RAG evaluation frameworks
+
+## Implementation
+
+- BM25 lexical search service
+- Hybrid retrieval service
+- Local MiniLM reranking service
+- Conversational query rewriting
+- Advanced RAG endpoint
+- Automated RAG tests
+
+## Verification
+
+- Record actual automated test results
+- Record functional evaluation outcomes
+- Independent real-world benchmark pending
+- Faithfulness evaluation pending
+
+## Next Milestone
+
+Gmail, Outlook and Calendar integration.
