@@ -1,5 +1,18 @@
 
-# MEMORA — Engineering Learning Journal
+# MEMORA — Engineering Learning Handbook
+
+**Snapshot: 12 December 2026 | Day 15, Module 2**
+
+This handbook preserves the chronological learning record. Earlier limitations and next milestones describe their historical stage, not current project status. See README.md for the current implementation. Concepts studied are not necessarily features implemented.
+
+## Contents
+
+- Days 1–3: Backend, database, security and ETL
+- Days 4–8: NLP, ML, evaluation, serving and deep learning
+- Days 9–12: Data-centric AI, LLMs, embeddings and RAG
+- Days 13–15: OAuth, synchronization, companion and agent orchestration
+- Technical reference: formulas, design decisions and interview revision
+
 
 ## Day 1 — 2 December 2026
 
@@ -444,6 +457,102 @@ hyperparameter optimization and development candidate selection.
 
 MEMORA now has a serialized classification pipeline that can
 be evaluated further and integrated into the backend.
+## Day 6 - Advanced ML Evaluation and Reliability
+
+### Concepts Learned
+
+#### Unsupervised Learning
+- Supervised vs unsupervised learning.
+- K-Means and K-Means++.
+- Centroids, inertia and WCSS.
+- Elbow method and silhouette score.
+- Hierarchical clustering and linkage methods.
+- DBSCAN: core, border and noise points.
+- Gaussian Mixture Models.
+- Davies-Bouldin and Calinski-Harabasz scores.
+- Adjusted Rand Index and Normalized Mutual Information.
+
+#### Dimensionality Reduction
+- Curse of dimensionality.
+- Feature selection vs feature extraction.
+- PCA, covariance, eigenvalues and eigenvectors.
+- Explained variance ratio.
+- SVD and Truncated SVD.
+- Latent Semantic Analysis.
+- t-SNE and UMAP.
+- Dimensionality reduction inside ML pipelines.
+
+#### Dataset Engineering
+- Data-centric vs model-centric AI.
+- Data quality and augmentation.
+- Class imbalance and class weighting.
+- Oversampling, undersampling, SMOTE and ADASYN.
+- Hard negatives and ambiguous samples.
+- Annotation guidelines.
+- Dataset versioning.
+- Group-aware splitting and leakage prevention.
+
+#### Advanced Evaluation
+- ROC curve and AUC.
+- True Positive Rate and False Positive Rate.
+- Sensitivity and specificity.
+- Precision-Recall curve.
+- One-vs-Rest and One-vs-One evaluation.
+- Held-out benchmark evaluation.
+- Model selection bias and error analysis.
+
+#### Model Reliability
+- Decision scores vs probabilities.
+- Probability calibration.
+- Platt Scaling.
+- Isotonic Regression.
+- Temperature Scaling.
+- Reliability diagrams.
+- Brier Score and Expected Calibration Error.
+- Out-of-fold predictions.
+- Confidence thresholds and margins.
+- Model abstention.
+- Coverage, selective accuracy and selective risk.
+- Aleatoric and epistemic uncertainty.
+- Out-of-distribution detection.
+- Hybrid AI and model cascading.
+
+### Practical Implementation
+
+- Dataset V2 generation script.
+- Automated dataset quality checks.
+- PCA and Truncated SVD experiments.
+- Clustering algorithm comparison.
+- Group-aware classifier comparison.
+- Calibrated classification pipeline.
+- Confidence threshold selection.
+- Held-out benchmark evaluation pipeline.
+- Model serialization and metadata generation.
+- Inference smoke tests.
+
+### Key Takeaways
+
+- More data does not necessarily mean better data.
+- Related samples must remain in the same validation partition.
+- ROC-AUC measures ranking ability, not accuracy.
+- High confidence does not guarantee correctness.
+- Reliable AI systems should abstain when uncertain.
+- Synthetic evaluation cannot establish real-world reliability.
+- Deployment requires security, monitoring and failure recovery.
+
+### Historical next milestone
+
+Day 7 - ML Backend Integration
+
+- Reusable inference service.
+- Persistent classification metadata.
+- Automatic document classification.
+- Graceful failure handling.
+- Model versioning.
+- User feedback and category correction.
+- Automated integration testing.
+
+
 ## Day 7: ML Model Serving and Backend Integration
 
 ### Concepts Learned
@@ -545,7 +654,7 @@ performance monitoring.
 - Large language models will be accessed through
   pretrained APIs instead of training from scratch.
 - Final model selection requires authentic evaluation.
-# Day 9 — Data-Centric AI and Generative AI
+## Day 9 — Data-Centric AI and Generative AI
 
 ## Concepts Learned
 
@@ -644,7 +753,7 @@ Developed the foundation of a hybrid AI system
 combining classical machine learning, deep learning
 and generative AI.
 
-# Day 10 — Embeddings and Semantic Memory
+## Day 10 — Embeddings and Semantic Memory
 
 ## Concepts Covered
 
@@ -717,7 +826,7 @@ Chunking experiment:
 
 Retrieval-Augmented Generation (RAG)
 
-# Day 11 — Retrieval-Augmented Generation
+## Day 11 — Retrieval-Augmented Generation
 
 ## Concepts Covered
 
@@ -744,7 +853,7 @@ Retrieval-Augmented Generation (RAG)
 - RAG API integration
 - Token and latency monitoring
 
-# Day 12 — Advanced RAG
+## Day 12 — Advanced RAG
 
 ## Concepts Covered
 
@@ -780,4 +889,99 @@ Retrieval-Augmented Generation (RAG)
 
 ## Next Milestone
 
-Gmail, Outlook and Calendar integration.
+Google Gmail, Calendar and Tasks integration (Outlook deferred because of authorization constraints).
+
+## Day 13 — OAuth and Google integrations
+
+### Theory and implementation
+
+OAuth 2.0 delegates scoped access without giving MEMORA the Google password. The authorization code flow redirects to Google, receives a short-lived code and exchanges it for tokens. State protects against request forgery; PKCE binds the code to a verifier using a SHA-256 challenge. Access tokens authorize API calls; refresh tokens obtain replacement access tokens. OAuth is not itself the same as authentication; MEMORA maintains its own JWT login.
+
+Implemented Google web OAuth client, Gmail read-only, Calendar read/write scopes and Tasks access. `connected_account.py` stores encrypted tokens and account metadata; `oauth_state.py` stores hashed state, encrypted verifier and expiry. Migration 0005 adds these entities. Fernet provides authenticated encryption at rest for tokens; its key must remain separate from the database. The service consumes state once, validates scopes, refreshes expiring tokens and handles invalid grants. HTTPX fetches Gmail messages, upcoming calendar events and incomplete tasks. Gmail MIME parsing prefers plain text; HTML fallback is limited. Calendar times carry offsets; Google Tasks due dates are date-only.
+
+**Design lesson:** OAuth consent is not permission to transmit personal data to an LLM. These are separate authorization boundaries. Testing-mode refresh tokens may expire; disconnect/reconnect and concurrency need careful handling. Outlook was deferred after university-account authorization failure; do not claim Microsoft integration.
+
+## Day 14 — Persistent synchronization, scheduling and desktop capture
+
+### Synchronization and identity
+
+A content hash identifies exact normalized content, whereas an external identity identifies the same remote object across edits. Use `(user_id, provider, account, source, external_id)` for upserts; task identity includes list ID and task ID. Migration 0006 adds external metadata and the task source. The service normalizes external records, locks the account/record, inserts or updates, preserves user corrections, resets stale classification and reports counts. Repeat sync observed five unchanged records and zero failures.
+
+Idempotency means repeating an operation has the same intended effect. Upsert is useful for sync, but remote POST creation is not automatically idempotent. An HTTP timeout can occur after a provider has already created an object; blindly retrying can duplicate it. Reconciliation compares remote and local state. Selected deletes and task completions are reconciled immediately; create/update are normally picked up later. Remote success and local failure cannot be rolled back as a single database transaction.
+
+### Scheduling and concurrency
+
+APScheduler BackgroundScheduler runs interval jobs in the backend process. `max_instances=1`, coalescing and misfire handling reduce overlap; a process-local lock coordinates manual sync and direct Google actions. Each job uses its own database session. Environment allowlists restrict scheduled users. Successful automatic sync was observed on 12 December. This is not a durable distributed scheduler: multiple workers would require distributed locking, persistent jobs and recovery. A reminder engine is still pending.
+
+### Windows companion
+
+Watchdog observes create/modify/move events in a selected inbox directory. A queue decouples callbacks from upload processing. The processor validates file type, size and path, waits for stable size/mtime, computes SHA-256 and uploads through an authenticated HTTPX client. The server remains the authority for duplicate detection. Plyer notifications and pystray controls provide local feedback; threading events coordinate pause and stop. Credentials are entered interactively and the JWT is kept in memory.
+
+Startup notification was observed. Full tray and document regression remains pending. The companion must remain running; it has no durable queue, automatic startup or persistent retry ledger. Pause may drop events, in-flight uploads may finish, and expired JWTs require login. File stability checks reduce but do not eliminate races. Only authorized folder monitoring is in scope.
+
+## Day 15 — Agentic AI (Modules 1–2)
+
+### Concepts
+
+An LLM generates or classifies language; an agent coordinates state, decisions and tools to accomplish a goal. A workflow is an explicit graph of steps. LangGraph provides StateGraph, nodes, edges, conditional routing, START/END and optional checkpointing. A state schema defines information shared between nodes; a node returns updates, and conditional edges determine the next step. A compiled graph can be invoked with initial state.
+
+### Implementation
+
+- `agents/state.py`: typed state with authenticated user ID, message, consent, intent, selected tool, approval flags, status and response.
+- `schemas/agent.py`: validated request, classification and response schemas.
+- `agents/intent_router.py`: Gemini structured intent classification, brief rationale, consent gate and failure handling.
+- `agents/graph.py`: classification node, conditional routes, information/action/clarification nodes and compiled `memora_graph`.
+- `api/agent.py`: authenticated POST `/agent/chat`, initial state construction and response mapping.
+
+Information routes select RAG, extraction or general response. Action routes select Google Calendar, Google Tasks or reminder service and mark approval required. Unsupported or ambiguous requests receive clarification; no-consent requests stop before external inference. No actual tool is invoked by these nodes yet. The rationale is a short classification explanation, not a guarantee of correct reasoning.
+
+### Verification and debugging
+
+Five manual scenarios reported passed: calendar action, memory recall, task action, ambiguous request and denied external consent. An import error showed Python could locate `api/agent.py` but could not import `router`; ensure the router is defined and saved. The file `agents/graph.py` exports the variable `memora_graph`; a separate `memora_graph.py` is unnecessary. Verify imports independently and inspect `app.openapi()['paths']` before restarting Uvicorn. The Gemini client is initialized using `rag_service.initialize()` and `rag_service.client`, not an assumed `get_client()` method.
+
+### Next modules
+
+Actual tool execution, structured action planning, human approval, persistent checkpointing and agent evaluation. Approval flags alone are not an approval mechanism. A future approval record should bind the authenticated user to the exact validated action, expire appropriately and prevent replay.
+
+## Technical reference — mathematical foundations
+
+| Concept | Formula / interpretation |
+|---|---|
+| TF-IDF | tf(t,d) × idf(t); smoothed sklearn IDF = ln((1+n)/(1+df))+1 |
+| Naive Bayes | P(c given x) proportional to P(c) times product of conditional feature probabilities; multinomial model uses token counts |
+| Logistic regression | sigmoid(z)=1/(1+exp(-z)); multiclass softmax normalizes exp(logits) |
+| Cross-entropy | -sum(y_i log(p_i)); penalizes low probability on the true class |
+| SVM | minimize 0.5||w||² + C sum(max(0,1-y_i(w·x_i+b))) for linear soft-margin hinge formulation |
+| Entropy / Gini | -sum(p log2 p) / 1-sum(p²); splitting reduces weighted impurity |
+| Regression | MAE=mean(abs(y-yhat)); MSE=mean((y-yhat)²); RMSE=sqrt(MSE); R²=1-SSE/SST |
+| Regularization | Ridge adds L2 squared norm; Lasso adds L1 norm; Elastic Net combines both |
+| Precision / Recall | TP/(TP+FP) and TP/(TP+FN) |
+| F1 / Macro-F1 | 2PR/(P+R); macro averages per-class F1 equally |
+| Calibration | Brier score compares probabilities with one-hot outcomes; ECE sums bin-weighted absolute confidence/accuracy gaps |
+| Selective risk | Errors among accepted predictions / accepted predictions; coverage = accepted / all |
+| K-Means | Minimize sum of squared distances to assigned centroids |
+| Silhouette | (b-a)/max(a,b), where a is within-cluster and b nearest other-cluster mean distance |
+| PCA / SVD | PCA maximizes projected variance; SVD factors X=UΣVᵀ; TruncatedSVD works directly with sparse features |
+| Attention | softmax(QKᵀ/sqrt(d_k))V |
+| Cosine similarity | (a·b)/(||a|| ||b||); equals dot product for unit vectors |
+| BM25 | sum of IDF × f(k1+1)/(f+k1(1-b+b·dl/avgdl)); balances frequency and length |
+| RRF | sum over rankings of 1/(k+rank); MEMORA uses k=60 |
+| Recall@K | relevant retrieved in top K / total relevant |
+| MRR@K | mean reciprocal rank of first relevant result, zero if none in top K |
+| NDCG@K | DCG divided by ideal DCG; DCG=sum((2^rel-1)/log2(rank+1)) |
+
+### Engineering decisions and interview revision
+
+**Why PostgreSQL instead of only a vector database?** Relational constraints and transactions manage identity, ownership, timestamps and external actions; pgvector adds semantic retrieval in the same store. Embeddings are not a substitute for exact structured facts.
+
+**Why group-aware validation?** Template-related documents can leak across random splits, exaggerating generalization. Fit preprocessing and calibration within the appropriate training folds; reserve independent data for final evaluation.
+
+**Why retain classical ML?** Sparse linear models are lightweight, interpretable and CPU-friendly. Deep learning is an experiment, not automatically an improvement. Calibration and abstention help manage uncertainty but do not guarantee correctness.
+
+**Why RAG rather than fine-tuning for personal memory?** Retrieval supplies changing private facts at inference time; fine-tuning changes weights and does not reliably maintain current factual records. Hybrid retrieval combines exact terms and semantic similarity; cross-encoders score query-document pairs more deeply but cost more computation.
+
+**Why separate planning from execution?** Generated text is untrusted. Validate structured parameters, resolve dates/timezones, check ownership and obtain approval before external writes. Use idempotency and audit records to handle retries and partial failures.
+
+**How do you test this system?** Unit tests cover normalization, hashing, schemas and routing; mocked integration tests cover API contracts and failures; real database/provider tests verify persistence and authorization. ML needs independent benchmark and calibration metrics; RAG needs relevance, faithfulness and answer correctness; agents need intent accuracy, tool selection, approval bypass and side-effect tests.
+
+**What is the main limitation today?** The components are implemented at different verification levels. Synthetic evaluation does not establish real-world accuracy, agent routing is not tool execution, and scheduled synchronization is not proactive reminders. Production security, durable automation, frontend and deployment remain unfinished.
