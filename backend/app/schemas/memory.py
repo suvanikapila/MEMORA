@@ -35,6 +35,7 @@ class SemanticSearchRequest(BaseModel):
         "email",
         "document",
         "calendar",
+        "task",
     ] | None = None
 
     allow_external_processing: bool = False

@@ -1,48 +1,104 @@
+
+import logging
 import time
+
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Depends
 
+from backend.app.logging_config import configure_logging
+
 from backend.app.api.notes import router as notes_router
 from backend.app.api.auth import router as auth_router
 from backend.app.api.documents import router as documents_router
-
-from backend.app.logging_config import configure_logging
-from backend.app.services.ml_service import ml_service
-from backend.app.dependencies.auth import get_current_user
-from backend.app.models.user import User
 from backend.app.api.memory import router as memory_router
 from backend.app.api.rag import router as rag_router
+from backend.app.api.agent import router as agent_router
+from backend.app.api.google_integration import (
+    router as google_integration_router,
+)
 
-logger = configure_logging()
+from backend.app.api.google_data import (
+    router as google_data_router,
+)
 
+from backend.app.api.google_sync import (
+    router as google_sync_router,
+)
+
+from backend.app.services.ml_service import ml_service
+
+from backend.app.services.scheduler_service import (
+    scheduler_service,
+)
+
+from backend.app.dependencies.auth import (
+    get_current_user,
+)
+from backend.app.api.google_actions import (
+    router as google_actions_router,
+)
+from backend.app.models.user import User
+
+
+configure_logging()
+
+logger = logging.getLogger("memora")
+
+
+# ==========================================
+# Application lifecycle
+# ==========================================
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
-    logger.info("MEMORA application starting")
+    logger.info("Starting MEMORA")
 
     model_loaded = ml_service.load_model()
 
     if model_loaded:
-        logger.info("ML inference service ready")
+
+        logger.info("ML model ready")
+
     else:
+
         logger.warning(
-            "ML unavailable. Running in degraded mode."
+            "ML model unavailable; running in degraded mode"
         )
 
-    yield
+    # Start automatic Google synchronization.
 
-    logger.info("MEMORA application stopped")
+    scheduler_service.start()
 
+    try:
+
+        yield
+
+    finally:
+
+        # Stop scheduled jobs gracefully.
+
+        scheduler_service.stop()
+
+        logger.info("MEMORA shutdown complete")
+
+
+# ==========================================
+# FastAPI application
+# ==========================================
 
 app = FastAPI(
     title="MEMORA",
     description="Personal AI Memory and Action System",
-    version="0.5.0",
+    version="0.6.0",
     lifespan=lifespan,
 )
 
+
+# ==========================================
+# API routers
+# ==========================================
 
 app.include_router(notes_router)
 app.include_router(auth_router)
@@ -50,40 +106,52 @@ app.include_router(documents_router)
 app.include_router(memory_router)
 app.include_router(rag_router)
 
+app.include_router(google_integration_router)
+app.include_router(google_data_router)
+app.include_router(google_sync_router)
+app.include_router(google_actions_router)
+app.include_router(agent_router)
+
+# ==========================================
+# Request logging middleware
+# ==========================================
+
 @app.middleware("http")
-async def log_requests(request: Request, call_next):
+async def log_requests(
+    request: Request,
+    call_next,
+):
 
-    start = time.perf_counter()
+    start_time = time.perf_counter()
 
-    try:
-        response = await call_next(request)
+    response = await call_next(request)
 
-    except Exception as error:
-
-        logger.error(
-            "Request failed | method=%s | error=%s",
-            request.method,
-            type(error).__name__,
-        )
-
-        raise
-
-    duration = (time.perf_counter() - start) * 1000
+    duration_ms = (
+        time.perf_counter() - start_time
+    ) * 1000
 
     route = request.scope.get("route")
 
-    path = getattr(route, "path", "unmatched")
+    route_path = getattr(
+        route,
+        "path",
+        "unmatched",
+    )
 
     logger.info(
         "%s %s | status=%s | duration=%.2f ms",
         request.method,
-        path,
+        route_path,
         response.status_code,
-        duration,
+        duration_ms,
     )
 
     return response
 
+
+# ==========================================
+# General endpoints
+# ==========================================
 
 @app.get("/")
 def home():
@@ -102,9 +170,42 @@ def health():
     }
 
 
-@app.get("/ml/health", tags=["Machine Learning"])
+# ==========================================
+# ML health endpoint
+# ==========================================
+
+@app.get("/ml/health")
 def ml_health(
     current_user: User = Depends(get_current_user),
 ):
 
     return ml_service.get_status()
+
+
+# ==========================================
+# Background scheduler status
+# ==========================================
+
+@app.get("/scheduler/status")
+def scheduler_status(
+    current_user: User = Depends(get_current_user),
+):
+
+    allowed = (
+        current_user.user_id
+        in scheduler_service.get_allowed_users()
+    )
+
+    if not allowed:
+
+        return {
+            "enabled": False,
+            "running": False,
+            "next_run": None,
+            "user_enabled": False,
+        }
+
+    return {
+        **scheduler_service.get_status(),
+        "user_enabled": True,
+    }

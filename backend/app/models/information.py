@@ -1,3 +1,4 @@
+
 from sqlalchemy import (
     BigInteger,
     Integer,
@@ -9,8 +10,10 @@ from sqlalchemy import (
     ForeignKey,
     UniqueConstraint,
     CheckConstraint,
+    JSON,
     func,
 )
+
 from sqlalchemy.orm import Mapped, mapped_column
 from datetime import datetime
 
@@ -22,10 +25,20 @@ class Information(Base):
     __tablename__ = "information"
 
     __table_args__ = (
+
         UniqueConstraint(
             "user_id",
             "content_hash",
             name="uq_user_content_hash",
+        ),
+
+        UniqueConstraint(
+            "user_id",
+            "external_provider",
+            "external_account",
+            "source",
+            "external_id",
+            name="uq_information_external_identity",
         ),
 
         CheckConstraint(
@@ -39,7 +52,8 @@ class Information(Base):
         ),
 
         CheckConstraint(
-            "source IN ('note', 'email', 'document', 'calendar')",
+            "source IN "
+            "('note', 'email', 'document', 'calendar', 'task')",
             name="ck_information_source",
         ),
 
@@ -83,6 +97,10 @@ class Information(Base):
             name="ck_inference_latency",
         ),
     )
+
+    # ==========================================
+    # Core information fields
+    # ==========================================
 
     note_id: Mapped[int] = mapped_column(
         BigInteger,
@@ -134,7 +152,38 @@ class Information(Base):
         nullable=False,
     )
 
-    # AI-generated metadata
+    # ==========================================
+    # External integration metadata
+    # ==========================================
+
+    external_provider: Mapped[str | None] = mapped_column(
+        String(30),
+        nullable=True,
+    )
+
+    external_account: Mapped[str | None] = mapped_column(
+        String(254),
+        nullable=True,
+    )
+
+    external_id: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+
+    external_metadata: Mapped[dict | None] = mapped_column(
+        JSON,
+        nullable=True,
+    )
+
+    synced_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
+    # ==========================================
+    # AI-generated classification metadata
+    # ==========================================
 
     predicted_category: Mapped[str | None] = mapped_column(
         String(20),
@@ -183,6 +232,10 @@ class Information(Base):
         nullable=True,
     )
 
+    # ==========================================
+    # User-defined classification
+    # ==========================================
+
     user_category: Mapped[str | None] = mapped_column(
         String(20),
         nullable=True,
@@ -190,6 +243,7 @@ class Information(Base):
 
     @property
     def effective_category(self):
+
         return (
             self.user_category
             or self.predicted_category

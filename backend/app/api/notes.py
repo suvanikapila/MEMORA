@@ -83,7 +83,7 @@ def ingest_information(
 )
 def get_notes(
     source: Literal[
-        "note", "email", "document", "calendar"
+        "note", "email", "document", "calendar", "task"
     ] | None = None,
 
     limit: int = Query(default=10, ge=1, le=100),

@@ -1,6 +1,8 @@
+
 from typing import Literal
 
 from pydantic import BaseModel, Field
+
 
 class ChatMessage(BaseModel):
 
@@ -10,6 +12,8 @@ class ChatMessage(BaseModel):
         min_length=1,
         max_length=2000,
     )
+
+
 class RAGRequest(BaseModel):
 
     question: str = Field(
@@ -28,6 +32,7 @@ class RAGRequest(BaseModel):
         ge=0,
         le=1,
     )
+
     history: list[ChatMessage] = Field(
         default_factory=list,
         max_length=6,
@@ -39,11 +44,13 @@ class RAGRequest(BaseModel):
     ] = "hybrid"
 
     use_reranking: bool = True
+
     source: Literal[
         "note",
         "email",
         "document",
         "calendar",
+        "task",
     ] | None = None
 
     allow_external_processing: bool = False

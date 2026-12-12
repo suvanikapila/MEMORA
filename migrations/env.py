@@ -8,6 +8,8 @@ from backend.app.database import Base, engine
 from backend.app.models.user import User
 from backend.app.models.information import Information
 from backend.app.models.memory_chunk import MemoryChunk
+from backend.app.models.connected_account import ConnectedAccount
+from backend.app.models.oauth_state import OAuthState
 
 config = context.config
 

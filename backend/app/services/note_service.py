@@ -1,4 +1,6 @@
+
 import logging
+
 from datetime import datetime, timezone
 
 from sqlalchemy import select, func, update
@@ -21,6 +23,16 @@ def serialize_note(note):
         "source": note.source,
         "created_at": note.created_at,
         "updated_at": note.updated_at,
+
+        # External integration metadata
+
+        "external_provider": note.external_provider,
+        "external_account": note.external_account,
+        "external_id": note.external_id,
+        "external_metadata": note.external_metadata,
+        "synced_at": note.synced_at,
+
+        # ML classification metadata
 
         "classification": {
             "predicted_category": note.predicted_category,
@@ -59,6 +71,7 @@ def find_owned_note(db, note_id, user_id):
 def commit_changes(db):
 
     try:
+
         db.commit()
 
     except IntegrityError as error:
@@ -72,6 +85,7 @@ def commit_changes(db):
         )
 
         if constraint == "uq_user_content_hash":
+
             raise DuplicateNoteError(
                 "Information already exists"
             ) from error
@@ -146,7 +160,9 @@ def classify_and_persist(db, note):
 
     db.expire_all()
 
-    return find_owned_note(db, note_id, user_id)
+    return find_owned_note(
+        db, note_id, user_id
+    )
 
 
 def create_note(db, data, user_id):
@@ -163,21 +179,28 @@ def create_note(db, data, user_id):
     db.add(note)
 
     # Persist original information first.
+
     commit_changes(db)
     db.refresh(note)
 
     # Perform inference separately.
+
     note = classify_and_persist(db, note)
 
     if note is None:
-        raise RuntimeError("Information no longer exists")
+
+        raise RuntimeError(
+            "Information no longer exists"
+        )
 
     return build_response(note)
 
 
 def retrieve_note(db, note_id, user_id):
 
-    note = find_owned_note(db, note_id, user_id)
+    note = find_owned_note(
+        db, note_id, user_id
+    )
 
     if note is None:
         return None
@@ -240,10 +263,28 @@ def list_notes(
 
 def replace_note(db, note_id, data, user_id):
 
-    note = find_owned_note(db, note_id, user_id)
+    note = find_owned_note(
+        db, note_id, user_id
+    )
 
     if note is None:
         return None
+
+    # Imported records are controlled by their provider.
+    # Prevent local edits from breaking external identity.
+
+    if note.external_provider is not None:
+
+        from fastapi import HTTPException
+
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Imported information is managed by its "
+                "external provider. Edit it at the source "
+                "and synchronize again."
+            ),
+        )
 
     new_hash = generate_content_hash(data)
 
@@ -264,13 +305,15 @@ def replace_note(db, note_id, data, user_id):
 
         reset_classification(note)
 
-        # A correction may no longer apply to edited content.
+        # A correction may no longer apply.
+
         note.user_category = None
 
     commit_changes(db)
     db.refresh(note)
 
     if content_changed:
+
         note = classify_and_persist(db, note)
 
     if note is None:
@@ -281,7 +324,9 @@ def replace_note(db, note_id, data, user_id):
 
 def patch_note(db, note_id, data, user_id):
 
-    note = find_owned_note(db, note_id, user_id)
+    note = find_owned_note(
+        db, note_id, user_id
+    )
 
     if note is None:
         return None
@@ -304,7 +349,9 @@ def patch_note(db, note_id, data, user_id):
 
 def delete_note(db, note_id, user_id):
 
-    note = find_owned_note(db, note_id, user_id)
+    note = find_owned_note(
+        db, note_id, user_id
+    )
 
     if note is None:
         return False
@@ -317,7 +364,9 @@ def delete_note(db, note_id, user_id):
 
 def reclassify_note(db, note_id, user_id):
 
-    note = find_owned_note(db, note_id, user_id)
+    note = find_owned_note(
+        db, note_id, user_id
+    )
 
     if note is None:
         return None
@@ -330,9 +379,13 @@ def reclassify_note(db, note_id, user_id):
     return build_response(note)
 
 
-def correct_category(db, note_id, user_id, category):
+def correct_category(
+    db, note_id, user_id, category
+):
 
-    note = find_owned_note(db, note_id, user_id)
+    note = find_owned_note(
+        db, note_id, user_id
+    )
 
     if note is None:
         return None
