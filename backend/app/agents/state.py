@@ -1,5 +1,6 @@
 
-from typing import TypedDict, Literal, NotRequired
+from typing import Literal, Any
+from typing_extensions import TypedDict, NotRequired
 
 
 AgentIntent = Literal[
@@ -10,27 +11,32 @@ AgentIntent = Literal[
     "reminder",
     "general",
     "clarification",
-    "unsupported",
+    "unsupported"
 ]
 
 
 class AgentState(TypedDict):
 
-    # Input
+    # Required input
     user_id: int
     message: str
     allow_external_processing: bool
 
-    # Understanding
+    # Intent classification
     intent: NotRequired[AgentIntent]
     reasoning_summary: NotRequired[str]
 
-    # Execution planning
+    # Tool execution
     selected_tool: NotRequired[str | None]
+    tool_result: NotRequired[dict[str, Any] | None]
+
+    # Human approval
     requires_approval: NotRequired[bool]
     approved: NotRequired[bool]
 
-    # Results
+    # Final output
     response: NotRequired[str]
     status: NotRequired[str]
     error: NotRequired[str | None]
+
+    action_plan: NotRequired[dict[str, Any] | None]

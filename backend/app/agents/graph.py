@@ -2,14 +2,11 @@
 from langgraph.graph import StateGraph, START, END
 
 from backend.app.agents.state import AgentState
-
-from backend.app.agents.intent_router import (
-    intent_router,
-)
-
+from backend.app.agents.intent_router import intent_router
+from backend.app.agents.tools import agent_tools
+from backend.app.agents.action_planner import action_planner
 
 def classify_intent(state: AgentState):
-
     return intent_router.classify(state)
 
 
@@ -20,18 +17,18 @@ def select_route(state: AgentState):
 
     intent = state.get("intent")
 
-    if intent in {
+    if intent in [
         "calendar_action",
         "task_action",
-        "reminder",
-    }:
+        "reminder"
+    ]:
         return "action"
 
-    if intent in {
+    if intent in [
         "recall",
         "extract",
-        "general",
-    }:
+        "general"
+    ]:
         return "information"
 
     return "clarification"
@@ -39,25 +36,24 @@ def select_route(state: AgentState):
 
 def information_node(state: AgentState):
 
-    tools = {
+    tool_mapping = {
         "recall": "rag_service",
         "extract": "llm_service",
-        "general": "general_response",
+        "general": "general_response"
     }
-
-    tool = tools.get(state["intent"])
 
     return {
-        "selected_tool": tool,
-        "requires_approval": False,
-        "status": "routed",
-        "response": (
-            f"Instruction understood. "
-            f"Selected tool: {tool}. "
-            "Tool execution will be enabled "
-            "in the next module."
+        "selected_tool": tool_mapping.get(
+            state.get("intent")
         ),
+        "requires_approval": False,
+        "status": "tool_selected"
     }
+
+
+def execute_tool_node(state: AgentState):
+
+    return agent_tools.execute(state)
 
 
 def action_node(state: AgentState):
@@ -65,93 +61,113 @@ def action_node(state: AgentState):
     tools = {
         "calendar_action": "google_calendar",
         "task_action": "google_tasks",
-        "reminder": "reminder_service",
+        "reminder": "reminder_service"
     }
 
-    tool = tools.get(state["intent"])
+    selected_tool = tools.get(state.get("intent"))
+
+    planning_state = {
+        **state,
+        "selected_tool": selected_tool
+    }
+
+    result = action_planner.plan(planning_state)
 
     return {
-        "selected_tool": tool,
-        "requires_approval": True,
-        "approved": False,
-        "status": "routed",
-        "response": (
-            f"Action identified. Selected tool: {tool}. "
-            "Action planning and approval are not "
-            "yet enabled. No action was executed."
-        ),
+        **result,
+        "selected_tool": selected_tool
     }
-
 
 def clarification_node(state: AgentState):
 
     if state.get("intent") == "unsupported":
 
         response = (
-            "This capability is not currently "
-            "supported by MEMORA."
+            "This request is currently outside "
+            "MEMORA's supported capabilities."
         )
 
     else:
 
         response = (
-            "Please provide more specific details "
-            "about what you would like MEMORA to do."
+            "Could you provide more details "
+            "about what you would like me to do?"
         )
 
     return {
         "selected_tool": None,
         "requires_approval": False,
         "status": "needs_clarification",
-        "response": response,
+        "response": response
     }
 
 
 def build_graph():
 
-    workflow = StateGraph(AgentState)
+    graph = StateGraph(AgentState)
 
-    workflow.add_node(
+    graph.add_node(
         "classify_intent",
-        classify_intent,
+        classify_intent
     )
 
-    workflow.add_node(
+    graph.add_node(
         "information",
-        information_node,
+        information_node
     )
 
-    workflow.add_node(
+    graph.add_node(
+        "execute_tool",
+        execute_tool_node
+    )
+
+    graph.add_node(
         "action",
-        action_node,
+        action_node
     )
 
-    workflow.add_node(
+    graph.add_node(
         "clarification",
-        clarification_node,
+        clarification_node
     )
 
-    workflow.add_edge(
+    graph.add_edge(
         START,
-        "classify_intent",
+        "classify_intent"
     )
 
-    workflow.add_conditional_edges(
+    graph.add_conditional_edges(
         "classify_intent",
         select_route,
         {
             "information": "information",
             "action": "action",
             "clarification": "clarification",
-            "stop": END,
-        },
+            "stop": END
+        }
     )
 
-    workflow.add_edge("information", END)
-    workflow.add_edge("action", END)
-    workflow.add_edge("clarification", END)
+    graph.add_edge(
+        "information",
+        "execute_tool"
+    )
 
-    return workflow.compile()
+    graph.add_edge(
+        "execute_tool",
+        END
+    )
+
+    graph.add_edge(
+        "action",
+        END
+    )
+
+    graph.add_edge(
+        "clarification",
+        END
+    )
+
+    return graph.compile()
 
 
 memora_graph = build_graph()

@@ -10,7 +10,7 @@ from backend.app.models.information import Information
 from backend.app.models.memory_chunk import MemoryChunk
 from backend.app.models.connected_account import ConnectedAccount
 from backend.app.models.oauth_state import OAuthState
-
+from backend.app.models.agent_action import AgentAction
 config = context.config
 
 if config.config_file_name is not None:

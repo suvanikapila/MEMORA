@@ -39,7 +39,9 @@ from backend.app.api.google_actions import (
     router as google_actions_router,
 )
 from backend.app.models.user import User
-
+from backend.app.api.agent_actions import (
+    router as agent_actions_router
+)
 
 configure_logging()
 
@@ -111,7 +113,7 @@ app.include_router(google_data_router)
 app.include_router(google_sync_router)
 app.include_router(google_actions_router)
 app.include_router(agent_router)
-
+app.include_router(agent_actions_router)
 # ==========================================
 # Request logging middleware
 # ==========================================

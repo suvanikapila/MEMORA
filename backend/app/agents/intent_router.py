@@ -1,7 +1,8 @@
 
+from _pytest.config import exceptions
 import json
 import logging
-
+from backend.app.utils.gemini_retry import generate_with_retry
 from google.genai import types
 
 from backend.app.agents.state import AgentState
@@ -102,7 +103,8 @@ User message:
             rag_service.initialize()
             client = rag_service.client
 
-            result = client.models.generate_content(
+            result = generate_with_retry(
+                client=client,
                 model=rag_service.model,
                 contents=self.build_prompt(message),
                 config=types.GenerateContentConfig(
@@ -135,20 +137,18 @@ User message:
                 "error": None,
             }
 
-        except Exception as error:
-
+        except Exception as exc:
             logger.error(
-                "Intent classification failed | error=%s",
-                type(error).__name__,
+                "Intent classification failed | error=%s | code=%s | status=%s",
+                type(exc).__name__,
+                getattr(exc, "code", None),
+                getattr(exc, "status", None)
             )
 
             return {
                 "status": "failed",
-                "response": (
-                    "MEMORA could not understand "
-                    "the instruction at this time."
-                ),
-                "error": "Intent classification failed",
+                "response": "MEMORA could not understand the instruction at this time.",
+                "error": "Intent classification failed"
             }
 
 
