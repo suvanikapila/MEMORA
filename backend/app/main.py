@@ -42,7 +42,21 @@ from backend.app.models.user import User
 from backend.app.api.agent_actions import (
     router as agent_actions_router
 )
-
+from backend.app.api.reminders import (
+    router as reminders_router
+)
+from backend.app.services.reminder_scheduler import (
+    reminder_scheduler
+)
+from backend.app.api.automation import (
+    router as automation_router
+)
+from backend.app.services.auto_index_scheduler import (
+    auto_index_scheduler
+)
+from backend.app.api.briefing import (
+    router as briefing_router
+)
 configure_logging()
 
 logger = logging.getLogger("memora")
@@ -51,6 +65,7 @@ logger = logging.getLogger("memora")
 # ==========================================
 # Application lifecycle
 # ==========================================
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -69,21 +84,26 @@ async def lifespan(app: FastAPI):
             "ML model unavailable; running in degraded mode"
         )
 
-    # Start automatic Google synchronization.
-
-    scheduler_service.start()
-
     try:
+
+        scheduler_service.start()
+
+        reminder_scheduler.start()
+
+        auto_index_scheduler.start()
 
         yield
 
     finally:
 
-        # Stop scheduled jobs gracefully.
+        auto_index_scheduler.stop()
+
+        reminder_scheduler.stop()
 
         scheduler_service.stop()
 
         logger.info("MEMORA shutdown complete")
+
 
 
 # ==========================================
@@ -114,6 +134,9 @@ app.include_router(google_sync_router)
 app.include_router(google_actions_router)
 app.include_router(agent_router)
 app.include_router(agent_actions_router)
+app.include_router(reminders_router)
+app.include_router(automation_router)
+app.include_router(briefing_router)
 # ==========================================
 # Request logging middleware
 # ==========================================

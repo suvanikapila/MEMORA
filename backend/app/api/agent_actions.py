@@ -80,7 +80,8 @@ def approve_action(
 
         outcome = action_executor.execute(
             user_id=user_id,
-            action_plan=record["action_plan"]
+            action_plan=record["action_plan"],
+            action_id=record["action_id"]
         )
 
     except Exception as exc:

@@ -24,6 +24,10 @@ from companion.tray_service import (
     tray_service,
 )
 
+from companion.reminder_polling import (
+    reminder_polling_service,
+)
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -84,6 +88,11 @@ def main():
             "will be uploaded to MEMORA."
         )
 
+        print(
+            "Scheduled reminders may appear "
+            "as Windows notifications."
+        )
+
         consent = input(
             "Enable monitoring? [y/N]: "
         ).strip().lower()
@@ -130,8 +139,22 @@ def main():
             "Background monitoring started"
         )
 
+        logger.info(
+            "Reminder polling | enabled=%s | interval=%ss",
+            reminder_polling_service.enabled,
+            reminder_polling_service.interval
+        )
+
         print(
             "\nMEMORA is running in the system tray."
+        )
+
+        print(
+            "Automatic document monitoring is active."
+        )
+
+        print(
+            "Reminder notification polling is configured."
         )
 
         print(
@@ -145,11 +168,44 @@ def main():
 
         while not tray_service.stop_requested.is_set():
 
+            # Pause both document monitoring and
+            # reminder notification polling.
+
             if tray_service.paused.is_set():
 
                 tray_service.stop_requested.wait(0.5)
 
                 continue
+
+            # --------------------------------------
+            # 1. CHECK FOR DUE REMINDERS
+            # --------------------------------------
+
+            try:
+
+                reminder_polling_service.poll(
+                    api_client
+                )
+
+            except CompanionAPIError as error:
+
+                logger.warning("%s", error)
+
+                if api_client.access_token is None:
+
+                    notification_service.session_expired()
+
+                    api_client.login()
+
+                continue
+
+            if tray_service.stop_requested.is_set():
+
+                break
+
+            # --------------------------------------
+            # 2. CHECK FOR NEW DOCUMENTS
+            # --------------------------------------
 
             try:
 
@@ -160,6 +216,10 @@ def main():
             except queue.Empty:
 
                 continue
+
+            # --------------------------------------
+            # 3. PROCESS DOCUMENTS
+            # --------------------------------------
 
             try:
 
@@ -199,8 +259,7 @@ def main():
             except Exception as error:
 
                 logger.error(
-                    "Document processing failed | "
-                    "error=%s",
+                    "Document processing failed | error=%s",
                     type(error).__name__,
                 )
 
