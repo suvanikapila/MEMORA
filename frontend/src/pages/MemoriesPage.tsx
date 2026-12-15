@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from 'react'
 
 import { useSearchParams } from 'react-router-dom'
@@ -10,12 +9,15 @@ import {
     SearchX,
     AlertCircle,
     Plus,
+    UploadCloud,
 } from 'lucide-react'
 
 import MemoryCard from '../components/memory/MemoryCard'
 import MemoryFilters from '../components/memory/MemoryFilters'
 import MemoryDetail from '../components/memory/MemoryDetail'
 import CaptureMemoryDialog from '../components/memory/CaptureMemoryDialog'
+
+import UploadDocumentDialog from '../components/memory/UploadDocumentDialog'
 
 import { useMemories } from '../hooks/useMemories'
 
@@ -49,6 +51,27 @@ export default function MemoriesPage() {
     const isCaptureOpen =
         searchParams.get('new') === '1'
 
+
+    const isUploadOpen = searchParams.get('upload') === '1' && !isCaptureOpen
+
+    function openUpload() {
+        setSearchParams(previous => {
+            const next = new URLSearchParams(previous)
+            next.delete('note')
+            next.delete('new')
+            next.delete('upload')
+            next.set('upload', '1')
+            return next
+        })
+    }
+
+    function closeUpload() {
+        setSearchParams(previous => {
+            const next = new URLSearchParams(previous)
+            next.delete('upload')
+            return next
+        }, { replace: true })
+    }
 
     // FILTER STATE
 
@@ -140,6 +163,7 @@ export default function MemoriesPage() {
                 new URLSearchParams(previous)
 
             next.delete('new')
+            next.delete('upload')
 
             next.set('note', String(noteId))
 
@@ -176,6 +200,7 @@ export default function MemoriesPage() {
 
             next.delete('note')
 
+            next.delete('upload')
             next.set('new', '1')
 
             return next
@@ -193,6 +218,7 @@ export default function MemoriesPage() {
                 new URLSearchParams(previous)
 
             next.delete('new')
+            next.delete('upload')
 
             return next
 
@@ -212,6 +238,7 @@ export default function MemoriesPage() {
                 new URLSearchParams(previous)
 
             next.delete('new')
+            next.delete('upload')
 
             next.delete('q')
 
@@ -284,6 +311,12 @@ export default function MemoriesPage() {
 
                     </button>
 
+
+                    <button type="button" onClick={openUpload}
+                        className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3 text-sm font-bold hover:bg-[var(--surface-hover)]">
+                        <UploadCloud size={20} />
+                        Upload document
+                    </button>
 
                     <button
                         type="button"
@@ -564,13 +597,19 @@ export default function MemoriesPage() {
 
             <MemoryDetail
                 noteId={
-                    isCaptureOpen
+                    isCaptureOpen || isUploadOpen
                         ? null
                         : selectedNote
                 }
                 onClose={closeMemory}
             />
 
+
+            {isUploadOpen && <UploadDocumentDialog
+                open={isUploadOpen}
+                onClose={closeUpload}
+                onCreated={handleMemoryCreated}
+            />}
 
             {/* CAPTURE MEMORY DIALOG */}
 

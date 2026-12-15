@@ -306,3 +306,37 @@ export function useCorrectCategory() {
         },
     })
 }
+// DOCUMENT UPLOAD MUTATION
+
+export function useUploadDocument() {
+    const invalidate = useMemoryInvalidation()
+
+    return useMutation({
+
+        mutationFn: ({
+            file,
+            onProgress,
+        }: {
+            file: File
+            onProgress?: (progress: number) => void
+        }) =>
+            memoryService.uploadDocument(
+                file,
+                onProgress
+            ),
+
+        onSuccess: async () => {
+
+            await invalidate()
+
+            toast.success('Document imported', {
+                description:
+                    'Your document has been added to your memories.',
+            })
+        },
+
+        onError: (error) => {
+            toast.error(getApiError(error))
+        },
+    })
+}

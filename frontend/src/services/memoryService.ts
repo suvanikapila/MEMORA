@@ -75,7 +75,37 @@ export const memoryService = {
 
         return normalizeMemory(response.data)
     },
+    // UPLOAD DOCUMENT
 
+    async uploadDocument(
+        file: File,
+        onProgress?: (progress: number) => void
+    ): Promise<Memory> {
+
+        const formData = new FormData()
+
+        formData.append('file', file)
+
+        const response =
+            await api.post<IngestionResponse>(
+                '/documents/upload',
+                formData,
+                {
+                    onUploadProgress: (event) => {
+                        if (event.total) {
+                            onProgress?.(
+                                Math.round(
+                                    event.loaded * 100 /
+                                    event.total
+                                )
+                            )
+                        }
+                    },
+                }
+            )
+
+        return normalizeMemory(response.data)
+    },
     // UPDATE MEMORY
 
     async update(
