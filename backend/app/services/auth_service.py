@@ -35,7 +35,8 @@ def get_user_by_email(
 def register_user(
     db: Session,
     email: str,
-    password: str
+    password: str,
+    full_name: str | None = None
 ) -> User:
 
     email = email.strip().lower()
@@ -46,6 +47,7 @@ def register_user(
         )
 
     user = User(
+        full_name=full_name,
         email=email,
         password_hash=hash_password(password),
         is_active=True
@@ -62,7 +64,7 @@ def register_user(
 
         if (
             getattr(
-                error.orig.diag,
+                getattr(error.orig, "diag", None),
                 "constraint_name",
                 None
             ) == "users_email_key"
@@ -102,5 +104,25 @@ def authenticate_user(
 
     if not user.is_active:
         return None
+
+    return user
+
+
+def update_user_profile(
+    db: Session,
+    user: User,
+    full_name: str
+) -> User:
+
+    user.full_name = full_name
+
+    try:
+        db.commit()
+
+    except Exception:
+        db.rollback()
+        raise
+
+    db.refresh(user)
 
     return user

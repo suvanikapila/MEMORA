@@ -10,9 +10,23 @@ from pydantic import (
 )
 
 
+def normalize_name(value):
+
+    if isinstance(value, str):
+        return " ".join(value.split())
+
+    return value
+
+
 class UserRegister(BaseModel):
 
     email: EmailStr
+
+    full_name: str | None = Field(
+        default=None,
+        min_length=2,
+        max_length=100
+    )
 
     password: str = Field(
         min_length=8,
@@ -28,12 +42,35 @@ class UserRegister(BaseModel):
 
         return value
 
+    @field_validator("full_name", mode="before")
+    @classmethod
+    def validate_name(cls, value):
+
+        return normalize_name(value)
+
+
+class UserProfileUpdate(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    full_name: str = Field(
+        min_length=2,
+        max_length=100
+    )
+
+    @field_validator("full_name", mode="before")
+    @classmethod
+    def validate_name(cls, value):
+
+        return normalize_name(value)
+
 
 class UserResponse(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
     user_id: int
+    full_name: str | None = None
     email: EmailStr
     is_active: bool
     created_at: datetime

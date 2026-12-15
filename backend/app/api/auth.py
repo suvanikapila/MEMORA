@@ -15,12 +15,14 @@ from backend.app.models.user import User
 from backend.app.schemas.auth import (
     UserRegister,
     UserResponse,
+    UserProfileUpdate,
     TokenResponse
 )
 
 from backend.app.services.auth_service import (
     register_user,
     authenticate_user,
+    update_user_profile,
     DuplicateUserError
 )
 
@@ -49,7 +51,8 @@ def register(
         return register_user(
             db,
             data.email,
-            data.password
+            data.password,
+            full_name=data.full_name
         )
 
     except DuplicateUserError as error:
@@ -108,3 +111,20 @@ def get_profile(
 ):
 
     return current_user
+
+
+@router.patch(
+    "/me",
+    response_model=UserResponse
+)
+def update_profile(
+    data: UserProfileUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    return update_user_profile(
+        db=db,
+        user=current_user,
+        full_name=data.full_name
+    )

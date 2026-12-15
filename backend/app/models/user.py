@@ -25,6 +25,11 @@ class User(Base):
         primary_key=True
     )
 
+    full_name: Mapped[str | None] = mapped_column(
+        String(100),
+        nullable=True
+    )
+
     email: Mapped[str] = mapped_column(
         String(254),
         unique=True,

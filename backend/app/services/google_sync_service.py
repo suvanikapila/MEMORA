@@ -1,4 +1,3 @@
-
 import hashlib
 import json
 import logging
@@ -8,10 +7,10 @@ from datetime import datetime, timezone
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from backend.app.models.information import Information
+from backend.app.models.information import Information 
 from backend.app.models.connected_account import ConnectedAccount
 
-from backend.app.services.google_data_service import (
+from backend.app.services.google_data_service import ( 
     google_data_service,
 )
 
@@ -20,13 +19,13 @@ from backend.app.services.google_oauth_service import (
     GoogleOAuthError,
 )
 
-from backend.app.services.note_service import (
+from backend.app.services.note_service import (        
     reset_classification,
     classify_and_persist,
 )
 
 
-logger = logging.getLogger("memora.google_sync")
+logger = logging.getLogger("memora.google_sync")       
 
 
 class GoogleSyncService:
@@ -36,9 +35,9 @@ class GoogleSyncService:
         return datetime.now(timezone.utc)
 
     @staticmethod
-    def clean(value, fallback="", limit=20000):
+    def clean(value, fallback="", limit=20000):        
         return (
-            str(value or "").strip() or fallback
+            str(value or "").strip() or fallback       
         )[:limit]
 
     def normalize(self, source, item):
@@ -56,11 +55,11 @@ class GoogleSyncService:
             metadata = {
                 "sender": item.get("sender"),
                 "received_at": item.get("received_at"),
-                "thread_id": item.get("thread_id"),
+                "thread_id": item.get("thread_id"),    
             }
 
             content = (
-                f"Sender: {item.get('sender')}\n"
+                f"Sender: {item.get('sender')}\n"      
                 f"Received: {item.get('received_at')}\n\n"
                 f"{item.get('content') or ''}"
             )
@@ -73,7 +72,7 @@ class GoogleSyncService:
             metadata = {
                 "start": start,
                 "end": end,
-                "location": item.get("location"),
+                "location": item.get("location"),      
                 "status": item.get("status"),
             }
 
@@ -82,15 +81,15 @@ class GoogleSyncService:
             )
 
             end_value = (
-                end.get("dateTime") or end.get("date")
+                end.get("dateTime") or end.get("date") 
             )
 
             content = (
                 f"Start: {start_value}\n"
                 f"End: {end_value}\n"
                 f"Location: {item.get('location') or 'Unspecified'}\n"
-                f"Status: {item.get('status')}\n\n"
-                f"{item.get('description') or ''}"
+                f"Status: {item.get('status')}\n\n"    
+                f"{item.get('description') or ''}"     
             )
 
         elif source == "task":
@@ -101,22 +100,22 @@ class GoogleSyncService:
             ])
 
             metadata = {
-                "task_id": item["external_id"],
-                "task_list_id": item["task_list_id"],
+                "task_id": item["external_id"],        
+                "task_list_id": item["task_list_id"],  
                 "due": item.get("due"),
                 "status": item.get("status"),
-                "updated_at": item.get("updated_at"),
+                "updated_at": item.get("updated_at"),  
             }
 
             content = (
                 f"Task list: {item.get('task_list')}\n"
                 f"Due: {item.get('due') or 'No deadline'}\n"
-                f"Status: {item.get('status')}\n\n"
+                f"Status: {item.get('status')}\n\n"    
                 f"{item.get('content') or ''}"
             )
 
         else:
-            raise ValueError("Unsupported source")
+            raise ValueError("Unsupported source")     
 
         return {
             "title": title,
@@ -134,7 +133,7 @@ class GoogleSyncService:
         payload = {
             "provider": "google",
             "account": account_email,
-            "external_id": item["external_id"],
+            "external_id": item["external_id"],        
             "source": item["source"],
             "title": item["title"],
             "content": item["content"],
@@ -151,19 +150,19 @@ class GoogleSyncService:
         ).hexdigest()
 
     def lock_account(
-        self, db, user_id, account_id, account_email
+        self, db, user_id, account_id, account_email   
     ):
 
         account = db.scalar(
             select(ConnectedAccount)
             .where(
                 ConnectedAccount.account_id == account_id,
-                ConnectedAccount.user_id == user_id,
+                ConnectedAccount.user_id == user_id,   
                 ConnectedAccount.provider_email == account_email,
                 ConnectedAccount.connection_status == "connected",
             )
             .with_for_update()
-            .execution_options(populate_existing=True)
+            .execution_options(populate_existing=True) 
         )
 
         if account is None:
@@ -182,9 +181,9 @@ class GoogleSyncService:
         item: dict,
     ):
 
-        # Serialize writes for the connected account.
+        # Serialize writes for the connected account.  
         self.lock_account(
-            db, user_id, account_id, account_email
+            db, user_id, account_id, account_email     
         )
 
         new_hash = self.generate_hash(
@@ -194,14 +193,14 @@ class GoogleSyncService:
         note = db.scalar(
             select(Information)
             .where(
-                Information.user_id == user_id,
+                Information.user_id == user_id,        
                 Information.external_provider == "google",
                 Information.external_account == account_email,
-                Information.source == item["source"],
+                Information.source == item["source"],  
                 Information.external_id == item["external_id"],
             )
             .with_for_update()
-            .execution_options(populate_existing=True)
+            .execution_options(populate_existing=True) 
         )
 
         if note is None:
@@ -213,11 +212,11 @@ class GoogleSyncService:
                 source=item["source"],
                 content_hash=new_hash,
                 external_provider="google",
-                external_account=account_email,
-                external_id=item["external_id"],
-                external_metadata=item["metadata"],
+                external_account=account_email,        
+                external_id=item["external_id"],       
+                external_metadata=item["metadata"],    
                 synced_at=self.now(),
-                classification_status="pending",
+                classification_status="pending",       
             )
 
             db.add(note)
@@ -234,7 +233,7 @@ class GoogleSyncService:
             note.title = item["title"]
             note.content = item["content"]
             note.content_hash = new_hash
-            note.external_metadata = item["metadata"]
+            note.external_metadata = item["metadata"]  
             note.synced_at = self.now()
 
             reset_classification(note)
@@ -244,7 +243,7 @@ class GoogleSyncService:
 
         else:
 
-            note.external_metadata = item["metadata"]
+            note.external_metadata = item["metadata"]  
             note.synced_at = self.now()
 
             result = "unchanged"
@@ -284,7 +283,7 @@ class GoogleSyncService:
         task_limit: int = 50,
     ):
 
-        account = google_oauth_service.get_account(
+        account = google_oauth_service.get_account(    
             db, user_id
         )
 
@@ -296,11 +295,14 @@ class GoogleSyncService:
             db.rollback()
 
             raise GoogleOAuthError(
-                "Google account is not connected"
+                "Google account is not connected"      
             )
 
         account_id = account.account_id
         account_email = account.provider_email
+        history_id = account.gmail_history_id
+        gmail_last_synced_at = account.gmail_last_synced_at
+        sync_started_at = self.now()
 
         db.rollback()
 
@@ -314,10 +316,17 @@ class GoogleSyncService:
             "errors": [],
         }
 
+        checkpoint = None
+
+        def fetch_email_changes():
+            nonlocal checkpoint
+            items, checkpoint = google_data_service.fetch_email_changes(
+                db, user_id, history_id, gmail_last_synced_at, email_limit
+            )
+            return items
+
         sources = {
-            "email": lambda: google_data_service.fetch_emails(
-                db, user_id, email_limit
-            ),
+            "email": fetch_email_changes,
             "calendar": lambda: (
                 google_data_service.fetch_calendar_events(
                     db, user_id, calendar_days
@@ -339,7 +348,7 @@ class GoogleSyncService:
                 "failed": 0,
             }
 
-            summary["sources"][source] = counts
+            summary["sources"][source] = counts        
 
             try:
 
@@ -364,7 +373,7 @@ class GoogleSyncService:
 
                 summary["errors"].append({
                     "source": source,
-                    "error": type(error).__name__,
+                    "error": type(error).__name__,     
                 })
 
                 continue
@@ -373,7 +382,7 @@ class GoogleSyncService:
 
                 try:
 
-                    normalized = self.normalize(
+                    normalized = self.normalize(       
                         source, item
                     )
 
@@ -404,9 +413,26 @@ class GoogleSyncService:
             if counts["failed"]:
                 counts["status"] = "partial"
 
+            if source == "email" and counts["status"] == "success":
+                try:
+                    account = self.lock_account(db, user_id, account_id, account_email)
+                    if account.gmail_history_id != history_id:
+                        raise GoogleOAuthError("Gmail checkpoint changed during sync")
+                    if not checkpoint:
+                        raise GoogleOAuthError("Gmail checkpoint unavailable")
+                    account.gmail_history_id = checkpoint
+                    account.gmail_last_synced_at = sync_started_at
+                    db.commit()
+                except Exception as error:
+                    db.rollback()
+                    counts["status"] = "partial"
+                    summary["errors"].append({
+                        "source": "email", "error": type(error).__name__,
+                    })
+
         statuses = [
             value["status"]
-            for value in summary["sources"].values()
+            for value in summary["sources"].values()   
         ]
 
         if all(status == "failed" for status in statuses):
@@ -426,7 +452,7 @@ class GoogleSyncService:
                     account_email,
                 )
 
-                account.last_synced_at = self.now()
+                account.last_synced_at = self.now()    
 
                 db.commit()
 
@@ -438,7 +464,7 @@ class GoogleSyncService:
 
                 summary["errors"].append({
                     "source": "connection",
-                    "error": type(error).__name__,
+                    "error": type(error).__name__,     
                 })
 
         summary["finished_at"] = self.now().isoformat()

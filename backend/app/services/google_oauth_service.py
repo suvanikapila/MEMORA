@@ -319,6 +319,10 @@ class GoogleOAuthService:
                     "Google refresh token is unavailable"
                 )
 
+        if account.provider_email != email:
+            account.gmail_history_id = None
+            account.gmail_last_synced_at = None
+        
         account.provider_email = email
 
         account.encrypted_access_token = encrypt_token(
