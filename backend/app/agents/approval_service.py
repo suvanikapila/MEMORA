@@ -1,4 +1,3 @@
-
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from uuid import UUID, uuid4
@@ -7,7 +6,11 @@ from sqlalchemy import select
 
 from backend.app.database import SessionLocal
 from backend.app.models.agent_action import AgentAction
-from backend.app.schemas.action_plan import PlannedAction
+
+from backend.app.agents.action_security import (
+    action_security,
+    ActionSecurityError,
+)
 
 
 class ApprovalError(Exception):
@@ -15,6 +18,7 @@ class ApprovalError(Exception):
     def __init__(self, message, status_code=409):
 
         super().__init__(message)
+
         self.status_code = status_code
 
 
@@ -35,19 +39,35 @@ class ApprovalService:
             "executed_at": record.executed_at,
             "updated_at": record.updated_at,
             "result": deepcopy(record.result),
-            "error": record.error
+            "error": record.error,
         }
+
+    # ==========================================
+    # SHARED ACTION VALIDATION
+    # ==========================================
+
+    def validate_action(self, action_plan):
+
+        try:
+
+            return action_security.validate_action(
+                action_plan
+            )
+
+        except ActionSecurityError as exc:
+
+            raise ApprovalError(
+                str(exc),
+                status_code=409,
+            ) from exc
+
+    # ==========================================
+    # CREATE PENDING ACTION
+    # ==========================================
 
     def create(self, user_id, action_plan):
 
-        validated = PlannedAction.model_validate(
-            action_plan
-        )
-
-        if validated.operation != "create":
-            raise ApprovalError(
-                "Unsupported operation"
-            )
+        validated = self.validate_action(action_plan)
 
         now = datetime.now(timezone.utc)
 
@@ -64,7 +84,7 @@ class ApprovalService:
                 expires_at=now + timedelta(
                     minutes=self.EXPIRY_MINUTES
                 ),
-                updated_at=now
+                updated_at=now,
             )
 
             db.add(record)
@@ -72,6 +92,10 @@ class ApprovalService:
             db.refresh(record)
 
             return self.serialize(record)
+
+    # ==========================================
+    # OWNERSHIP AND ROW LOCK
+    # ==========================================
 
     def _find_owned(self, db, action_id, user_id):
 
@@ -83,14 +107,14 @@ class ApprovalService:
 
             raise ApprovalError(
                 "Action not found",
-                status_code=404
+                status_code=404,
             )
 
         statement = (
             select(AgentAction)
             .where(
                 AgentAction.action_id == parsed_id,
-                AgentAction.user_id == user_id
+                AgentAction.user_id == user_id,
             )
             .with_for_update()
         )
@@ -103,10 +127,14 @@ class ApprovalService:
 
             raise ApprovalError(
                 "Action not found",
-                status_code=404
+                status_code=404,
             )
 
         return record
+
+    # ==========================================
+    # EXPIRATION
+    # ==========================================
 
     def _expire_if_needed(self, record):
 
@@ -124,6 +152,10 @@ class ApprovalService:
 
         return False
 
+    # ==========================================
+    # GET ACTION
+    # ==========================================
+
     def get(self, action_id, user_id):
 
         with SessionLocal() as db:
@@ -131,7 +163,7 @@ class ApprovalService:
             record = self._find_owned(
                 db,
                 action_id,
-                user_id
+                user_id,
             )
 
             self._expire_if_needed(record)
@@ -141,6 +173,10 @@ class ApprovalService:
 
             return self.serialize(record)
 
+    # ==========================================
+    # REJECT ACTION
+    # ==========================================
+
     def reject(self, action_id, user_id):
 
         with SessionLocal() as db:
@@ -148,7 +184,7 @@ class ApprovalService:
             record = self._find_owned(
                 db,
                 action_id,
-                user_id
+                user_id,
             )
 
             if self._expire_if_needed(record):
@@ -166,6 +202,7 @@ class ApprovalService:
                 )
 
             record.status = "rejected"
+
             record.updated_at = datetime.now(
                 timezone.utc
             )
@@ -175,6 +212,10 @@ class ApprovalService:
 
             return self.serialize(record)
 
+    # ==========================================
+    # CLAIM APPROVED ACTION FOR EXECUTION
+    # ==========================================
+
     def claim_for_execution(self, action_id, user_id):
 
         with SessionLocal() as db:
@@ -182,7 +223,7 @@ class ApprovalService:
             record = self._find_owned(
                 db,
                 action_id,
-                user_id
+                user_id,
             )
 
             if self._expire_if_needed(record):
@@ -199,6 +240,34 @@ class ApprovalService:
                     "Action is no longer pending"
                 )
 
+            # Revalidate stored data immediately before
+            # allowing the action to enter execution.
+
+            try:
+
+                self.validate_action(
+                    record.action_plan
+                )
+
+            except ApprovalError:
+
+                record.status = "failed"
+
+                record.error = (
+                    "action_security_validation_failed"
+                )
+
+                record.updated_at = datetime.now(
+                    timezone.utc
+                )
+
+                db.commit()
+
+                raise ApprovalError(
+                    "The action is no longer valid. "
+                    "Please prepare a new action."
+                )
+
             now = datetime.now(timezone.utc)
 
             record.status = "executing"
@@ -210,13 +279,17 @@ class ApprovalService:
 
             return self.serialize(record)
 
+    # ==========================================
+    # FINISH ACTION
+    # ==========================================
+
     def finish(
         self,
         action_id,
         user_id,
         success,
         result=None,
-        error=None
+        error=None,
     ):
 
         with SessionLocal() as db:
@@ -224,7 +297,7 @@ class ApprovalService:
             record = self._find_owned(
                 db,
                 action_id,
-                user_id
+                user_id,
             )
 
             if record.status != "executing":
@@ -249,6 +322,10 @@ class ApprovalService:
 
             return self.serialize(record)
 
+    # ==========================================
+    # LIST OWNED ACTIONS
+    # ==========================================
+
     def list_actions(self, user_id, limit=20):
 
         with SessionLocal() as db:
@@ -260,7 +337,7 @@ class ApprovalService:
                 )
                 .order_by(
                     AgentAction.created_at.desc(),
-                    AgentAction.action_id.desc()
+                    AgentAction.action_id.desc(),
                 )
                 .limit(limit)
                 .with_for_update()

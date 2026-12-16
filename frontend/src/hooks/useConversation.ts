@@ -4,123 +4,607 @@ import {
     useState,
 } from 'react'
 
-import { chatService } from '../services/chatService'
+import { useSearchParams } from 'react-router-dom'
+
+import { useAuth } from '../context/AuthContext'
+
+import { conversationService } from '../services/conversationService'
 
 import { getApiError } from '../services/api'
 
+import type {
+    StreamEvent,
+} from '../lib/streamUtils'
+
+import {
+    getAIConsent,
+    saveAIConsent,
+} from '../lib/aiConsent'
+
 import {
     DEFAULT_CHAT_SETTINGS,
-    buildRAGHistory,
     createConversation,
     createUserMessage,
     createAssistantMessage,
-    generateConversationTitle,
     getChatMode,
-    getChatResultText,
 } from '../lib/chatUtils'
+
+import {
+    savePendingRequest,
+    getPendingRequest,
+    clearPendingRequest,
+} from '../lib/pendingConversationRequest'
+
+import {
+    mapServerConversation,
+    mapServerMessage,
+} from '../types/conversation'
+
+import type {
+    PendingConversationRequest,
+    ConversationTurnResponse,
+} from '../types/conversation'
 
 import type {
     ChatMode,
     ChatSettings,
-    ChatResult,
     Conversation,
-    ConversationMessage,
 } from '../types/chat'
 
 
 export function useConversation() {
 
+    const { user } = useAuth()
+
+    const userId = user?.user_id
+
+    const [searchParams, setSearchParams] =
+        useSearchParams()
+
+    const selectedId =
+        searchParams.get('conversation')
+
+
+    // ==========================================
+    // CONVERSATION STATE
+    // ==========================================
+
     const [conversation, setConversation] =
         useState<Conversation>(
-            () => createConversation('agent')
+            () => createConversation('agent'),
         )
+
+    const [persistedId, setPersistedId] =
+        useState<string | null>(null)
+
+    const activeIdRef =
+        useRef<string | null>(null)
+
+
+    // ==========================================
+    // SETTINGS AND CONSENT
+    // ==========================================
 
     const [settings, setSettings] =
-        useState<ChatSettings>(
-            () => ({ ...DEFAULT_CHAT_SETTINGS })
-        )
+        useState<ChatSettings>(() => ({
+            ...DEFAULT_CHAT_SETTINGS,
+            allowExternalProcessing:
+                getAIConsent(userId),
+        }))
+
+    const [consentOwner, setConsentOwner] =
+        useState(userId)
+
+
+    // ==========================================
+    // REQUEST STATE
+    // ==========================================
 
     const [isSending, setIsSending] =
+        useState(false)
+
+    const [streamPreview, setStreamPreview] =
+        useState<{
+            ownerId: number | undefined
+            conversationId: string
+            requestId: string
+            content: string
+            sequence: number
+        } | null>(null)
+
+    const [isLoading, setIsLoading] =
+        useState(Boolean(selectedId))
+
+    const [needsRefresh, setNeedsRefresh] =
         useState(false)
 
     const [error, setError] =
         useState<string | null>(null)
 
+    const [pendingRequest, setPendingRequest] =
+        useState<PendingConversationRequest | null>(
+            null,
+        )
+
+    const pendingRef =
+        useRef<PendingConversationRequest | null>(
+            null,
+        )
+
     const requestRef =
         useRef<AbortController | null>(null)
 
+    const loadRef =
+        useRef<AbortController | null>(null)
 
-    // ABORT CLIENT REQUEST ON UNMOUNT
+
+    const effectiveSettings: ChatSettings = {
+
+        ...settings,
+
+        allowExternalProcessing:
+            userId != null &&
+            consentOwner === userId &&
+            settings.allowExternalProcessing,
+    }
+
+
+    const isServerProcessing =
+        !isSending &&
+        conversation.messages.some(
+            message => message.status === 'sending',
+        )
+
+
+    const hasPendingRequest =
+        pendingRequest !== null &&
+        pendingRequest.conversationId === persistedId
+
+
+    const canRetry =
+        hasPendingRequest &&
+        !isSending &&
+        !isLoading &&
+        !isServerProcessing &&
+        effectiveSettings.allowExternalProcessing
+
+
+    // ==========================================
+    // PENDING REQUEST MANAGEMENT
+    // ==========================================
+
+    function updatePending(
+        request: PendingConversationRequest | null,
+    ) {
+
+        pendingRef.current = request
+
+        setPendingRequest(request)
+    }
+
+
+    // HANDLE LIVE STREAM EVENTS
+
+    function handleStreamEvent(
+
+        event: StreamEvent,
+
+        controller: AbortController,
+
+        conversationId: string,
+
+        requestId: string,
+
+    ) {
+
+        if (
+            controller.signal.aborted ||
+            requestRef.current !== controller ||
+            activeIdRef.current !== conversationId
+        ) return
+
+        if (event.event === 'preview') {
+
+            setStreamPreview(previous => {
+
+                if (
+                    previous?.requestId === requestId &&
+                    event.data.sequence <= previous.sequence
+                ) {
+
+                    return previous
+                }
+
+                return {
+
+                    ownerId: userId,
+
+                    conversationId,
+
+                    requestId,
+
+                    content: event.data.content,
+
+                    sequence: event.data.sequence,
+                }
+            })
+        }
+    }
+
+
+    function rememberPending(
+        request: PendingConversationRequest,
+    ) {
+
+        updatePending(request)
+
+        if (userId != null) {
+
+            savePendingRequest(
+                userId,
+                request,
+            )
+        }
+    }
+
+
+    function restorePending(
+        conversationId: string,
+    ) {
+
+        if (userId == null) {
+
+            updatePending(null)
+            return
+        }
+
+        updatePending(
+            getPendingRequest(
+                userId,
+                conversationId,
+            ),
+        )
+    }
+
+
+    function forgetPending(
+        request: PendingConversationRequest,
+    ) {
+
+        if (userId != null) {
+
+            clearPendingRequest(
+                userId,
+                request.conversationId,
+                request.payload.request_id,
+            )
+        }
+
+        if (
+            pendingRef.current?.payload.request_id ===
+            request.payload.request_id
+        ) {
+
+            updatePending(null)
+        }
+    }
+
+
+    // ==========================================
+    // URL MANAGEMENT
+    // ==========================================
+
+    function updateConversationUrl(
+        id: string | null,
+    ) {
+
+        setSearchParams(previous => {
+
+            const next =
+                new URLSearchParams(previous)
+
+            if (id) {
+
+                next.set('conversation', id)
+                next.delete('q')
+
+            } else {
+
+                next.delete('conversation')
+                next.delete('q')
+            }
+
+            return next
+
+        }, {
+            replace: true,
+        })
+    }
+
+
+    // ==========================================
+    // ACCOUNT-SPECIFIC CONSENT
+    // ==========================================
+
+    useEffect(() => {
+
+        setSettings({
+            ...DEFAULT_CHAT_SETTINGS,
+            allowExternalProcessing:
+                getAIConsent(userId),
+        })
+
+        setConsentOwner(userId)
+
+    }, [userId])
+
+
+    // ==========================================
+    // CLEANUP ON UNMOUNT
+    // ==========================================
 
     useEffect(() => {
 
         return () => {
 
             requestRef.current?.abort()
+            loadRef.current?.abort()
 
             requestRef.current = null
+            loadRef.current = null
         }
 
     }, [])
 
 
-    // UPDATE ONE MESSAGE
+    // ==========================================
+    // RESTORE CONVERSATION
+    // ==========================================
 
-    function updateMessage(
-        conversationId: string,
-        messageId: string,
-        changes: Partial<ConversationMessage>
-    ) {
+    useEffect(() => {
 
-        setConversation((previous) => {
+        if (userId == null) return
 
-            if (previous.id !== conversationId) {
+        if (selectedId === activeIdRef.current) {
 
-                return previous
+            setIsLoading(false)
+            return
+        }
+
+        requestRef.current?.abort()
+        requestRef.current = null
+
+        loadRef.current?.abort()
+        loadRef.current = null
+
+        activeIdRef.current = null
+
+        setIsSending(false)
+        setNeedsRefresh(false)
+        setError(null)
+
+        updatePending(null)
+
+        if (!selectedId) {
+
+            setPersistedId(null)
+
+            setConversation(
+                createConversation('agent'),
+            )
+
+            setIsLoading(false)
+            return
+        }
+
+        const controller =
+            new AbortController()
+
+        loadRef.current = controller
+
+        setIsLoading(true)
+        setPersistedId(null)
+
+        setConversation(
+            createConversation('agent'),
+        )
+
+        async function restore() {
+
+            try {
+
+                const data =
+                    await conversationService.get(
+                        selectedId!,
+                        controller.signal,
+                    )
+
+                if (
+                    controller.signal.aborted ||
+                    loadRef.current !== controller
+                ) return
+
+                activeIdRef.current =
+                    data.conversation_id
+
+                setPersistedId(
+                    data.conversation_id,
+                )
+
+                setConversation(
+                    mapServerConversation(
+                        data,
+                        data.messages,
+                    ),
+                )
+
+                restorePending(
+                    data.conversation_id,
+                )
+
+            } catch (requestError) {
+
+                if (
+                    controller.signal.aborted ||
+                    loadRef.current !== controller
+                ) return
+
+                setError(
+                    getApiError(requestError),
+                )
+
+                setNeedsRefresh(true)
+
+            } finally {
+
+                if (
+                    loadRef.current === controller
+                ) {
+
+                    loadRef.current = null
+
+                    setIsLoading(false)
+                }
             }
+        }
 
-            return {
+        void restore()
 
-                ...previous,
+        return () => {
 
-                updatedAt: new Date().toISOString(),
+            controller.abort()
 
-                messages: previous.messages.map(
-                    (message) => {
+            if (
+                loadRef.current === controller
+            ) {
 
-                        if (message.id !== messageId) {
+                loadRef.current = null
+            }
+        }
 
-                            return message
-                        }
+    }, [selectedId, userId])
 
-                        return {
-                            ...message,
-                            ...changes,
-                        }
-                    }
+
+    // ==========================================
+    // REFRESH SERVER STATE
+    // ==========================================
+
+    async function refreshConversation() {
+
+        const id =
+            activeIdRef.current || selectedId
+
+        if (
+            !id ||
+            requestRef.current ||
+            loadRef.current
+        ) return
+
+        const controller =
+            new AbortController()
+
+        loadRef.current = controller
+
+        setIsLoading(true)
+        setError(null)
+
+        try {
+
+            const data =
+                await conversationService.get(
+                    id,
+                    controller.signal,
+                )
+
+            if (
+                controller.signal.aborted ||
+                loadRef.current !== controller
+            ) return
+
+            activeIdRef.current =
+                data.conversation_id
+
+            setPersistedId(
+                data.conversation_id,
+            )
+
+            setConversation(
+                mapServerConversation(
+                    data,
+                    data.messages,
                 ),
+            )
+
+            if (
+                pendingRef.current?.conversationId !== id
+            ) {
+
+                restorePending(id)
             }
-        })
+
+            setNeedsRefresh(false)
+
+        } catch (requestError) {
+
+            if (
+                controller.signal.aborted ||
+                loadRef.current !== controller
+            ) return
+
+            setError(
+                getApiError(requestError),
+            )
+
+            setNeedsRefresh(true)
+
+        } finally {
+
+            if (
+                loadRef.current === controller
+            ) {
+
+                loadRef.current = null
+
+                setIsLoading(false)
+            }
+        }
     }
 
 
-    // START NEW CONVERSATION
+    // ==========================================
+    // NEW CONVERSATION
+    // ==========================================
 
     function newConversation(
-        mode: ChatMode = conversation.mode
+        mode: ChatMode = conversation.mode,
     ) {
 
         if (requestRef.current) return
 
+        loadRef.current?.abort()
+        loadRef.current = null
+
+        activeIdRef.current = null
+
+        updatePending(null)
+
+        setPersistedId(null)
+
         setConversation(
-            createConversation(mode)
+            createConversation(mode),
         )
 
+        setIsLoading(false)
+        setNeedsRefresh(false)
         setError(null)
+
+        updateConversationUrl(null)
     }
 
 
-    // SWITCH INTELLIGENCE MODE
+    // ==========================================
+    // CHANGE MODE
+    // ==========================================
 
     function changeMode(mode: ChatMode) {
 
@@ -133,24 +617,103 @@ export function useConversation() {
     }
 
 
-    // UPDATE CHAT SETTINGS
+    // ==========================================
+    // UPDATE SETTINGS
+    // ==========================================
 
     function updateSettings(
-        changes: Partial<ChatSettings>
+        changes: Partial<ChatSettings>,
     ) {
 
-        setSettings((previous) => ({
+        if (
+            userId == null ||
+            requestRef.current
+        ) return
 
+        if (
+            typeof changes.allowExternalProcessing
+            === 'boolean'
+        ) {
+
+            saveAIConsent(
+                userId,
+                changes.allowExternalProcessing,
+            )
+
+            setConsentOwner(userId)
+
+            if (changes.allowExternalProcessing) {
+
+                setError(null)
+            }
+        }
+
+        setSettings(previous => ({
             ...previous,
             ...changes,
         }))
     }
 
 
-    // SEND MESSAGE
+    // ==========================================
+    // MERGE AUTHORITATIVE RESPONSE
+    // ==========================================
+
+    function mergeTurn(
+        base: Conversation,
+        turn: ConversationTurnResponse,
+    ): Conversation {
+
+        const mode = turn.conversation.mode
+
+        const userMessage = mapServerMessage(
+            turn.user_message,
+            mode,
+        )
+
+        const assistantMessage = mapServerMessage(
+            turn.assistant_message,
+            mode,
+        )
+
+        const messages = [...base.messages]
+
+        for (
+            const message of [
+                userMessage,
+                assistantMessage,
+            ]
+        ) {
+
+            const index = messages.findIndex(
+                existing => existing.id === message.id,
+            )
+
+            if (index >= 0) {
+
+                messages[index] = message
+
+            } else {
+
+                messages.push(message)
+            }
+        }
+
+        return {
+            ...mapServerConversation(
+                turn.conversation,
+            ),
+            messages,
+        }
+    }
+
+
+    // ==========================================
+    // SEND NEW LOGICAL REQUEST
+    // ==========================================
 
     async function sendMessage(
-        input: string
+        input: string,
     ): Promise<boolean> {
 
         const content = input.trim()
@@ -159,17 +722,29 @@ export function useConversation() {
 
         const configuration = getChatMode(mode)
 
+        if (
+            requestRef.current ||
+            loadRef.current ||
+            isLoading ||
+            isServerProcessing ||
+            needsRefresh ||
+            pendingRef.current
+        ) return false
 
-        // VALIDATION
+        if (userId == null) {
 
-        if (requestRef.current) {
+            setError(
+                'Please sign in before using MEMORA.',
+            )
 
             return false
         }
 
         if (!content) {
 
-            setError('Please enter a message.')
+            setError(
+                'Please enter a message.',
+            )
 
             return false
         }
@@ -180,38 +755,68 @@ export function useConversation() {
         ) {
 
             setError(
-                `Messages in this mode cannot exceed ${configuration.maxLength
-                } characters.`
+                `Messages in this mode cannot exceed ${configuration.maxLength} characters.`,
             )
 
             return false
         }
 
-        if (!settings.allowExternalProcessing) {
+        if (
+            !effectiveSettings.allowExternalProcessing
+        ) {
 
             setError(
-                'Please allow external AI processing before sending.'
+                'Please allow external AI processing before sending.',
             )
 
             return false
         }
 
 
-        // CAPTURE REQUEST CONTEXT
+        // CAPTURE IMMUTABLE REQUEST PAYLOAD
 
-        const conversationId = conversation.id
+        const payload = {
 
-        const previousMessages =
-            conversation.messages
+            request_id: crypto.randomUUID(),
 
-        const requestSettings = { ...settings }
+            message: content,
 
-        const controller = new AbortController()
+            allow_external_processing: true,
+
+            top_k:
+                effectiveSettings.topK,
+
+            min_similarity:
+                effectiveSettings.minSimilarity,
+
+            retrieval_mode:
+                effectiveSettings.retrievalMode,
+
+            use_reranking:
+                effectiveSettings.useReranking,
+
+            source:
+                effectiveSettings.source === 'all'
+                    ? null
+                    : effectiveSettings.source,
+        }
+
+
+        const controller =
+            new AbortController()
 
         requestRef.current = controller
 
+        setStreamPreview(null)
 
-        // CREATE MESSAGE PAIR
+        const previousConversation =
+            conversation
+
+        let serverConversation =
+            previousConversation
+
+        let serverId =
+            activeIdRef.current
 
         const userMessage =
             createUserMessage(content, mode)
@@ -220,210 +825,190 @@ export function useConversation() {
             createAssistantMessage(mode)
 
 
-        // OPTIMISTIC UI UPDATE
+        function isCurrentRequest() {
 
-        setConversation((previous) => ({
+            return (
+                !controller.signal.aborted &&
+                requestRef.current === controller
+            )
+        }
 
+
+        // OPTIMISTIC MESSAGE PAIR
+
+        setConversation(previous => ({
             ...previous,
-
-            title:
-                previous.messages.length === 0
-                    ? generateConversationTitle(content)
-                    : previous.title,
-
             messages: [
-
                 ...previous.messages,
-
                 userMessage,
-
                 assistantMessage,
             ],
-
-            updatedAt: new Date().toISOString(),
         }))
 
-
         setIsSending(true)
-
         setError(null)
 
 
         try {
 
-            let result: ChatResult
+            // CREATE CONVERSATION IF NECESSARY
 
+            if (!serverId) {
 
-            // MODE 1: LANGGRAPH AGENT
-
-            if (mode === 'agent') {
-
-                const data =
-                    await chatService.sendAgentMessage(
-                        {
-                            message: content,
-
-                            allow_external_processing:
-                                requestSettings.allowExternalProcessing,
-                        },
-                        controller.signal
+                const created =
+                    await conversationService.create(
+                        { mode },
+                        controller.signal,
                     )
 
-                result = {
-                    mode: 'agent',
-                    data,
+                if (!isCurrentRequest()) {
+
+                    return false
                 }
+
+                serverId =
+                    created.conversation_id
+
+                activeIdRef.current =
+                    serverId
+
+                setPersistedId(serverId)
+
+                serverConversation =
+                    mapServerConversation(created)
+
+                setConversation({
+                    ...serverConversation,
+                    messages: [
+                        userMessage,
+                        assistantMessage,
+                    ],
+                })
+
+                updateConversationUrl(serverId)
             }
 
 
-            // MODE 2: HYBRID RAG
+            // SAVE REQUEST BEFORE NETWORK SUBMISSION
 
-            else if (mode === 'rag') {
+            const pending: PendingConversationRequest = {
 
-                const data =
-                    await chatService.askMemories(
-                        {
-                            question: content,
+                conversationId: serverId,
 
-                            history:
-                                buildRAGHistory(
-                                    previousMessages
-                                ),
+                payload,
 
-                            top_k:
-                                requestSettings.topK,
-
-                            min_similarity:
-                                requestSettings.minSimilarity,
-
-                            retrieval_mode:
-                                requestSettings.retrievalMode,
-
-                            use_reranking:
-                                requestSettings.useReranking,
-
-                            source:
-                                requestSettings.source === 'all'
-                                    ? null
-                                    : requestSettings.source,
-
-                            allow_external_processing:
-                                requestSettings.allowExternalProcessing,
-                        },
-                        controller.signal
-                    )
-
-                result = {
-                    mode: 'rag',
-                    data,
-                }
+                createdAt:
+                    new Date().toISOString(),
             }
 
-
-            // MODE 3: SEMANTIC SEARCH
-
-            else {
-
-                const data =
-                    await chatService.semanticSearch(
-                        {
-                            query: content,
-
-                            top_k:
-                                requestSettings.topK,
-
-                            min_similarity:
-                                requestSettings.minSimilarity,
-
-                            source:
-                                requestSettings.source === 'all'
-                                    ? null
-                                    : requestSettings.source,
-
-                            allow_external_processing:
-                                requestSettings.allowExternalProcessing,
-                        },
-                        controller.signal
-                    )
-
-                result = {
-                    mode: 'semantic',
-                    data,
-                }
-            }
+            rememberPending(pending)
 
 
-            // IGNORE CANCELLED OR OBSOLETE REQUEST
+            // SUBMIT WITH IDEMPOTENCY IDENTIFIER
 
-            if (
-                controller.signal.aborted ||
-                requestRef.current !== controller
-            ) {
+            const turn =
+                await conversationService.sendMessage(
+
+                    serverId,
+
+                    pending.payload,
+
+                    controller.signal,
+
+                    event => handleStreamEvent(
+
+                        event,
+
+                        controller,
+
+                        pending.conversationId,
+
+                        pending.payload.request_id,
+                    ),
+                )
+
+            if (!isCurrentRequest()) {
 
                 return false
             }
 
 
-            // HANDLE APPLICATION-LEVEL FAILURES
+            // TERMINAL RESPONSE CONFIRMED
 
-            const failed =
-                result.data.status === 'failed' ||
-                (
-                    result.mode === 'agent' &&
-                    Boolean(result.data.error)
-                )
+            forgetPending(pending)
 
-            const resultText =
-                getChatResultText(result)
-
-
-            // UPDATE ASSISTANT MESSAGE
-
-            updateMessage(
-                conversationId,
-                assistantMessage.id,
-                {
-                    content: resultText,
-
-                    status:
-                        failed
-                            ? 'failed'
-                            : 'completed',
-
-                    result,
-
-                    error:
-                        failed
-                            ? result.data.error ||
-                            'The AI request failed.'
-                            : undefined,
-                }
+            setConversation(
+                mergeTurn(
+                    serverConversation,
+                    turn,
+                ),
             )
 
-            return !failed
+            setNeedsRefresh(false)
+
+            return (
+                turn.assistant_message.status
+                === 'completed'
+            )
 
         } catch (requestError) {
 
-            if (
-                controller.signal.aborted ||
-                requestRef.current !== controller
-            ) {
+            if (!isCurrentRequest()) {
 
                 return false
             }
 
-            const message =
-                getApiError(requestError)
-
-            updateMessage(
-                conversationId,
-                assistantMessage.id,
-                {
-                    content: message,
-                    status: 'failed',
-                    error: message,
-                }
+            setError(
+                getApiError(requestError),
             )
+
+            if (serverId) {
+
+                setNeedsRefresh(true)
+
+                try {
+
+                    const data =
+                        await conversationService.get(
+                            serverId,
+                            controller.signal,
+                        )
+
+                    if (!isCurrentRequest()) {
+
+                        return false
+                    }
+
+                    setConversation(
+                        mapServerConversation(
+                            data,
+                            data.messages,
+                        ),
+                    )
+
+                    setNeedsRefresh(false)
+
+                } catch {
+
+                    if (!isCurrentRequest()) {
+
+                        return false
+                    }
+
+                    setConversation(
+                        serverConversation,
+                    )
+                }
+
+            } else {
+
+                setConversation(
+                    previousConversation,
+                )
+            }
+
+            // Keep the original request identity.
+            // Do not automatically submit again.
 
             return false
 
@@ -435,17 +1020,249 @@ export function useConversation() {
 
                 requestRef.current = null
 
+                setStreamPreview(null)
+
                 setIsSending(false)
             }
         }
     }
 
 
-    // STOP WAITING FOR CURRENT RESPONSE
+    // ==========================================
+    // RETRY ORIGINAL LOGICAL REQUEST
+    // ==========================================
+
+    async function retryPendingRequest():
+        Promise<boolean> {
+
+        const pending =
+            pendingRef.current
+
+        if (
+            !pending ||
+            userId == null ||
+            pending.conversationId !==
+            activeIdRef.current ||
+            requestRef.current ||
+            loadRef.current ||
+            isLoading ||
+            isServerProcessing
+        ) return false
+
+        if (
+            !effectiveSettings.allowExternalProcessing
+        ) {
+
+            setError(
+                'External AI processing consent is required before retrying.',
+            )
+
+            return false
+        }
+
+        const controller =
+            new AbortController()
+
+        requestRef.current = controller
+
+        setStreamPreview(null)
+
+        setIsSending(true)
+        setError(null)
+
+
+        function isCurrentRequest() {
+
+            return (
+                !controller.signal.aborted &&
+                requestRef.current === controller
+            )
+        }
+
+
+        try {
+
+            // IMPORTANT:
+            // Reuse the complete original payload.
+            // Never generate a new UUID here.
+
+            const turn =
+                await conversationService.sendMessage(
+
+                    pending.conversationId,
+
+                    pending.payload,
+
+                    controller.signal,
+
+                    event => handleStreamEvent(
+
+                        event,
+
+                        controller,
+
+                        pending.conversationId,
+
+                        pending.payload.request_id,
+                    ),
+                )
+
+            if (!isCurrentRequest()) {
+
+                return false
+            }
+
+
+            // Backend confirmed a terminal result.
+
+            forgetPending(pending)
+
+
+            // Reload authoritative conversation history
+            // to avoid duplicate or out-of-order messages.
+
+            try {
+
+                const data =
+                    await conversationService.get(
+                        pending.conversationId,
+                        controller.signal,
+                    )
+
+                if (!isCurrentRequest()) {
+
+                    return false
+                }
+
+                setConversation(
+                    mapServerConversation(
+                        data,
+                        data.messages,
+                    ),
+                )
+
+                setNeedsRefresh(false)
+
+            } catch {
+
+                if (!isCurrentRequest()) {
+
+                    return false
+                }
+
+                setConversation(previous =>
+                    mergeTurn(previous, turn),
+                )
+
+                setNeedsRefresh(true)
+
+                setError(
+                    'The request was resolved. Refresh to synchronize the complete conversation.',
+                )
+            }
+
+            return (
+                turn.assistant_message.status
+                === 'completed'
+            )
+
+        } catch (requestError) {
+
+            if (!isCurrentRequest()) {
+
+                return false
+            }
+
+            setError(
+                getApiError(requestError),
+            )
+
+            setNeedsRefresh(true)
+
+            try {
+
+                const data =
+                    await conversationService.get(
+                        pending.conversationId,
+                        controller.signal,
+                    )
+
+                if (!isCurrentRequest()) {
+
+                    return false
+                }
+
+                setConversation(
+                    mapServerConversation(
+                        data,
+                        data.messages,
+                    ),
+                )
+
+                setNeedsRefresh(false)
+
+            } catch {
+
+                // Retain the original pending request.
+            }
+
+            return false
+
+        } finally {
+
+            if (
+                requestRef.current === controller
+            ) {
+
+                requestRef.current = null
+
+                setStreamPreview(null)
+
+                setIsSending(false)
+            }
+        }
+    }
+
+
+    // ==========================================
+    // DISCARD LOCAL RETRY RECORD
+    // ==========================================
+
+    function discardPendingRequest() {
+
+        const pending =
+            pendingRef.current
+
+        if (
+            !pending ||
+            requestRef.current ||
+            loadRef.current
+        ) return
+
+        const confirmed = window.confirm(
+            'Discard the saved retry request? This does not cancel server processing or remove any pending actions. Check your conversation and actions before submitting the same request again.',
+        )
+
+        if (!confirmed) return
+
+        forgetPending(pending)
+
+        setNeedsRefresh(true)
+
+        setError(
+            'Retry record discarded. Refresh the conversation before continuing.',
+        )
+    }
+
+
+    // ==========================================
+    // STOP WAITING
+    // ==========================================
 
     function stopResponse() {
 
-        const controller = requestRef.current
+        const controller =
+            requestRef.current
 
         if (!controller) return
 
@@ -455,59 +1272,156 @@ export function useConversation() {
 
         setIsSending(false)
 
-        setConversation((previous) => ({
+        setNeedsRefresh(
+            Boolean(activeIdRef.current),
+        )
 
+        setError(
+            activeIdRef.current
+                ? 'Stopped waiting. The server may still be processing. Refresh the conversation or safely retry the original request.'
+                : 'Stopped waiting. A conversation may have been created on the server.',
+        )
+
+        setConversation(previous => ({
             ...previous,
 
-            updatedAt: new Date().toISOString(),
-
             messages: previous.messages.map(
-                (message) => {
+                message => {
 
                     if (
                         message.status !== 'sending'
-                    ) {
-
-                        return message
-                    }
+                    ) return message
 
                     return {
-
                         ...message,
-
                         status: 'failed',
 
                         content:
                             'Stopped waiting for the response.',
 
                         error:
-                            'The server may still be processing this request.',
+                            'Server completion has not been confirmed.',
                     }
-                }
+                },
             ),
         }))
+
+        // Do not discard the pending request.
+        // Stopping the client is not server cancellation.
+    }
+
+
+    // ==========================================
+    // UI-ONLY STREAMING MESSAGE PROJECTION
+
+    let renderedMessages = conversation.messages
+
+    if (
+        isSending &&
+        streamPreview &&
+        streamPreview.ownerId === userId &&
+        streamPreview.conversationId === persistedId &&
+        streamPreview.requestId ===
+            pendingRef.current?.payload.request_id
+    ) {
+
+        const sendingMessage =
+            conversation.messages.find(
+
+                message =>
+                    message.role === 'assistant' &&
+                    message.status === 'sending',
+            )
+
+        if (sendingMessage) {
+
+            renderedMessages =
+                conversation.messages.map(message =>
+
+                    message.id === sendingMessage.id
+
+                        ? {
+                            ...message,
+
+                            streamPreview:
+                                streamPreview.content,
+                        }
+
+                        : message,
+                )
+
+        } else {
+
+            // Retrying a request may not have an
+            // optimistic assistant placeholder.
+
+            renderedMessages = [
+
+                ...conversation.messages,
+
+                {
+                    id: `preview-${streamPreview.requestId}`,
+
+                    role: 'assistant',
+
+                    content: '',
+
+                    mode: conversation.mode,
+
+                    status: 'sending',
+
+                    createdAt:
+                        pendingRef.current?.createdAt ||
+                        conversation.updatedAt,
+
+                    streamPreview:
+                        streamPreview.content,
+                },
+            ]
+        }
     }
 
 
     // PUBLIC CONTROLLER
+    // ==========================================
 
     return {
 
         conversation,
 
-        messages: conversation.messages,
+        messages: renderedMessages,
 
         mode: conversation.mode,
 
-        settings,
+        persistedId,
+
+        settings: effectiveSettings,
 
         isSending,
 
+        isLoading,
+
+        isServerProcessing,
+
+        needsRefresh,
+
         error,
+
+        pendingRequest,
+
+        hasPendingRequest,
+
+        canRetry,
 
         sendMessage,
 
+        retryPendingRequest,
+
+        discardPendingRequest,
+
         stopResponse,
+
+        refreshConversation,
 
         newConversation,
 

@@ -245,6 +245,12 @@ export type ChatResult =
 // FRONTEND CHAT MESSAGE
 
 export interface ConversationMessage {
+
+    // Temporary UI-only streaming text.
+    // Never sent to or persisted by the backend.
+
+    streamPreview?: string
+
     id: string
 
     role: 'user' | 'assistant'

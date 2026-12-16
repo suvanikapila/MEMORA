@@ -160,25 +160,46 @@ export function buildRAGHistory(
     messages: ConversationMessage[]
 ): ChatMessage[] {
 
-    return messages
+    const history: ChatMessage[] = []
 
-        .filter(
-            (message) =>
-                message.mode === 'rag' &&
-                message.status === 'completed' &&
-                message.content.trim().length > 0
+    for (let index = 0; index < messages.length - 1; index++) {
+
+        const userMessage = messages[index]
+
+        const assistantMessage = messages[index + 1]
+
+        if (
+            userMessage.role !== 'user' ||
+            assistantMessage.role !== 'assistant' ||
+            userMessage.mode !== 'rag' ||
+            assistantMessage.mode !== 'rag' ||
+            userMessage.status !== 'completed' ||
+            assistantMessage.status !== 'completed' ||
+            !userMessage.content.trim() ||
+            !assistantMessage.content.trim()
+        ) {
+            continue
+        }
+
+        history.push(
+            {
+                role: 'user',
+                content: userMessage.content
+                    .trim()
+                    .slice(0, 2000),
+            },
+            {
+                role: 'assistant',
+                content: assistantMessage.content
+                    .trim()
+                    .slice(0, 2000),
+            }
         )
 
-        .slice(-6)
+        index++
+    }
 
-        .map((message) => ({
-
-            role: message.role,
-
-            content: message.content
-                .trim()
-                .slice(0, 2000),
-        }))
+    return history.slice(-6)
 }
 
 
@@ -190,12 +211,16 @@ export function getChatResultText(
 
     switch (result.mode) {
 
+        // LANGGRAPH AGENT
+
         case 'agent':
 
             return result.data.response ||
                 result.data.error ||
                 'No response was returned.'
 
+
+        // RETRIEVAL-AUGMENTED GENERATION
 
         case 'rag':
 
@@ -204,7 +229,9 @@ export function getChatResultText(
                 'No answer was returned.'
 
 
-        case 'semantic':
+        // SEMANTIC MEMORY SEARCH
+
+        case 'semantic': {
 
             if (result.data.status === 'failed') {
 
@@ -212,13 +239,30 @@ export function getChatResultText(
                     'Semantic search failed.'
             }
 
-            if (result.data.count === 0) {
+            const memories = result.data.results ?? []
 
-                return 'No sufficiently relevant memories were found.'
+            if (memories.length === 0) {
+
+                return (
+                    'I couldn’t find sufficiently relevant ' +
+                    'memories. Try rephrasing your search ' +
+                    'or indexing additional memories.'
+                )
             }
 
-            return `Found ${result.data.count} relevant memory chunk${result.data.count === 1 ? '' : 's'
-                }.`
+            if (memories.length === 1) {
+
+                return (
+                    'Here is the relevant information ' +
+                    'from your memories.'
+                )
+            }
+
+            return (
+                `I found ${memories.length} relevant memory ` +
+                'chunks. Here are the matching results.'
+            )
+        }
     }
 }
 
@@ -253,7 +297,11 @@ export function formatTokenCount(
     tokens?: number | null
 ): string {
 
-    if (tokens == null) {
+    if (
+        tokens == null ||
+        !Number.isFinite(tokens) ||
+        tokens < 0
+    ) {
 
         return 'Unavailable'
     }

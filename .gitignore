@@ -30,3 +30,5 @@ data/private/
 credentials.json
 token.json
 logs/
+# Temporary development backups
+*.bak

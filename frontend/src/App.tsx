@@ -17,6 +17,7 @@ import {
   ProtectedRoute,
   GuestRoute,
 } from './components/auth/ProtectedRoute'
+import AskPage from './pages/AskPage'
 
 export default function App() {
   return (
@@ -60,10 +61,7 @@ export default function App() {
 
           {/* AI ASSISTANT */}
 
-          <Route
-            path="/ask"
-            element={<WorkspacePlaceholder />}
-          />
+          <Route path="/ask" element={<AskPage />} />
 
           {/* LEGACY CHAT ROUTE */}
 
