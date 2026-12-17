@@ -1,24 +1,122 @@
 import {
+  lazy,
+  Suspense,
+} from 'react'
+
+import type { ReactNode } from 'react'
+
+import {
   Routes,
   Route,
   Navigate,
 } from 'react-router-dom'
 
-import LoginPage from './pages/LoginPage'
-import RegisterPage from './pages/RegisterPage'
-import DashboardPage from './pages/DashboardPage'
-import MemoriesPage from './pages/MemoriesPage'
-import AskPage from './pages/AskPage'
-import ProductivityPage from './pages/ProductivityPage'
-import WorkspacePlaceholder from './pages/WorkspacePlaceholder'
-import CalendarPage from './pages/CalendarPage'
-import AppLayout from './components/layout/AppLayout'
+
 
 import {
   ProtectedRoute,
   GuestRoute,
 } from './components/auth/ProtectedRoute'
 
+
+// ==========================================
+// LAZY-LOADED PAGES
+// ==========================================
+
+const LoginPage = lazy(
+  () => import('./pages/LoginPage')
+)
+
+const RegisterPage = lazy(
+  () => import('./pages/RegisterPage')
+)
+
+const DashboardPage = lazy(
+  () => import('./pages/DashboardPage')
+)
+
+const MemoriesPage = lazy(
+  () => import('./pages/MemoriesPage')
+)
+
+const AskPage = lazy(
+  () => import('./pages/AskPage')
+)
+
+const ProductivityPage = lazy(
+  () => import('./pages/ProductivityPage')
+)
+
+const CalendarPage = lazy(
+  () => import('./pages/CalendarPage')
+)
+
+const WorkspacePlaceholder = lazy(
+  () => import('./pages/WorkspacePlaceholder')
+)
+
+import { LoaderCircle } from 'lucide-react'
+
+const AppLayout = lazy(
+  () => import('./components/layout/AppLayout')
+)
+
+// ==========================================
+// PAGE LOADING FALLBACK
+// ==========================================
+
+function PageLoading() {
+
+  return (
+
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-[50vh] flex-col
+        items-center justify-center gap-3"
+    >
+
+      <LoaderCircle
+        size={30}
+        aria-hidden="true"
+        className="animate-spin text-[#8ba879]"
+      />
+
+      <p className="text-sm opacity-70">
+
+        Loading workspace...
+
+      </p>
+
+    </div>
+  )
+}
+
+
+// ==========================================
+// ROUTE-LEVEL SUSPENSE BOUNDARY
+// ==========================================
+
+function LazyPage({
+  children,
+}: {
+  children: ReactNode
+}) {
+
+  return (
+
+    <Suspense fallback={<PageLoading />}>
+
+      {children}
+
+    </Suspense>
+  )
+}
+
+
+// ==========================================
+// APPLICATION ROUTES
+// ==========================================
 
 export default function App() {
 
@@ -32,12 +130,20 @@ export default function App() {
 
         <Route
           path="/login"
-          element={<LoginPage />}
+          element={
+            <LazyPage>
+              <LoginPage />
+            </LazyPage>
+          }
         />
 
         <Route
           path="/register"
-          element={<RegisterPage />}
+          element={
+            <LazyPage>
+              <RegisterPage />
+            </LazyPage>
+          }
         />
 
       </Route>
@@ -47,22 +153,46 @@ export default function App() {
 
       <Route element={<ProtectedRoute />}>
 
-        <Route element={<AppLayout />}>
+        <Route element={
+          <LazyPage>
+            <AppLayout />
+          </LazyPage>
+        }>
+
+          {/* DASHBOARD */}
 
           <Route
             path="/dashboard"
-            element={<DashboardPage />}
+            element={
+              <LazyPage>
+                <DashboardPage />
+              </LazyPage>
+            }
           />
+
+          {/* MEMORY LIBRARY */}
 
           <Route
             path="/memories"
-            element={<MemoriesPage />}
+            element={
+              <LazyPage>
+                <MemoriesPage />
+              </LazyPage>
+            }
           />
+
+          {/* AI ASSISTANT */}
 
           <Route
             path="/ask"
-            element={<AskPage />}
+            element={
+              <LazyPage>
+                <AskPage />
+              </LazyPage>
+            }
           />
+
+          {/* LEGACY CHAT ROUTE */}
 
           <Route
             path="/chat"
@@ -71,16 +201,26 @@ export default function App() {
             }
           />
 
+          {/* CALENDAR */}
+
           <Route
             path="/calendar"
-            element={<CalendarPage />}
+            element={
+              <LazyPage>
+                <CalendarPage />
+              </LazyPage>
+            }
           />
 
           {/* TASKS AND REMINDERS */}
 
           <Route
             path="/reminders"
-            element={<ProductivityPage />}
+            element={
+              <LazyPage>
+                <ProductivityPage />
+              </LazyPage>
+            }
           />
 
           <Route
@@ -93,25 +233,45 @@ export default function App() {
             }
           />
 
+          {/* AGENT ACTIONS */}
+
           <Route
             path="/actions"
-            element={<WorkspacePlaceholder />}
+            element={
+              <LazyPage>
+                <WorkspacePlaceholder />
+              </LazyPage>
+            }
           />
+
+          {/* INTEGRATIONS */}
 
           <Route
             path="/integrations"
-            element={<WorkspacePlaceholder />}
+            element={
+              <LazyPage>
+                <WorkspacePlaceholder />
+              </LazyPage>
+            }
           />
+
+          {/* SETTINGS */}
 
           <Route
             path="/settings"
-            element={<WorkspacePlaceholder />}
+            element={
+              <LazyPage>
+                <WorkspacePlaceholder />
+              </LazyPage>
+            }
           />
 
         </Route>
 
       </Route>
 
+
+      {/* DEFAULT REDIRECT */}
 
       <Route
         path="/"
@@ -122,6 +282,9 @@ export default function App() {
           />
         }
       />
+
+
+      {/* UNKNOWN ROUTES */}
 
       <Route
         path="*"

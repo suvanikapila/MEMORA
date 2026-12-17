@@ -51,7 +51,9 @@ def main():
 
         user = db.execute(
             select(User)
-            .where(User.is_active.is_(True))
+            .where(
+                User.is_active.is_(True),
+                User.email == "retrieval_benchmark@gmail.com",)
             .order_by(User.user_id)
             .limit(1)
         ).scalar_one_or_none()

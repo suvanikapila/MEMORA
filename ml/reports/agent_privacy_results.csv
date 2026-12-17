@@ -1,0 +1,3 @@
+case,status,external_initialization_attempted,passed
+router_without_consent,consent_required,False,True
+planner_without_consent,consent_required,False,True

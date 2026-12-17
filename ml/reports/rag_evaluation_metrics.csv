@@ -1,0 +1,4 @@
+mode,evaluated,answered,abstained,failed,positive_fact_accuracy,negative_abstention_rate,unsupported_negative_answer_rate,overall_case_success,citation_id_validity,citation_relevance_precision,citation_evidence_coverage,mean_total_latency_ms,mean_generation_latency_ms,mean_input_tokens,mean_output_tokens
+rag_semantic,20,9,11,0,0.9,1.0,0.0,0.95,1,1.0,0.9,1120.7919149717782,1434.3853400205262,959.1,84.1
+rag_hybrid,20,10,10,0,1.0,1.0,0.0,1.0,1,1.0,1.0,2646.685504994821,2988.9691071418515,941.6428571428571,63.92857142857143
+rag_reranked,20,10,10,0,1.0,1.0,0.0,1.0,1,1.0,1.0,2098.1924650084693,2046.5929785693463,942.6428571428571,66.5

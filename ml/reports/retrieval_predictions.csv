@@ -1,0 +1,601 @@
+query_id,query_type,query,mode,k,relevant,retrieved,retrieved_count,latency_ms,precision,recall,hit_rate,mrr,ndcg
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,semantic,1,"[""D01-A""]","[""D17-A""]",1,252.817,0.0,0.0,0.0,0.0,0.0
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,semantic,3,"[""D01-A""]","[""D17-A"", ""D14-A"", ""D10-A""]",3,252.817,0.0,0.0,0.0,0.0,0.0
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,semantic,5,"[""D01-A""]","[""D17-A"", ""D14-A"", ""D10-A"", ""D12-A"", ""D11-A""]",5,252.817,0.0,0.0,0.0,0.0,0.0
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,semantic,10,"[""D01-A""]","[""D17-A"", ""D14-A"", ""D10-A"", ""D12-A"", ""D11-A"", ""D19-A"", ""D02-A"", ""D20-A"", ""D09-A"", ""D16-A""]",10,252.817,0.0,0.0,0.0,0.0,0.0
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,hybrid,1,"[""D01-A""]","[""D02-A""]",1,453.104,0.0,0.0,0.0,0.0,0.0
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,hybrid,3,"[""D01-A""]","[""D02-A"", ""D10-A"", ""D01-A""]",3,453.104,0.3333333333333333,1.0,1.0,0.3333333333333333,0.5
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,hybrid,5,"[""D01-A""]","[""D02-A"", ""D10-A"", ""D01-A"", ""D03-A"", ""D14-A""]",5,453.104,0.2,1.0,1.0,0.3333333333333333,0.5
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,hybrid,10,"[""D01-A""]","[""D02-A"", ""D10-A"", ""D01-A"", ""D03-A"", ""D14-A"", ""D17-A"", ""D12-A"", ""D11-A"", ""D09-A"", ""D07-A""]",10,453.104,0.1,1.0,1.0,0.3333333333333333,0.5
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,hybrid_reranked,1,"[""D01-A""]","[""D01-A""]",1,608.502,1.0,1.0,1.0,1.0,1.0
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,hybrid_reranked,3,"[""D01-A""]","[""D01-A"", ""D08-A"", ""D05-A""]",3,608.502,0.3333333333333333,1.0,1.0,1.0,1.0
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,hybrid_reranked,5,"[""D01-A""]","[""D01-A"", ""D08-A"", ""D05-A"", ""D03-A"", ""D09-A""]",5,608.502,0.2,1.0,1.0,1.0,1.0
+Q01-A,exact_reference,What is the final deadline for reference REF-202701?,hybrid_reranked,10,"[""D01-A""]","[""D01-A"", ""D08-A"", ""D05-A"", ""D03-A"", ""D09-A"", ""D06-A"", ""D07-A"", ""D02-A"", ""D04-A"", ""D19-A""]",10,608.502,0.1,1.0,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D01-A"", ""D01-B""]","[""D01-B""]",1,439.167,1.0,0.5,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D01-A"", ""D01-B""]","[""D01-B"", ""D01-A"", ""D01-E""]",3,439.167,0.6666666666666666,1.0,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D01-A"", ""D01-B""]","[""D01-B"", ""D01-A"", ""D01-E"", ""D01-D"", ""D01-C""]",5,439.167,0.4,1.0,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D01-A"", ""D01-B""]","[""D01-B"", ""D01-A"", ""D01-E"", ""D01-D"", ""D01-C"", ""D07-B"", ""D09-B"", ""D18-B"", ""D02-B"", ""D03-B""]",10,439.167,0.2,1.0,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D01-A"", ""D01-B""]","[""D01-B""]",1,596.651,1.0,0.5,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D01-A"", ""D01-B""]","[""D01-B"", ""D01-A"", ""D01-E""]",3,596.651,0.6666666666666666,1.0,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D01-A"", ""D01-B""]","[""D01-B"", ""D01-A"", ""D01-E"", ""D01-C"", ""D01-D""]",5,596.651,0.4,1.0,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D01-A"", ""D01-B""]","[""D01-B"", ""D01-A"", ""D01-E"", ""D01-C"", ""D01-D"", ""D18-B"", ""D08-B"", ""D13-B"", ""D03-B"", ""D09-B""]",10,596.651,0.2,1.0,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D01-A"", ""D01-B""]","[""D01-B""]",1,258.545,1.0,0.5,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D01-A"", ""D01-B""]","[""D01-B"", ""D01-A"", ""D01-E""]",3,258.545,0.6666666666666666,1.0,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D01-A"", ""D01-B""]","[""D01-B"", ""D01-A"", ""D01-E"", ""D01-D"", ""D01-C""]",5,258.545,0.4,1.0,1.0,1.0,1.0
+Q01-B,multi_document,"For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D01-A"", ""D01-B""]","[""D01-B"", ""D01-A"", ""D01-E"", ""D01-D"", ""D01-C"", ""D07-B"", ""D18-B"", ""D09-B""]",8,258.545,0.2,1.0,1.0,1.0,1.0
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,hybrid_reranked,1,"[""D02-A""]","[""D08-A""]",1,598.583,0.0,0.0,0.0,0.0,0.0
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,hybrid_reranked,3,"[""D02-A""]","[""D08-A"", ""D03-A"", ""D05-A""]",3,598.583,0.0,0.0,0.0,0.0,0.0
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,hybrid_reranked,5,"[""D02-A""]","[""D08-A"", ""D03-A"", ""D05-A"", ""D02-A"", ""D01-A""]",5,598.583,0.2,1.0,1.0,0.25,0.43067655807339306
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,hybrid_reranked,10,"[""D02-A""]","[""D08-A"", ""D03-A"", ""D05-A"", ""D02-A"", ""D01-A"", ""D09-A"", ""D06-A"", ""D04-A"", ""D07-A"", ""D20-A""]",10,598.583,0.1,1.0,1.0,0.25,0.43067655807339306
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,semantic,1,"[""D02-A""]","[""D02-A""]",1,253.945,1.0,1.0,1.0,1.0,1.0
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,semantic,3,"[""D02-A""]","[""D02-A"", ""D17-A"", ""D10-A""]",3,253.945,0.3333333333333333,1.0,1.0,1.0,1.0
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,semantic,5,"[""D02-A""]","[""D02-A"", ""D17-A"", ""D10-A"", ""D14-A"", ""D09-A""]",5,253.945,0.2,1.0,1.0,1.0,1.0
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,semantic,10,"[""D02-A""]","[""D02-A"", ""D17-A"", ""D10-A"", ""D14-A"", ""D09-A"", ""D08-A"", ""D11-A"", ""D19-A"", ""D12-A"", ""D05-A""]",10,253.945,0.1,1.0,1.0,1.0,1.0
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,hybrid,1,"[""D02-A""]","[""D02-A""]",1,441.895,1.0,1.0,1.0,1.0,1.0
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,hybrid,3,"[""D02-A""]","[""D02-A"", ""D10-A"", ""D09-A""]",3,441.895,0.3333333333333333,1.0,1.0,1.0,1.0
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,hybrid,5,"[""D02-A""]","[""D02-A"", ""D10-A"", ""D09-A"", ""D08-A"", ""D05-A""]",5,441.895,0.2,1.0,1.0,1.0,1.0
+Q02-A,exact_reference,What is the final deadline for reference REF-202702?,hybrid,10,"[""D02-A""]","[""D02-A"", ""D10-A"", ""D09-A"", ""D08-A"", ""D05-A"", ""D03-A"", ""D17-A"", ""D14-A"", ""D11-A"", ""D01-A""]",10,441.895,0.1,1.0,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D02-A"", ""D02-B""]","[""D02-B""]",1,258.586,1.0,0.5,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D02-A"", ""D02-B""]","[""D02-B"", ""D02-A"", ""D02-E""]",3,258.586,0.6666666666666666,1.0,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D02-A"", ""D02-B""]","[""D02-B"", ""D02-A"", ""D02-E"", ""D02-D"", ""D02-C""]",5,258.586,0.4,1.0,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D02-A"", ""D02-B""]","[""D02-B"", ""D02-A"", ""D02-E"", ""D02-D"", ""D02-C"", ""D04-B""]",6,258.586,0.2,1.0,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D02-A"", ""D02-B""]","[""D02-B""]",1,444.393,1.0,0.5,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D02-A"", ""D02-B""]","[""D02-B"", ""D02-A"", ""D02-E""]",3,444.393,0.6666666666666666,1.0,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D02-A"", ""D02-B""]","[""D02-B"", ""D02-A"", ""D02-E"", ""D02-D"", ""D02-C""]",5,444.393,0.4,1.0,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D02-A"", ""D02-B""]","[""D02-B"", ""D02-A"", ""D02-E"", ""D02-D"", ""D02-C"", ""D01-B"", ""D04-B"", ""D03-B"", ""D05-B"", ""D06-B""]",10,444.393,0.2,1.0,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D02-A"", ""D02-B""]","[""D02-B""]",1,603.255,1.0,0.5,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D02-A"", ""D02-B""]","[""D02-B"", ""D02-A"", ""D02-E""]",3,603.255,0.6666666666666666,1.0,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D02-A"", ""D02-B""]","[""D02-B"", ""D02-A"", ""D02-E"", ""D02-C"", ""D02-D""]",5,603.255,0.4,1.0,1.0,1.0,1.0
+Q02-B,multi_document,"For Nova internship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D02-A"", ""D02-B""]","[""D02-B"", ""D02-A"", ""D02-E"", ""D02-C"", ""D02-D"", ""D06-B"", ""D09-B"", ""D11-B"", ""D10-B"", ""D04-B""]",10,603.255,0.2,1.0,1.0,1.0,1.0
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,hybrid,1,"[""D03-A""]","[""D03-A""]",1,437.012,1.0,1.0,1.0,1.0,1.0
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,hybrid,3,"[""D03-A""]","[""D03-A"", ""D09-A"", ""D02-A""]",3,437.012,0.3333333333333333,1.0,1.0,1.0,1.0
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,hybrid,5,"[""D03-A""]","[""D03-A"", ""D09-A"", ""D02-A"", ""D10-A"", ""D17-A""]",5,437.012,0.2,1.0,1.0,1.0,1.0
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,hybrid,10,"[""D03-A""]","[""D03-A"", ""D09-A"", ""D02-A"", ""D10-A"", ""D17-A"", ""D11-A"", ""D07-A"", ""D01-A"", ""D08-A"", ""D12-A""]",10,437.012,0.1,1.0,1.0,1.0,1.0
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,hybrid_reranked,1,"[""D03-A""]","[""D03-A""]",1,573.748,1.0,1.0,1.0,1.0,1.0
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,hybrid_reranked,3,"[""D03-A""]","[""D03-A"", ""D05-A"", ""D08-A""]",3,573.748,0.3333333333333333,1.0,1.0,1.0,1.0
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,hybrid_reranked,5,"[""D03-A""]","[""D03-A"", ""D05-A"", ""D08-A"", ""D01-A"", ""D09-A""]",5,573.748,0.2,1.0,1.0,1.0,1.0
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,hybrid_reranked,10,"[""D03-A""]","[""D03-A"", ""D05-A"", ""D08-A"", ""D01-A"", ""D09-A"", ""D06-A"", ""D04-A"", ""D02-A"", ""D07-A"", ""D19-A""]",10,573.748,0.1,1.0,1.0,1.0,1.0
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,semantic,1,"[""D03-A""]","[""D17-A""]",1,250.939,0.0,0.0,0.0,0.0,0.0
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,semantic,3,"[""D03-A""]","[""D17-A"", ""D03-A"", ""D09-A""]",3,250.939,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,semantic,5,"[""D03-A""]","[""D17-A"", ""D03-A"", ""D09-A"", ""D10-A"", ""D11-A""]",5,250.939,0.2,1.0,1.0,0.5,0.6309297535714575
+Q03-A,exact_reference,What is the final deadline for reference REF-202703?,semantic,10,"[""D03-A""]","[""D17-A"", ""D03-A"", ""D09-A"", ""D10-A"", ""D11-A"", ""D19-A"", ""D12-A"", ""D14-A"", ""D02-A"", ""D07-A""]",10,250.939,0.1,1.0,1.0,0.5,0.6309297535714575
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D03-A"", ""D03-B""]","[""D03-B""]",1,585.792,1.0,0.5,1.0,1.0,1.0
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D03-A"", ""D03-B""]","[""D03-B"", ""D03-A"", ""D03-E""]",3,585.792,0.6666666666666666,1.0,1.0,1.0,1.0
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D03-A"", ""D03-B""]","[""D03-B"", ""D03-A"", ""D03-E"", ""D03-C"", ""D03-D""]",5,585.792,0.4,1.0,1.0,1.0,1.0
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D03-A"", ""D03-B""]","[""D03-B"", ""D03-A"", ""D03-E"", ""D03-C"", ""D03-D"", ""D10-B"", ""D07-B"", ""D20-B"", ""D18-B"", ""D01-B""]",10,585.792,0.2,1.0,1.0,1.0,1.0
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D03-A"", ""D03-B""]","[""D03-B""]",1,251.943,1.0,0.5,1.0,1.0,1.0
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D03-A"", ""D03-B""]","[""D03-B"", ""D03-A"", ""D03-E""]",3,251.943,0.6666666666666666,1.0,1.0,1.0,1.0
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D03-A"", ""D03-B""]","[""D03-B"", ""D03-A"", ""D03-E"", ""D04-B"", ""D03-D""]",5,251.943,0.4,1.0,1.0,1.0,1.0
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D03-A"", ""D03-B""]","[""D03-B"", ""D03-A"", ""D03-E"", ""D04-B"", ""D03-D"", ""D17-B"", ""D07-B"", ""D03-C"", ""D20-B"", ""D17-A""]",10,251.943,0.2,1.0,1.0,1.0,1.0
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D03-A"", ""D03-B""]","[""D03-B""]",1,434.016,1.0,0.5,1.0,1.0,1.0
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D03-A"", ""D03-B""]","[""D03-B"", ""D03-A"", ""D03-E""]",3,434.016,0.6666666666666666,1.0,1.0,1.0,1.0
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D03-A"", ""D03-B""]","[""D03-B"", ""D03-A"", ""D03-E"", ""D03-D"", ""D03-C""]",5,434.016,0.4,1.0,1.0,1.0,1.0
+Q03-B,multi_document,"For Orion conference, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D03-A"", ""D03-B""]","[""D03-B"", ""D03-A"", ""D03-E"", ""D03-D"", ""D03-C"", ""D07-B"", ""D02-B"", ""D17-B"", ""D10-B"", ""D14-B""]",10,434.016,0.2,1.0,1.0,1.0,1.0
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,semantic,1,"[""D04-A""]","[""D17-A""]",1,252.568,0.0,0.0,0.0,0.0,0.0
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,semantic,3,"[""D04-A""]","[""D17-A"", ""D04-A"", ""D10-A""]",3,252.568,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,semantic,5,"[""D04-A""]","[""D17-A"", ""D04-A"", ""D10-A"", ""D09-A"", ""D19-A""]",5,252.568,0.2,1.0,1.0,0.5,0.6309297535714575
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,semantic,10,"[""D04-A""]","[""D17-A"", ""D04-A"", ""D10-A"", ""D09-A"", ""D19-A"", ""D02-A"", ""D08-A"", ""D14-A"", ""D06-A"", ""D20-A""]",10,252.568,0.1,1.0,1.0,0.5,0.6309297535714575
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,hybrid,1,"[""D04-A""]","[""D04-A""]",1,439.937,1.0,1.0,1.0,1.0,1.0
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,hybrid,3,"[""D04-A""]","[""D04-A"", ""D02-A"", ""D10-A""]",3,439.937,0.3333333333333333,1.0,1.0,1.0,1.0
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,hybrid,5,"[""D04-A""]","[""D04-A"", ""D02-A"", ""D10-A"", ""D09-A"", ""D06-A""]",5,439.937,0.2,1.0,1.0,1.0,1.0
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,hybrid,10,"[""D04-A""]","[""D04-A"", ""D02-A"", ""D10-A"", ""D09-A"", ""D06-A"", ""D08-A"", ""D17-A"", ""D01-A"", ""D05-A"", ""D03-A""]",10,439.937,0.1,1.0,1.0,1.0,1.0
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,hybrid_reranked,1,"[""D04-A""]","[""D04-A""]",1,564.059,1.0,1.0,1.0,1.0,1.0
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,hybrid_reranked,3,"[""D04-A""]","[""D04-A"", ""D05-A"", ""D08-A""]",3,564.059,0.3333333333333333,1.0,1.0,1.0,1.0
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,hybrid_reranked,5,"[""D04-A""]","[""D04-A"", ""D05-A"", ""D08-A"", ""D03-A"", ""D01-A""]",5,564.059,0.2,1.0,1.0,1.0,1.0
+Q04-A,exact_reference,What is the final deadline for reference REF-202704?,hybrid_reranked,10,"[""D04-A""]","[""D04-A"", ""D05-A"", ""D08-A"", ""D03-A"", ""D01-A"", ""D09-A"", ""D06-A"", ""D07-A"", ""D02-A"", ""D19-A""]",10,564.059,0.1,1.0,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D04-A"", ""D04-B""]","[""D04-B""]",1,435.739,1.0,0.5,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D04-A"", ""D04-B""]","[""D04-B"", ""D04-A"", ""D04-E""]",3,435.739,0.6666666666666666,1.0,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D04-A"", ""D04-B""]","[""D04-B"", ""D04-A"", ""D04-E"", ""D04-D"", ""D04-C""]",5,435.739,0.4,1.0,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D04-A"", ""D04-B""]","[""D04-B"", ""D04-A"", ""D04-E"", ""D04-D"", ""D04-C"", ""D03-B"", ""D02-B"", ""D07-B"", ""D17-B"", ""D01-B""]",10,435.739,0.2,1.0,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D04-A"", ""D04-B""]","[""D04-B""]",1,575.533,1.0,0.5,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D04-A"", ""D04-B""]","[""D04-B"", ""D04-A"", ""D04-E""]",3,575.533,0.6666666666666666,1.0,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D04-A"", ""D04-B""]","[""D04-B"", ""D04-A"", ""D04-E"", ""D04-D"", ""D04-C""]",5,575.533,0.4,1.0,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D04-A"", ""D04-B""]","[""D04-B"", ""D04-A"", ""D04-E"", ""D04-D"", ""D04-C"", ""D10-B"", ""D14-B"", ""D08-B"", ""D11-B"", ""D01-B""]",10,575.533,0.2,1.0,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D04-A"", ""D04-B""]","[""D04-B""]",1,252.506,1.0,0.5,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D04-A"", ""D04-B""]","[""D04-B"", ""D04-A"", ""D04-E""]",3,252.506,0.6666666666666666,1.0,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D04-A"", ""D04-B""]","[""D04-B"", ""D04-A"", ""D04-E"", ""D04-D"", ""D04-C""]",5,252.506,0.4,1.0,1.0,1.0,1.0
+Q04-B,multi_document,"For Vega research paper, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D04-A"", ""D04-B""]","[""D04-B"", ""D04-A"", ""D04-E"", ""D04-D"", ""D04-C"", ""D03-B"", ""D17-B"", ""D07-B"", ""D02-B""]",9,252.506,0.2,1.0,1.0,1.0,1.0
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,hybrid_reranked,1,"[""D05-A""]","[""D05-A""]",1,575.675,1.0,1.0,1.0,1.0,1.0
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,hybrid_reranked,3,"[""D05-A""]","[""D05-A"", ""D08-A"", ""D03-A""]",3,575.675,0.3333333333333333,1.0,1.0,1.0,1.0
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,hybrid_reranked,5,"[""D05-A""]","[""D05-A"", ""D08-A"", ""D03-A"", ""D01-A"", ""D06-A""]",5,575.675,0.2,1.0,1.0,1.0,1.0
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,hybrid_reranked,10,"[""D05-A""]","[""D05-A"", ""D08-A"", ""D03-A"", ""D01-A"", ""D06-A"", ""D09-A"", ""D07-A"", ""D04-A"", ""D02-A"", ""D10-A""]",10,575.675,0.1,1.0,1.0,1.0,1.0
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,semantic,1,"[""D05-A""]","[""D17-A""]",1,268.268,0.0,0.0,0.0,0.0,0.0
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,semantic,3,"[""D05-A""]","[""D17-A"", ""D05-A"", ""D14-A""]",3,268.268,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,semantic,5,"[""D05-A""]","[""D17-A"", ""D05-A"", ""D14-A"", ""D10-A"", ""D08-A""]",5,268.268,0.2,1.0,1.0,0.5,0.6309297535714575
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,semantic,10,"[""D05-A""]","[""D17-A"", ""D05-A"", ""D14-A"", ""D10-A"", ""D08-A"", ""D19-A"", ""D11-A"", ""D09-A"", ""D12-A"", ""D02-A""]",10,268.268,0.1,1.0,1.0,0.5,0.6309297535714575
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,hybrid,1,"[""D05-A""]","[""D05-A""]",1,441.699,1.0,1.0,1.0,1.0,1.0
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,hybrid,3,"[""D05-A""]","[""D05-A"", ""D08-A"", ""D02-A""]",3,441.699,0.3333333333333333,1.0,1.0,1.0,1.0
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,hybrid,5,"[""D05-A""]","[""D05-A"", ""D08-A"", ""D02-A"", ""D10-A"", ""D17-A""]",5,441.699,0.2,1.0,1.0,1.0,1.0
+Q05-A,exact_reference,What is the final deadline for reference REF-202705?,hybrid,10,"[""D05-A""]","[""D05-A"", ""D08-A"", ""D02-A"", ""D10-A"", ""D17-A"", ""D14-A"", ""D09-A"", ""D11-A"", ""D01-A"", ""D07-A""]",10,441.699,0.1,1.0,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D05-A"", ""D05-B""]","[""D05-B""]",1,253.82,1.0,0.5,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D05-A"", ""D05-B""]","[""D05-B"", ""D05-A"", ""D05-E""]",3,253.82,0.6666666666666666,1.0,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D05-A"", ""D05-B""]","[""D05-B"", ""D05-A"", ""D05-E"", ""D05-D"", ""D05-C""]",5,253.82,0.4,1.0,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D05-A"", ""D05-B""]","[""D05-B"", ""D05-A"", ""D05-E"", ""D05-D"", ""D05-C"", ""D11-B"", ""D13-B"", ""D06-B"", ""D17-B"", ""D19-B""]",10,253.82,0.2,1.0,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D05-A"", ""D05-B""]","[""D05-B""]",1,439.386,1.0,0.5,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D05-A"", ""D05-B""]","[""D05-B"", ""D05-A"", ""D05-E""]",3,439.386,0.6666666666666666,1.0,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D05-A"", ""D05-B""]","[""D05-B"", ""D05-A"", ""D05-E"", ""D05-D"", ""D05-C""]",5,439.386,0.4,1.0,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D05-A"", ""D05-B""]","[""D05-B"", ""D05-A"", ""D05-E"", ""D05-D"", ""D05-C"", ""D06-B"", ""D11-B"", ""D13-B"", ""D17-B"", ""D01-B""]",10,439.386,0.2,1.0,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D05-A"", ""D05-B""]","[""D05-B""]",1,598.951,1.0,0.5,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D05-A"", ""D05-B""]","[""D05-B"", ""D05-A"", ""D05-E""]",3,598.951,0.6666666666666666,1.0,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D05-A"", ""D05-B""]","[""D05-B"", ""D05-A"", ""D05-E"", ""D05-C"", ""D05-D""]",5,598.951,0.4,1.0,1.0,1.0,1.0
+Q05-B,multi_document,"For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D05-A"", ""D05-B""]","[""D05-B"", ""D05-A"", ""D05-E"", ""D05-C"", ""D05-D"", ""D19-B"", ""D13-B"", ""D06-B"", ""D09-B"", ""D10-B""]",10,598.951,0.2,1.0,1.0,1.0,1.0
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,hybrid,1,"[""D06-A""]","[""D06-A""]",1,436.667,1.0,1.0,1.0,1.0,1.0
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,hybrid,3,"[""D06-A""]","[""D06-A"", ""D17-A"", ""D07-A""]",3,436.667,0.3333333333333333,1.0,1.0,1.0,1.0
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,hybrid,5,"[""D06-A""]","[""D06-A"", ""D17-A"", ""D07-A"", ""D10-A"", ""D09-A""]",5,436.667,0.2,1.0,1.0,1.0,1.0
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,hybrid,10,"[""D06-A""]","[""D06-A"", ""D17-A"", ""D07-A"", ""D10-A"", ""D09-A"", ""D03-A"", ""D12-A"", ""D14-A"", ""D08-A"", ""D02-A""]",10,436.667,0.1,1.0,1.0,1.0,1.0
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,hybrid_reranked,1,"[""D06-A""]","[""D06-A""]",1,595.465,1.0,1.0,1.0,1.0,1.0
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,hybrid_reranked,3,"[""D06-A""]","[""D06-A"", ""D08-A"", ""D05-A""]",3,595.465,0.3333333333333333,1.0,1.0,1.0,1.0
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,hybrid_reranked,5,"[""D06-A""]","[""D06-A"", ""D08-A"", ""D05-A"", ""D03-A"", ""D01-A""]",5,595.465,0.2,1.0,1.0,1.0,1.0
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,hybrid_reranked,10,"[""D06-A""]","[""D06-A"", ""D08-A"", ""D05-A"", ""D03-A"", ""D01-A"", ""D09-A"", ""D07-A"", ""D04-A"", ""D19-A"", ""D02-A""]",10,595.465,0.1,1.0,1.0,1.0,1.0
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,semantic,1,"[""D06-A""]","[""D17-A""]",1,254.374,0.0,0.0,0.0,0.0,0.0
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,semantic,3,"[""D06-A""]","[""D17-A"", ""D06-A"", ""D19-A""]",3,254.374,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,semantic,5,"[""D06-A""]","[""D17-A"", ""D06-A"", ""D19-A"", ""D14-A"", ""D12-A""]",5,254.374,0.2,1.0,1.0,0.5,0.6309297535714575
+Q06-A,exact_reference,What is the final deadline for reference REF-202706?,semantic,10,"[""D06-A""]","[""D17-A"", ""D06-A"", ""D19-A"", ""D14-A"", ""D12-A"", ""D10-A"", ""D09-A"", ""D11-A"", ""D07-A"", ""D08-A""]",10,254.374,0.1,1.0,1.0,0.5,0.6309297535714575
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D06-A"", ""D06-B""]","[""D06-B""]",1,591.277,1.0,0.5,1.0,1.0,1.0
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D06-A"", ""D06-B""]","[""D06-B"", ""D06-A"", ""D06-E""]",3,591.277,0.6666666666666666,1.0,1.0,1.0,1.0
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D06-A"", ""D06-B""]","[""D06-B"", ""D06-A"", ""D06-E"", ""D06-C"", ""D06-D""]",5,591.277,0.4,1.0,1.0,1.0,1.0
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D06-A"", ""D06-B""]","[""D06-B"", ""D06-A"", ""D06-E"", ""D06-C"", ""D06-D"", ""D19-B"", ""D09-B"", ""D05-B"", ""D02-B"", ""D13-B""]",10,591.277,0.2,1.0,1.0,1.0,1.0
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D06-A"", ""D06-B""]","[""D06-B""]",1,257.312,1.0,0.5,1.0,1.0,1.0
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D06-A"", ""D06-B""]","[""D06-B"", ""D06-A"", ""D06-E""]",3,257.312,0.6666666666666666,1.0,1.0,1.0,1.0
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D06-A"", ""D06-B""]","[""D06-B"", ""D06-A"", ""D06-E"", ""D06-D"", ""D06-C""]",5,257.312,0.4,1.0,1.0,1.0,1.0
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D06-A"", ""D06-B""]","[""D06-B"", ""D06-A"", ""D06-E"", ""D06-D"", ""D06-C"", ""D19-B"", ""D09-B"", ""D15-B""]",8,257.312,0.2,1.0,1.0,1.0,1.0
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D06-A"", ""D06-B""]","[""D06-B""]",1,437.538,1.0,0.5,1.0,1.0,1.0
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D06-A"", ""D06-B""]","[""D06-B"", ""D06-A"", ""D06-E""]",3,437.538,0.6666666666666666,1.0,1.0,1.0,1.0
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D06-A"", ""D06-B""]","[""D06-B"", ""D06-A"", ""D06-E"", ""D06-D"", ""D06-C""]",5,437.538,0.4,1.0,1.0,1.0,1.0
+Q06-B,multi_document,"For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D06-A"", ""D06-B""]","[""D06-B"", ""D06-A"", ""D06-E"", ""D06-D"", ""D06-C"", ""D09-B"", ""D01-B"", ""D19-B"", ""D02-B"", ""D03-B""]",10,437.538,0.2,1.0,1.0,1.0,1.0
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,semantic,1,"[""D07-A""]","[""D17-A""]",1,253.914,0.0,0.0,0.0,0.0,0.0
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,semantic,3,"[""D07-A""]","[""D17-A"", ""D14-A"", ""D07-A""]",3,253.914,0.3333333333333333,1.0,1.0,0.3333333333333333,0.5
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,semantic,5,"[""D07-A""]","[""D17-A"", ""D14-A"", ""D07-A"", ""D10-A"", ""D08-A""]",5,253.914,0.2,1.0,1.0,0.3333333333333333,0.5
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,semantic,10,"[""D07-A""]","[""D17-A"", ""D14-A"", ""D07-A"", ""D10-A"", ""D08-A"", ""D19-A"", ""D09-A"", ""D04-A"", ""D02-A"", ""D12-A""]",10,253.914,0.1,1.0,1.0,0.3333333333333333,0.5
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,hybrid,1,"[""D07-A""]","[""D07-A""]",1,443.218,1.0,1.0,1.0,1.0,1.0
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,hybrid,3,"[""D07-A""]","[""D07-A"", ""D02-A"", ""D08-A""]",3,443.218,0.3333333333333333,1.0,1.0,1.0,1.0
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,hybrid,5,"[""D07-A""]","[""D07-A"", ""D02-A"", ""D08-A"", ""D10-A"", ""D14-A""]",5,443.218,0.2,1.0,1.0,1.0,1.0
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,hybrid,10,"[""D07-A""]","[""D07-A"", ""D02-A"", ""D08-A"", ""D10-A"", ""D14-A"", ""D17-A"", ""D09-A"", ""D03-A"", ""D01-A"", ""D06-A""]",10,443.218,0.1,1.0,1.0,1.0,1.0
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,hybrid_reranked,1,"[""D07-A""]","[""D08-A""]",1,585.683,0.0,0.0,0.0,0.0,0.0
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,hybrid_reranked,3,"[""D07-A""]","[""D08-A"", ""D05-A"", ""D03-A""]",3,585.683,0.0,0.0,0.0,0.0,0.0
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,hybrid_reranked,5,"[""D07-A""]","[""D08-A"", ""D05-A"", ""D03-A"", ""D01-A"", ""D09-A""]",5,585.683,0.0,0.0,0.0,0.0,0.0
+Q07-A,exact_reference,What is the final deadline for reference REF-202707?,hybrid_reranked,10,"[""D07-A""]","[""D08-A"", ""D05-A"", ""D03-A"", ""D01-A"", ""D09-A"", ""D07-A"", ""D06-A"", ""D19-A"", ""D04-A"", ""D02-A""]",10,585.683,0.1,1.0,1.0,0.16666666666666666,0.3562071871080222
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D07-A"", ""D07-B""]","[""D07-B""]",1,435.008,1.0,0.5,1.0,1.0,1.0
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D07-A"", ""D07-B""]","[""D07-B"", ""D07-A"", ""D07-E""]",3,435.008,0.6666666666666666,1.0,1.0,1.0,1.0
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D07-A"", ""D07-B""]","[""D07-B"", ""D07-A"", ""D07-E"", ""D07-C"", ""D07-D""]",5,435.008,0.4,1.0,1.0,1.0,1.0
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D07-A"", ""D07-B""]","[""D07-B"", ""D07-A"", ""D07-E"", ""D07-C"", ""D07-D"", ""D03-B"", ""D01-B"", ""D02-B"", ""D11-B"", ""D09-B""]",10,435.008,0.2,1.0,1.0,1.0,1.0
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D07-A"", ""D07-B""]","[""D07-B""]",1,586.776,1.0,0.5,1.0,1.0,1.0
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D07-A"", ""D07-B""]","[""D07-B"", ""D07-A"", ""D07-E""]",3,586.776,0.6666666666666666,1.0,1.0,1.0,1.0
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D07-A"", ""D07-B""]","[""D07-B"", ""D07-A"", ""D07-E"", ""D07-C"", ""D07-D""]",5,586.776,0.4,1.0,1.0,1.0,1.0
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D07-A"", ""D07-B""]","[""D07-B"", ""D07-A"", ""D07-E"", ""D07-C"", ""D07-D"", ""D14-B"", ""D12-B"", ""D11-B"", ""D03-B"", ""D18-B""]",10,586.776,0.2,1.0,1.0,1.0,1.0
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D07-A"", ""D07-B""]","[""D07-B""]",1,254.301,1.0,0.5,1.0,1.0,1.0
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D07-A"", ""D07-B""]","[""D07-B"", ""D07-A"", ""D07-E""]",3,254.301,0.6666666666666666,1.0,1.0,1.0,1.0
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D07-A"", ""D07-B""]","[""D07-B"", ""D07-A"", ""D07-E"", ""D07-C"", ""D07-D""]",5,254.301,0.4,1.0,1.0,1.0,1.0
+Q07-B,multi_document,"For Titan workshop, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D07-A"", ""D07-B""]","[""D07-B"", ""D07-A"", ""D07-E"", ""D07-C"", ""D07-D"", ""D04-B"", ""D03-B"", ""D17-B"", ""D14-B"", ""D11-B""]",10,254.301,0.2,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,hybrid_reranked,1,"[""D08-A""]","[""D08-A""]",1,581.459,1.0,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,hybrid_reranked,3,"[""D08-A""]","[""D08-A"", ""D05-A"", ""D09-A""]",3,581.459,0.3333333333333333,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,hybrid_reranked,5,"[""D08-A""]","[""D08-A"", ""D05-A"", ""D09-A"", ""D01-A"", ""D06-A""]",5,581.459,0.2,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,hybrid_reranked,10,"[""D08-A""]","[""D08-A"", ""D05-A"", ""D09-A"", ""D01-A"", ""D06-A"", ""D03-A"", ""D07-A"", ""D19-A"", ""D04-A"", ""D10-A""]",10,581.459,0.1,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,semantic,1,"[""D08-A""]","[""D08-A""]",1,254.795,1.0,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,semantic,3,"[""D08-A""]","[""D08-A"", ""D17-A"", ""D14-A""]",3,254.795,0.3333333333333333,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,semantic,5,"[""D08-A""]","[""D08-A"", ""D17-A"", ""D14-A"", ""D10-A"", ""D12-A""]",5,254.795,0.2,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,semantic,10,"[""D08-A""]","[""D08-A"", ""D17-A"", ""D14-A"", ""D10-A"", ""D12-A"", ""D09-A"", ""D07-A"", ""D02-A"", ""D19-A"", ""D15-A""]",10,254.795,0.1,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,hybrid,1,"[""D08-A""]","[""D08-A""]",1,438.644,1.0,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,hybrid,3,"[""D08-A""]","[""D08-A"", ""D02-A"", ""D10-A""]",3,438.644,0.3333333333333333,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,hybrid,5,"[""D08-A""]","[""D08-A"", ""D02-A"", ""D10-A"", ""D09-A"", ""D07-A""]",5,438.644,0.2,1.0,1.0,1.0,1.0
+Q08-A,exact_reference,What is the final deadline for reference REF-202708?,hybrid,10,"[""D08-A""]","[""D08-A"", ""D02-A"", ""D10-A"", ""D09-A"", ""D07-A"", ""D14-A"", ""D12-A"", ""D17-A"", ""D03-A"", ""D01-A""]",10,438.644,0.1,1.0,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D08-A"", ""D08-B""]","[""D08-B""]",1,255.152,1.0,0.5,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D08-A"", ""D08-B""]","[""D08-B"", ""D08-A"", ""D08-E""]",3,255.152,0.6666666666666666,1.0,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D08-A"", ""D08-B""]","[""D08-B"", ""D08-A"", ""D08-E"", ""D08-D"", ""D08-C""]",5,255.152,0.4,1.0,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D08-A"", ""D08-B""]","[""D08-B"", ""D08-A"", ""D08-E"", ""D08-D"", ""D08-C"", ""D07-B"", ""D04-B"", ""D17-B"", ""D11-B"", ""D10-B""]",10,255.152,0.2,1.0,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D08-A"", ""D08-B""]","[""D08-B""]",1,439.74,1.0,0.5,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D08-A"", ""D08-B""]","[""D08-B"", ""D08-A"", ""D08-E""]",3,439.74,0.6666666666666666,1.0,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D08-A"", ""D08-B""]","[""D08-B"", ""D08-A"", ""D08-E"", ""D08-D"", ""D08-C""]",5,439.74,0.4,1.0,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D08-A"", ""D08-B""]","[""D08-B"", ""D08-A"", ""D08-E"", ""D08-D"", ""D08-C"", ""D07-B"", ""D01-B"", ""D11-B"", ""D10-B"", ""D17-B""]",10,439.74,0.2,1.0,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D08-A"", ""D08-B""]","[""D08-B""]",1,559.29,1.0,0.5,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D08-A"", ""D08-B""]","[""D08-B"", ""D08-A"", ""D08-E""]",3,559.29,0.6666666666666666,1.0,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D08-A"", ""D08-B""]","[""D08-B"", ""D08-A"", ""D08-E"", ""D08-C"", ""D08-D""]",5,559.29,0.4,1.0,1.0,1.0,1.0
+Q08-B,multi_document,"For Lotus grant, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D08-A"", ""D08-B""]","[""D08-B"", ""D08-A"", ""D08-E"", ""D08-C"", ""D08-D"", ""D15-B"", ""D18-B"", ""D16-B"", ""D01-B"", ""D10-B""]",10,559.29,0.2,1.0,1.0,1.0,1.0
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,hybrid,1,"[""D09-A""]","[""D09-A""]",1,439.022,1.0,1.0,1.0,1.0,1.0
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,hybrid,3,"[""D09-A""]","[""D09-A"", ""D02-A"", ""D10-A""]",3,439.022,0.3333333333333333,1.0,1.0,1.0,1.0
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,hybrid,5,"[""D09-A""]","[""D09-A"", ""D02-A"", ""D10-A"", ""D17-A"", ""D06-A""]",5,439.022,0.2,1.0,1.0,1.0,1.0
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,hybrid,10,"[""D09-A""]","[""D09-A"", ""D02-A"", ""D10-A"", ""D17-A"", ""D06-A"", ""D07-A"", ""D14-A"", ""D12-A"", ""D03-A"", ""D08-A""]",10,439.022,0.1,1.0,1.0,1.0,1.0
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,hybrid_reranked,1,"[""D09-A""]","[""D08-A""]",1,586.956,0.0,0.0,0.0,0.0,0.0
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,hybrid_reranked,3,"[""D09-A""]","[""D08-A"", ""D09-A"", ""D05-A""]",3,586.956,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,hybrid_reranked,5,"[""D09-A""]","[""D08-A"", ""D09-A"", ""D05-A"", ""D01-A"", ""D03-A""]",5,586.956,0.2,1.0,1.0,0.5,0.6309297535714575
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,hybrid_reranked,10,"[""D09-A""]","[""D08-A"", ""D09-A"", ""D05-A"", ""D01-A"", ""D03-A"", ""D06-A"", ""D07-A"", ""D04-A"", ""D02-A"", ""D19-A""]",10,586.956,0.1,1.0,1.0,0.5,0.6309297535714575
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,semantic,1,"[""D09-A""]","[""D17-A""]",1,252.98,0.0,0.0,0.0,0.0,0.0
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,semantic,3,"[""D09-A""]","[""D17-A"", ""D09-A"", ""D14-A""]",3,252.98,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,semantic,5,"[""D09-A""]","[""D17-A"", ""D09-A"", ""D14-A"", ""D10-A"", ""D19-A""]",5,252.98,0.2,1.0,1.0,0.5,0.6309297535714575
+Q09-A,exact_reference,What is the final deadline for reference REF-202709?,semantic,10,"[""D09-A""]","[""D17-A"", ""D09-A"", ""D14-A"", ""D10-A"", ""D19-A"", ""D12-A"", ""D02-A"", ""D07-A"", ""D06-A"", ""D16-A""]",10,252.98,0.1,1.0,1.0,0.5,0.6309297535714575
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D09-A"", ""D09-B""]","[""D09-B""]",1,572.676,1.0,0.5,1.0,1.0,1.0
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D09-A"", ""D09-B""]","[""D09-B"", ""D09-A"", ""D09-E""]",3,572.676,0.6666666666666666,1.0,1.0,1.0,1.0
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D09-A"", ""D09-B""]","[""D09-B"", ""D09-A"", ""D09-E"", ""D09-C"", ""D09-D""]",5,572.676,0.4,1.0,1.0,1.0,1.0
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D09-A"", ""D09-B""]","[""D09-B"", ""D09-A"", ""D09-E"", ""D09-C"", ""D09-D"", ""D15-B"", ""D11-B"", ""D06-B"", ""D18-B"", ""D13-B""]",10,572.676,0.2,1.0,1.0,1.0,1.0
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D09-A"", ""D09-B""]","[""D09-B""]",1,253.296,1.0,0.5,1.0,1.0,1.0
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D09-A"", ""D09-B""]","[""D09-B"", ""D09-A"", ""D09-E""]",3,253.296,0.6666666666666666,1.0,1.0,1.0,1.0
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D09-A"", ""D09-B""]","[""D09-B"", ""D09-A"", ""D09-E"", ""D09-D"", ""D09-C""]",5,253.296,0.4,1.0,1.0,1.0,1.0
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D09-A"", ""D09-B""]","[""D09-B"", ""D09-A"", ""D09-E"", ""D09-D"", ""D09-C"", ""D11-B"", ""D15-B"", ""D07-B"", ""D17-B"", ""D18-B""]",10,253.296,0.2,1.0,1.0,1.0,1.0
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D09-A"", ""D09-B""]","[""D09-B""]",1,436.003,1.0,0.5,1.0,1.0,1.0
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D09-A"", ""D09-B""]","[""D09-B"", ""D09-A"", ""D09-E""]",3,436.003,0.6666666666666666,1.0,1.0,1.0,1.0
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D09-A"", ""D09-B""]","[""D09-B"", ""D09-A"", ""D09-E"", ""D09-D"", ""D09-C""]",5,436.003,0.4,1.0,1.0,1.0,1.0
+Q09-B,multi_document,"For Amber training, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D09-A"", ""D09-B""]","[""D09-B"", ""D09-A"", ""D09-E"", ""D09-D"", ""D09-C"", ""D07-B"", ""D11-B"", ""D17-B"", ""D18-B"", ""D01-B""]",10,436.003,0.2,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,semantic,1,"[""D10-A""]","[""D10-A""]",1,255.3,1.0,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,semantic,3,"[""D10-A""]","[""D10-A"", ""D17-A"", ""D14-A""]",3,255.3,0.3333333333333333,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,semantic,5,"[""D10-A""]","[""D10-A"", ""D17-A"", ""D14-A"", ""D08-A"", ""D07-A""]",5,255.3,0.2,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,semantic,10,"[""D10-A""]","[""D10-A"", ""D17-A"", ""D14-A"", ""D08-A"", ""D07-A"", ""D09-A"", ""D11-A"", ""D12-A"", ""D19-A"", ""D13-A""]",10,255.3,0.1,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,hybrid,1,"[""D10-A""]","[""D10-A""]",1,442.802,1.0,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,hybrid,3,"[""D10-A""]","[""D10-A"", ""D08-A"", ""D07-A""]",3,442.802,0.3333333333333333,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,hybrid,5,"[""D10-A""]","[""D10-A"", ""D08-A"", ""D07-A"", ""D09-A"", ""D14-A""]",5,442.802,0.2,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,hybrid,10,"[""D10-A""]","[""D10-A"", ""D08-A"", ""D07-A"", ""D09-A"", ""D14-A"", ""D03-A"", ""D17-A"", ""D11-A"", ""D02-A"", ""D12-A""]",10,442.802,0.1,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,hybrid_reranked,1,"[""D10-A""]","[""D10-A""]",1,570.9,1.0,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,hybrid_reranked,3,"[""D10-A""]","[""D10-A"", ""D13-A"", ""D08-A""]",3,570.9,0.3333333333333333,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,hybrid_reranked,5,"[""D10-A""]","[""D10-A"", ""D13-A"", ""D08-A"", ""D19-A"", ""D05-A""]",5,570.9,0.2,1.0,1.0,1.0,1.0
+Q10-A,exact_reference,What is the final deadline for reference REF-202710?,hybrid_reranked,10,"[""D10-A""]","[""D10-A"", ""D13-A"", ""D08-A"", ""D19-A"", ""D05-A"", ""D20-A"", ""D09-A"", ""D11-A"", ""D07-A"", ""D03-A""]",10,570.9,0.1,1.0,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D10-A"", ""D10-B""]","[""D10-B""]",1,437.745,1.0,0.5,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D10-A"", ""D10-B""]","[""D10-B"", ""D10-A"", ""D10-E""]",3,437.745,0.6666666666666666,1.0,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D10-A"", ""D10-B""]","[""D10-B"", ""D10-A"", ""D10-E"", ""D10-D"", ""D10-C""]",5,437.745,0.4,1.0,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D10-A"", ""D10-B""]","[""D10-B"", ""D10-A"", ""D10-E"", ""D10-D"", ""D10-C"", ""D03-B"", ""D08-B"", ""D02-B"", ""D17-B"", ""D16-B""]",10,437.745,0.2,1.0,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D10-A"", ""D10-B""]","[""D10-B""]",1,614.106,1.0,0.5,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D10-A"", ""D10-B""]","[""D10-B"", ""D10-A"", ""D10-E""]",3,614.106,0.6666666666666666,1.0,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D10-A"", ""D10-B""]","[""D10-B"", ""D10-A"", ""D10-E"", ""D10-C"", ""D10-D""]",5,614.106,0.4,1.0,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D10-A"", ""D10-B""]","[""D10-B"", ""D10-A"", ""D10-E"", ""D10-C"", ""D10-D"", ""D16-B"", ""D15-B"", ""D20-B"", ""D05-B"", ""D04-B""]",10,614.106,0.2,1.0,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D10-A"", ""D10-B""]","[""D10-A""]",1,252.621,1.0,0.5,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D10-A"", ""D10-B""]","[""D10-A"", ""D10-B"", ""D10-E""]",3,252.621,0.6666666666666666,1.0,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D10-A"", ""D10-B""]","[""D10-A"", ""D10-B"", ""D10-E"", ""D10-D"", ""D10-C""]",5,252.621,0.4,1.0,1.0,1.0,1.0
+Q10-B,multi_document,"For Coral committee, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D10-A"", ""D10-B""]","[""D10-A"", ""D10-B"", ""D10-E"", ""D10-D"", ""D10-C"", ""D17-B"", ""D16-B"", ""D08-B"", ""D03-B"", ""D04-B""]",10,252.621,0.2,1.0,1.0,1.0,1.0
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,hybrid_reranked,1,"[""D11-A""]","[""D11-A""]",1,588.589,1.0,1.0,1.0,1.0,1.0
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,hybrid_reranked,3,"[""D11-A""]","[""D11-A"", ""D10-A"", ""D13-A""]",3,588.589,0.3333333333333333,1.0,1.0,1.0,1.0
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,hybrid_reranked,5,"[""D11-A""]","[""D11-A"", ""D10-A"", ""D13-A"", ""D19-A"", ""D08-A""]",5,588.589,0.2,1.0,1.0,1.0,1.0
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,hybrid_reranked,10,"[""D11-A""]","[""D11-A"", ""D10-A"", ""D13-A"", ""D19-A"", ""D08-A"", ""D09-A"", ""D12-A"", ""D20-A"", ""D05-A"", ""D17-A""]",10,588.589,0.1,1.0,1.0,1.0,1.0
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,semantic,1,"[""D11-A""]","[""D17-A""]",1,255.656,0.0,0.0,0.0,0.0,0.0
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,semantic,3,"[""D11-A""]","[""D17-A"", ""D11-A"", ""D14-A""]",3,255.656,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,semantic,5,"[""D11-A""]","[""D17-A"", ""D11-A"", ""D14-A"", ""D08-A"", ""D19-A""]",5,255.656,0.2,1.0,1.0,0.5,0.6309297535714575
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,semantic,10,"[""D11-A""]","[""D17-A"", ""D11-A"", ""D14-A"", ""D08-A"", ""D19-A"", ""D09-A"", ""D10-A"", ""D16-A"", ""D02-A"", ""D12-A""]",10,255.656,0.1,1.0,1.0,0.5,0.6309297535714575
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,hybrid,1,"[""D11-A""]","[""D11-A""]",1,438.137,1.0,1.0,1.0,1.0,1.0
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,hybrid,3,"[""D11-A""]","[""D11-A"", ""D02-A"", ""D08-A""]",3,438.137,0.3333333333333333,1.0,1.0,1.0,1.0
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,hybrid,5,"[""D11-A""]","[""D11-A"", ""D02-A"", ""D08-A"", ""D17-A"", ""D09-A""]",5,438.137,0.2,1.0,1.0,1.0,1.0
+Q11-A,exact_reference,What is the final deadline for reference REF-202711?,hybrid,10,"[""D11-A""]","[""D11-A"", ""D02-A"", ""D08-A"", ""D17-A"", ""D09-A"", ""D14-A"", ""D10-A"", ""D03-A"", ""D01-A"", ""D07-A""]",10,438.137,0.1,1.0,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D11-A"", ""D11-B""]","[""D11-B""]",1,256.104,1.0,0.5,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D11-A"", ""D11-B""]","[""D11-B"", ""D11-A"", ""D11-E""]",3,256.104,0.6666666666666666,1.0,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D11-A"", ""D11-B""]","[""D11-B"", ""D11-A"", ""D11-E"", ""D11-D"", ""D11-C""]",5,256.104,0.4,1.0,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D11-A"", ""D11-B""]","[""D11-B"", ""D11-A"", ""D11-E"", ""D11-D"", ""D11-C"", ""D09-B"", ""D07-B"", ""D17-B"", ""D20-B"", ""D14-B""]",10,256.104,0.2,1.0,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D11-A"", ""D11-B""]","[""D11-B""]",1,437.706,1.0,0.5,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D11-A"", ""D11-B""]","[""D11-B"", ""D11-A"", ""D11-E""]",3,437.706,0.6666666666666666,1.0,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D11-A"", ""D11-B""]","[""D11-B"", ""D11-A"", ""D11-E"", ""D11-D"", ""D11-C""]",5,437.706,0.4,1.0,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D11-A"", ""D11-B""]","[""D11-B"", ""D11-A"", ""D11-E"", ""D11-D"", ""D11-C"", ""D07-B"", ""D09-B"", ""D02-B"", ""D03-B"", ""D17-B""]",10,437.706,0.2,1.0,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D11-A"", ""D11-B""]","[""D11-B""]",1,611.092,1.0,0.5,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D11-A"", ""D11-B""]","[""D11-B"", ""D11-A"", ""D11-E""]",3,611.092,0.6666666666666666,1.0,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D11-A"", ""D11-B""]","[""D11-B"", ""D11-A"", ""D11-E"", ""D11-C"", ""D11-D""]",5,611.092,0.4,1.0,1.0,1.0,1.0
+Q11-B,multi_document,"For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D11-A"", ""D11-B""]","[""D11-B"", ""D11-A"", ""D11-E"", ""D11-C"", ""D11-D"", ""D13-B"", ""D09-B"", ""D10-B"", ""D05-B"", ""D07-B""]",10,611.092,0.2,1.0,1.0,1.0,1.0
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,hybrid,1,"[""D12-A""]","[""D12-A""]",1,438.862,1.0,1.0,1.0,1.0,1.0
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,hybrid,3,"[""D12-A""]","[""D12-A"", ""D07-A"", ""D09-A""]",3,438.862,0.3333333333333333,1.0,1.0,1.0,1.0
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,hybrid,5,"[""D12-A""]","[""D12-A"", ""D07-A"", ""D09-A"", ""D17-A"", ""D14-A""]",5,438.862,0.2,1.0,1.0,1.0,1.0
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,hybrid,10,"[""D12-A""]","[""D12-A"", ""D07-A"", ""D09-A"", ""D17-A"", ""D14-A"", ""D10-A"", ""D01-A"", ""D05-A"", ""D02-A"", ""D03-A""]",10,438.862,0.1,1.0,1.0,1.0,1.0
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,hybrid_reranked,1,"[""D12-A""]","[""D12-A""]",1,588.645,1.0,1.0,1.0,1.0,1.0
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,hybrid_reranked,3,"[""D12-A""]","[""D12-A"", ""D19-A"", ""D13-A""]",3,588.645,0.3333333333333333,1.0,1.0,1.0,1.0
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,hybrid_reranked,5,"[""D12-A""]","[""D12-A"", ""D19-A"", ""D13-A"", ""D10-A"", ""D08-A""]",5,588.645,0.2,1.0,1.0,1.0,1.0
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,hybrid_reranked,10,"[""D12-A""]","[""D12-A"", ""D19-A"", ""D13-A"", ""D10-A"", ""D08-A"", ""D20-A"", ""D09-A"", ""D05-A"", ""D11-A"", ""D16-A""]",10,588.645,0.1,1.0,1.0,1.0,1.0
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,semantic,1,"[""D12-A""]","[""D17-A""]",1,261.452,0.0,0.0,0.0,0.0,0.0
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,semantic,3,"[""D12-A""]","[""D17-A"", ""D12-A"", ""D14-A""]",3,261.452,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,semantic,5,"[""D12-A""]","[""D17-A"", ""D12-A"", ""D14-A"", ""D09-A"", ""D07-A""]",5,261.452,0.2,1.0,1.0,0.5,0.6309297535714575
+Q12-A,exact_reference,What is the final deadline for reference REF-202712?,semantic,10,"[""D12-A""]","[""D17-A"", ""D12-A"", ""D14-A"", ""D09-A"", ""D07-A"", ""D10-A"", ""D19-A"", ""D13-A"", ""D16-A"", ""D11-A""]",10,261.452,0.1,1.0,1.0,0.5,0.6309297535714575
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D12-A"", ""D12-B""]","[""D12-B""]",1,590.481,1.0,0.5,1.0,1.0,1.0
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D12-A"", ""D12-B""]","[""D12-B"", ""D12-A"", ""D12-E""]",3,590.481,0.6666666666666666,1.0,1.0,1.0,1.0
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D12-A"", ""D12-B""]","[""D12-B"", ""D12-A"", ""D12-E"", ""D12-C"", ""D12-D""]",5,590.481,0.4,1.0,1.0,1.0,1.0
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D12-A"", ""D12-B""]","[""D12-B"", ""D12-A"", ""D12-E"", ""D12-C"", ""D12-D"", ""D07-B"", ""D16-B"", ""D19-B"", ""D03-B"", ""D10-B""]",10,590.481,0.2,1.0,1.0,1.0,1.0
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D12-A"", ""D12-B""]","[""D12-B""]",1,254.315,1.0,0.5,1.0,1.0,1.0
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D12-A"", ""D12-B""]","[""D12-B"", ""D12-E"", ""D12-A""]",3,254.315,0.6666666666666666,1.0,1.0,1.0,0.9197207891481876
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D12-A"", ""D12-B""]","[""D12-B"", ""D12-E"", ""D12-A"", ""D12-D"", ""D09-B""]",5,254.315,0.4,1.0,1.0,1.0,0.9197207891481876
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D12-A"", ""D12-B""]","[""D12-B"", ""D12-E"", ""D12-A"", ""D12-D"", ""D09-B"", ""D12-C"", ""D17-B"", ""D06-B"", ""D03-B"", ""D15-B""]",10,254.315,0.2,1.0,1.0,1.0,0.9197207891481876
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D12-A"", ""D12-B""]","[""D12-B""]",1,432.326,1.0,0.5,1.0,1.0,1.0
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D12-A"", ""D12-B""]","[""D12-B"", ""D12-E"", ""D12-A""]",3,432.326,0.6666666666666666,1.0,1.0,1.0,0.9197207891481876
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D12-A"", ""D12-B""]","[""D12-B"", ""D12-E"", ""D12-A"", ""D12-D"", ""D12-C""]",5,432.326,0.4,1.0,1.0,1.0,0.9197207891481876
+Q12-B,multi_document,"For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D12-A"", ""D12-B""]","[""D12-B"", ""D12-E"", ""D12-A"", ""D12-D"", ""D12-C"", ""D03-B"", ""D09-B"", ""D06-B"", ""D02-B"", ""D07-B""]",10,432.326,0.2,1.0,1.0,1.0,0.9197207891481876
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,semantic,1,"[""D13-A""]","[""D17-A""]",1,254.657,0.0,0.0,0.0,0.0,0.0
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,semantic,3,"[""D13-A""]","[""D17-A"", ""D13-A"", ""D14-A""]",3,254.657,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,semantic,5,"[""D13-A""]","[""D17-A"", ""D13-A"", ""D14-A"", ""D10-A"", ""D19-A""]",5,254.657,0.2,1.0,1.0,0.5,0.6309297535714575
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,semantic,10,"[""D13-A""]","[""D17-A"", ""D13-A"", ""D14-A"", ""D10-A"", ""D19-A"", ""D09-A"", ""D11-A"", ""D16-A"", ""D12-A"", ""D07-A""]",10,254.657,0.1,1.0,1.0,0.5,0.6309297535714575
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,hybrid,1,"[""D13-A""]","[""D13-A""]",1,433.967,1.0,1.0,1.0,1.0,1.0
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,hybrid,3,"[""D13-A""]","[""D13-A"", ""D10-A"", ""D17-A""]",3,433.967,0.3333333333333333,1.0,1.0,1.0,1.0
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,hybrid,5,"[""D13-A""]","[""D13-A"", ""D10-A"", ""D17-A"", ""D09-A"", ""D02-A""]",5,433.967,0.2,1.0,1.0,1.0,1.0
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,hybrid,10,"[""D13-A""]","[""D13-A"", ""D10-A"", ""D17-A"", ""D09-A"", ""D02-A"", ""D14-A"", ""D03-A"", ""D07-A"", ""D11-A"", ""D01-A""]",10,433.967,0.1,1.0,1.0,1.0,1.0
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,hybrid_reranked,1,"[""D13-A""]","[""D13-A""]",1,597.868,1.0,1.0,1.0,1.0,1.0
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,hybrid_reranked,3,"[""D13-A""]","[""D13-A"", ""D19-A"", ""D10-A""]",3,597.868,0.3333333333333333,1.0,1.0,1.0,1.0
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,hybrid_reranked,5,"[""D13-A""]","[""D13-A"", ""D19-A"", ""D10-A"", ""D14-A"", ""D08-A""]",5,597.868,0.2,1.0,1.0,1.0,1.0
+Q13-A,exact_reference,What is the final deadline for reference REF-202713?,hybrid_reranked,10,"[""D13-A""]","[""D13-A"", ""D19-A"", ""D10-A"", ""D14-A"", ""D08-A"", ""D12-A"", ""D11-A"", ""D09-A"", ""D20-A"", ""D18-A""]",10,597.868,0.1,1.0,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D13-A"", ""D13-B""]","[""D13-B""]",1,444.147,1.0,0.5,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D13-A"", ""D13-B""]","[""D13-B"", ""D13-A"", ""D13-E""]",3,444.147,0.6666666666666666,1.0,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D13-A"", ""D13-B""]","[""D13-B"", ""D13-A"", ""D13-E"", ""D13-D"", ""D13-C""]",5,444.147,0.4,1.0,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D13-A"", ""D13-B""]","[""D13-B"", ""D13-A"", ""D13-E"", ""D13-D"", ""D13-C"", ""D03-B"", ""D05-B"", ""D11-B"", ""D07-B"", ""D17-B""]",10,444.147,0.2,1.0,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D13-A"", ""D13-B""]","[""D13-B""]",1,607.634,1.0,0.5,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D13-A"", ""D13-B""]","[""D13-B"", ""D13-A"", ""D13-E""]",3,607.634,0.6666666666666666,1.0,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D13-A"", ""D13-B""]","[""D13-B"", ""D13-A"", ""D13-E"", ""D13-C"", ""D13-D""]",5,607.634,0.4,1.0,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D13-A"", ""D13-B""]","[""D13-B"", ""D13-A"", ""D13-E"", ""D13-C"", ""D13-D"", ""D05-B"", ""D11-B"", ""D08-B"", ""D10-B"", ""D16-B""]",10,607.634,0.2,1.0,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D13-A"", ""D13-B""]","[""D13-B""]",1,255.738,1.0,0.5,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D13-A"", ""D13-B""]","[""D13-B"", ""D13-A"", ""D13-E""]",3,255.738,0.6666666666666666,1.0,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D13-A"", ""D13-B""]","[""D13-B"", ""D13-A"", ""D13-E"", ""D13-D"", ""D13-C""]",5,255.738,0.4,1.0,1.0,1.0,1.0
+Q13-B,multi_document,"For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D13-A"", ""D13-B""]","[""D13-B"", ""D13-A"", ""D13-E"", ""D13-D"", ""D13-C"", ""D11-B"", ""D04-B"", ""D03-B"", ""D05-B"", ""D17-B""]",10,255.738,0.2,1.0,1.0,1.0,1.0
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,hybrid_reranked,1,"[""D14-A""]","[""D14-A""]",1,580.907,1.0,1.0,1.0,1.0,1.0
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,hybrid_reranked,3,"[""D14-A""]","[""D14-A"", ""D13-A"", ""D19-A""]",3,580.907,0.3333333333333333,1.0,1.0,1.0,1.0
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,hybrid_reranked,5,"[""D14-A""]","[""D14-A"", ""D13-A"", ""D19-A"", ""D20-A"", ""D10-A""]",5,580.907,0.2,1.0,1.0,1.0,1.0
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,hybrid_reranked,10,"[""D14-A""]","[""D14-A"", ""D13-A"", ""D19-A"", ""D20-A"", ""D10-A"", ""D12-A"", ""D08-A"", ""D16-A"", ""D17-A"", ""D05-A""]",10,580.907,0.1,1.0,1.0,1.0,1.0
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,semantic,1,"[""D14-A""]","[""D17-A""]",1,251.113,0.0,0.0,0.0,0.0,0.0
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,semantic,3,"[""D14-A""]","[""D17-A"", ""D14-A"", ""D10-A""]",3,251.113,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,semantic,5,"[""D14-A""]","[""D17-A"", ""D14-A"", ""D10-A"", ""D19-A"", ""D12-A""]",5,251.113,0.2,1.0,1.0,0.5,0.6309297535714575
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,semantic,10,"[""D14-A""]","[""D17-A"", ""D14-A"", ""D10-A"", ""D19-A"", ""D12-A"", ""D11-A"", ""D13-A"", ""D16-A"", ""D09-A"", ""D07-A""]",10,251.113,0.1,1.0,1.0,0.5,0.6309297535714575
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,hybrid,1,"[""D14-A""]","[""D14-A""]",1,438.01,1.0,1.0,1.0,1.0,1.0
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,hybrid,3,"[""D14-A""]","[""D14-A"", ""D10-A"", ""D01-A""]",3,438.01,0.3333333333333333,1.0,1.0,1.0,1.0
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,hybrid,5,"[""D14-A""]","[""D14-A"", ""D10-A"", ""D01-A"", ""D17-A"", ""D12-A""]",5,438.01,0.2,1.0,1.0,1.0,1.0
+Q14-A,exact_reference,What is the final deadline for reference REF-202714?,hybrid,10,"[""D14-A""]","[""D14-A"", ""D10-A"", ""D01-A"", ""D17-A"", ""D12-A"", ""D11-A"", ""D07-A"", ""D09-A"", ""D05-A"", ""D02-A""]",10,438.01,0.1,1.0,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D14-A"", ""D14-B""]","[""D14-A""]",1,254.615,1.0,0.5,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D14-A"", ""D14-B""]","[""D14-A"", ""D14-B"", ""D14-E""]",3,254.615,0.6666666666666666,1.0,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D14-A"", ""D14-B""]","[""D14-A"", ""D14-B"", ""D14-E"", ""D14-D"", ""D17-B""]",5,254.615,0.4,1.0,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D14-A"", ""D14-B""]","[""D14-A"", ""D14-B"", ""D14-E"", ""D14-D"", ""D17-B"", ""D07-B"", ""D04-B"", ""D17-A"", ""D03-B"", ""D02-B""]",10,254.615,0.2,1.0,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D14-A"", ""D14-B""]","[""D14-B""]",1,430.423,1.0,0.5,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D14-A"", ""D14-B""]","[""D14-B"", ""D14-A"", ""D14-E""]",3,430.423,0.6666666666666666,1.0,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D14-A"", ""D14-B""]","[""D14-B"", ""D14-A"", ""D14-E"", ""D14-D"", ""D14-C""]",5,430.423,0.4,1.0,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D14-A"", ""D14-B""]","[""D14-B"", ""D14-A"", ""D14-E"", ""D14-D"", ""D14-C"", ""D07-B"", ""D02-B"", ""D03-B"", ""D17-B"", ""D08-B""]",10,430.423,0.2,1.0,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D14-A"", ""D14-B""]","[""D14-B""]",1,601.273,1.0,0.5,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D14-A"", ""D14-B""]","[""D14-B"", ""D14-A"", ""D14-E""]",3,601.273,0.6666666666666666,1.0,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D14-A"", ""D14-B""]","[""D14-B"", ""D14-A"", ""D14-E"", ""D14-C"", ""D14-D""]",5,601.273,0.4,1.0,1.0,1.0,1.0
+Q14-B,multi_document,"For Helios project, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D14-A"", ""D14-B""]","[""D14-B"", ""D14-A"", ""D14-E"", ""D14-C"", ""D14-D"", ""D07-B"", ""D10-B"", ""D04-B"", ""D08-B"", ""D05-B""]",10,601.273,0.2,1.0,1.0,1.0,1.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,hybrid,1,"[""D15-A""]","[""D15-A""]",1,437.973,1.0,1.0,1.0,1.0,1.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,hybrid,3,"[""D15-A""]","[""D15-A"", ""D12-A"", ""D11-A""]",3,437.973,0.3333333333333333,1.0,1.0,1.0,1.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,hybrid,5,"[""D15-A""]","[""D15-A"", ""D12-A"", ""D11-A"", ""D10-A"", ""D01-A""]",5,437.973,0.2,1.0,1.0,1.0,1.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,hybrid,10,"[""D15-A""]","[""D15-A"", ""D12-A"", ""D11-A"", ""D10-A"", ""D01-A"", ""D14-A"", ""D07-A"", ""D02-A"", ""D17-A"", ""D03-A""]",10,437.973,0.1,1.0,1.0,1.0,1.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,hybrid_reranked,1,"[""D15-A""]","[""D15-A""]",1,571.476,1.0,1.0,1.0,1.0,1.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,hybrid_reranked,3,"[""D15-A""]","[""D15-A"", ""D19-A"", ""D13-A""]",3,571.476,0.3333333333333333,1.0,1.0,1.0,1.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,hybrid_reranked,5,"[""D15-A""]","[""D15-A"", ""D19-A"", ""D13-A"", ""D16-A"", ""D20-A""]",5,571.476,0.2,1.0,1.0,1.0,1.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,hybrid_reranked,10,"[""D15-A""]","[""D15-A"", ""D19-A"", ""D13-A"", ""D16-A"", ""D20-A"", ""D10-A"", ""D17-A"", ""D08-A"", ""D18-A"", ""D05-A""]",10,571.476,0.1,1.0,1.0,1.0,1.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,semantic,1,"[""D15-A""]","[""D17-A""]",1,255.98,0.0,0.0,0.0,0.0,0.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,semantic,3,"[""D15-A""]","[""D17-A"", ""D14-A"", ""D12-A""]",3,255.98,0.0,0.0,0.0,0.0,0.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,semantic,5,"[""D15-A""]","[""D17-A"", ""D14-A"", ""D12-A"", ""D11-A"", ""D10-A""]",5,255.98,0.0,0.0,0.0,0.0,0.0
+Q15-A,exact_reference,What is the final deadline for reference REF-202715?,semantic,10,"[""D15-A""]","[""D17-A"", ""D14-A"", ""D12-A"", ""D11-A"", ""D10-A"", ""D15-A"", ""D16-A"", ""D07-A"", ""D19-A"", ""D13-A""]",10,255.98,0.1,1.0,1.0,0.16666666666666666,0.3562071871080222
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D15-A"", ""D15-B""]","[""D15-B""]",1,580.888,1.0,0.5,1.0,1.0,1.0
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D15-A"", ""D15-B""]","[""D15-B"", ""D15-A"", ""D15-E""]",3,580.888,0.6666666666666666,1.0,1.0,1.0,1.0
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D15-A"", ""D15-B""]","[""D15-B"", ""D15-A"", ""D15-E"", ""D15-C"", ""D15-D""]",5,580.888,0.4,1.0,1.0,1.0,1.0
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D15-A"", ""D15-B""]","[""D15-B"", ""D15-A"", ""D15-E"", ""D15-C"", ""D15-D"", ""D16-B"", ""D09-B"", ""D10-B"", ""D08-B"", ""D13-B""]",10,580.888,0.2,1.0,1.0,1.0,1.0
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D15-A"", ""D15-B""]","[""D15-B""]",1,253.338,1.0,0.5,1.0,1.0,1.0
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D15-A"", ""D15-B""]","[""D15-B"", ""D15-A"", ""D15-E""]",3,253.338,0.6666666666666666,1.0,1.0,1.0,1.0
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D15-A"", ""D15-B""]","[""D15-B"", ""D15-A"", ""D15-E"", ""D15-D"", ""D15-C""]",5,253.338,0.4,1.0,1.0,1.0,1.0
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D15-A"", ""D15-B""]","[""D15-B"", ""D15-A"", ""D15-E"", ""D15-D"", ""D15-C"", ""D16-B"", ""D09-B"", ""D06-B"", ""D17-B"", ""D16-A""]",10,253.338,0.2,1.0,1.0,1.0,1.0
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D15-A"", ""D15-B""]","[""D15-B""]",1,439.064,1.0,0.5,1.0,1.0,1.0
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D15-A"", ""D15-B""]","[""D15-B"", ""D15-A"", ""D15-E""]",3,439.064,0.6666666666666666,1.0,1.0,1.0,1.0
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D15-A"", ""D15-B""]","[""D15-B"", ""D15-A"", ""D15-E"", ""D15-D"", ""D15-C""]",5,439.064,0.4,1.0,1.0,1.0,1.0
+Q15-B,multi_document,"For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D15-A"", ""D15-B""]","[""D15-B"", ""D15-A"", ""D15-E"", ""D15-D"", ""D15-C"", ""D06-B"", ""D09-B"", ""D16-B"", ""D17-B"", ""D01-B""]",10,439.064,0.2,1.0,1.0,1.0,1.0
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,semantic,1,"[""D16-A""]","[""D17-A""]",1,256.574,0.0,0.0,0.0,0.0,0.0
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,semantic,3,"[""D16-A""]","[""D17-A"", ""D16-A"", ""D13-A""]",3,256.574,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,semantic,5,"[""D16-A""]","[""D17-A"", ""D16-A"", ""D13-A"", ""D14-A"", ""D19-A""]",5,256.574,0.2,1.0,1.0,0.5,0.6309297535714575
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,semantic,10,"[""D16-A""]","[""D17-A"", ""D16-A"", ""D13-A"", ""D14-A"", ""D19-A"", ""D12-A"", ""D10-A"", ""D09-A"", ""D07-A"", ""D11-A""]",10,256.574,0.1,1.0,1.0,0.5,0.6309297535714575
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,hybrid,1,"[""D16-A""]","[""D16-A""]",1,439.649,1.0,1.0,1.0,1.0,1.0
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,hybrid,3,"[""D16-A""]","[""D16-A"", ""D17-A"", ""D13-A""]",3,439.649,0.3333333333333333,1.0,1.0,1.0,1.0
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,hybrid,5,"[""D16-A""]","[""D16-A"", ""D17-A"", ""D13-A"", ""D07-A"", ""D03-A""]",5,439.649,0.2,1.0,1.0,1.0,1.0
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,hybrid,10,"[""D16-A""]","[""D16-A"", ""D17-A"", ""D13-A"", ""D07-A"", ""D03-A"", ""D01-A"", ""D10-A"", ""D09-A"", ""D14-A"", ""D12-A""]",10,439.649,0.1,1.0,1.0,1.0,1.0
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,hybrid_reranked,1,"[""D16-A""]","[""D16-A""]",1,562.803,1.0,1.0,1.0,1.0,1.0
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,hybrid_reranked,3,"[""D16-A""]","[""D16-A"", ""D13-A"", ""D19-A""]",3,562.803,0.3333333333333333,1.0,1.0,1.0,1.0
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,hybrid_reranked,5,"[""D16-A""]","[""D16-A"", ""D13-A"", ""D19-A"", ""D18-A"", ""D17-A""]",5,562.803,0.2,1.0,1.0,1.0,1.0
+Q16-A,exact_reference,What is the final deadline for reference REF-202716?,hybrid_reranked,10,"[""D16-A""]","[""D16-A"", ""D13-A"", ""D19-A"", ""D18-A"", ""D17-A"", ""D20-A"", ""D10-A"", ""D08-A"", ""D15-A"", ""D14-A""]",10,562.803,0.1,1.0,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D16-A"", ""D16-B""]","[""D16-B""]",1,432.198,1.0,0.5,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D16-A"", ""D16-B""]","[""D16-B"", ""D16-A"", ""D16-E""]",3,432.198,0.6666666666666666,1.0,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D16-A"", ""D16-B""]","[""D16-B"", ""D16-A"", ""D16-E"", ""D16-D"", ""D16-C""]",5,432.198,0.4,1.0,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D16-A"", ""D16-B""]","[""D16-B"", ""D16-A"", ""D16-E"", ""D16-D"", ""D16-C"", ""D09-B"", ""D07-B"", ""D11-B"", ""D10-B"", ""D17-B""]",10,432.198,0.2,1.0,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D16-A"", ""D16-B""]","[""D16-B""]",1,587.468,1.0,0.5,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D16-A"", ""D16-B""]","[""D16-B"", ""D16-A"", ""D16-E""]",3,587.468,0.6666666666666666,1.0,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D16-A"", ""D16-B""]","[""D16-B"", ""D16-A"", ""D16-E"", ""D15-B"", ""D16-C""]",5,587.468,0.4,1.0,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D16-A"", ""D16-B""]","[""D16-B"", ""D16-A"", ""D16-E"", ""D15-B"", ""D16-C"", ""D16-D"", ""D09-B"", ""D10-B"", ""D20-B"", ""D05-B""]",10,587.468,0.2,1.0,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D16-A"", ""D16-B""]","[""D16-B""]",1,252.965,1.0,0.5,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D16-A"", ""D16-B""]","[""D16-B"", ""D16-A"", ""D16-E""]",3,252.965,0.6666666666666666,1.0,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D16-A"", ""D16-B""]","[""D16-B"", ""D16-A"", ""D16-E"", ""D16-D"", ""D16-C""]",5,252.965,0.4,1.0,1.0,1.0,1.0
+Q16-B,multi_document,"For Emerald membership, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D16-A"", ""D16-B""]","[""D16-B"", ""D16-A"", ""D16-E"", ""D16-D"", ""D16-C"", ""D15-B"", ""D20-B"", ""D09-B"", ""D17-B"", ""D11-B""]",10,252.965,0.2,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,hybrid_reranked,1,"[""D17-A""]","[""D17-A""]",1,614.542,1.0,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,hybrid_reranked,3,"[""D17-A""]","[""D17-A"", ""D19-A"", ""D13-A""]",3,614.542,0.3333333333333333,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,hybrid_reranked,5,"[""D17-A""]","[""D17-A"", ""D19-A"", ""D13-A"", ""D18-A"", ""D14-A""]",5,614.542,0.2,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,hybrid_reranked,10,"[""D17-A""]","[""D17-A"", ""D19-A"", ""D13-A"", ""D18-A"", ""D14-A"", ""D16-A"", ""D20-A"", ""D10-A"", ""D05-A"", ""D08-A""]",10,614.542,0.1,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,semantic,1,"[""D17-A""]","[""D17-A""]",1,252.24,1.0,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,semantic,3,"[""D17-A""]","[""D17-A"", ""D14-A"", ""D19-A""]",3,252.24,0.3333333333333333,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,semantic,5,"[""D17-A""]","[""D17-A"", ""D14-A"", ""D19-A"", ""D16-A"", ""D10-A""]",5,252.24,0.2,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,semantic,10,"[""D17-A""]","[""D17-A"", ""D14-A"", ""D19-A"", ""D16-A"", ""D10-A"", ""D07-A"", ""D11-A"", ""D13-A"", ""D12-A"", ""D18-A""]",10,252.24,0.1,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,hybrid,1,"[""D17-A""]","[""D17-A""]",1,437.823,1.0,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,hybrid,3,"[""D17-A""]","[""D17-A"", ""D07-A"", ""D10-A""]",3,437.823,0.3333333333333333,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,hybrid,5,"[""D17-A""]","[""D17-A"", ""D07-A"", ""D10-A"", ""D14-A"", ""D02-A""]",5,437.823,0.2,1.0,1.0,1.0,1.0
+Q17-A,exact_reference,What is the final deadline for reference REF-202717?,hybrid,10,"[""D17-A""]","[""D17-A"", ""D07-A"", ""D10-A"", ""D14-A"", ""D02-A"", ""D11-A"", ""D03-A"", ""D16-A"", ""D19-A"", ""D01-A""]",10,437.823,0.1,1.0,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D17-A"", ""D17-B""]","[""D17-B""]",1,255.181,1.0,0.5,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D17-A"", ""D17-B""]","[""D17-B"", ""D17-A"", ""D17-E""]",3,255.181,0.6666666666666666,1.0,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D17-A"", ""D17-B""]","[""D17-B"", ""D17-A"", ""D17-E"", ""D17-D"", ""D03-B""]",5,255.181,0.4,1.0,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D17-A"", ""D17-B""]","[""D17-B"", ""D17-A"", ""D17-E"", ""D17-D"", ""D03-B"", ""D04-B"", ""D17-C"", ""D07-B"", ""D20-B"", ""D14-B""]",10,255.181,0.2,1.0,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D17-A"", ""D17-B""]","[""D17-B""]",1,441.268,1.0,0.5,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D17-A"", ""D17-B""]","[""D17-B"", ""D17-A"", ""D17-E""]",3,441.268,0.6666666666666666,1.0,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D17-A"", ""D17-B""]","[""D17-B"", ""D17-A"", ""D17-E"", ""D17-D"", ""D17-C""]",5,441.268,0.4,1.0,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D17-A"", ""D17-B""]","[""D17-B"", ""D17-A"", ""D17-E"", ""D17-D"", ""D17-C"", ""D03-B"", ""D07-B"", ""D09-B"", ""D10-B"", ""D14-B""]",10,441.268,0.2,1.0,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D17-A"", ""D17-B""]","[""D17-B""]",1,595.284,1.0,0.5,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D17-A"", ""D17-B""]","[""D17-B"", ""D17-A"", ""D17-E""]",3,595.284,0.6666666666666666,1.0,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D17-A"", ""D17-B""]","[""D17-B"", ""D17-A"", ""D17-E"", ""D17-C"", ""D17-D""]",5,595.284,0.4,1.0,1.0,1.0,1.0
+Q17-B,multi_document,"For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D17-A"", ""D17-B""]","[""D17-B"", ""D17-A"", ""D17-E"", ""D17-C"", ""D17-D"", ""D20-B"", ""D10-B"", ""D03-B"", ""D18-B"", ""D08-B""]",10,595.284,0.2,1.0,1.0,1.0,1.0
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,hybrid,1,"[""D18-A""]","[""D18-A""]",1,448.33,1.0,1.0,1.0,1.0,1.0
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,hybrid,3,"[""D18-A""]","[""D18-A"", ""D02-A"", ""D17-A""]",3,448.33,0.3333333333333333,1.0,1.0,1.0,1.0
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,hybrid,5,"[""D18-A""]","[""D18-A"", ""D02-A"", ""D17-A"", ""D01-A"", ""D03-A""]",5,448.33,0.2,1.0,1.0,1.0,1.0
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,hybrid,10,"[""D18-A""]","[""D18-A"", ""D02-A"", ""D17-A"", ""D01-A"", ""D03-A"", ""D14-A"", ""D19-A"", ""D13-A"", ""D09-A"", ""D11-A""]",10,448.33,0.1,1.0,1.0,1.0,1.0
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,hybrid_reranked,1,"[""D18-A""]","[""D18-A""]",1,617.321,1.0,1.0,1.0,1.0,1.0
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,hybrid_reranked,3,"[""D18-A""]","[""D18-A"", ""D19-A"", ""D16-A""]",3,617.321,0.3333333333333333,1.0,1.0,1.0,1.0
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,hybrid_reranked,5,"[""D18-A""]","[""D18-A"", ""D19-A"", ""D16-A"", ""D13-A"", ""D20-A""]",5,617.321,0.2,1.0,1.0,1.0,1.0
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,hybrid_reranked,10,"[""D18-A""]","[""D18-A"", ""D19-A"", ""D16-A"", ""D13-A"", ""D20-A"", ""D17-A"", ""D10-A"", ""D08-A"", ""D05-A"", ""D01-A""]",10,617.321,0.1,1.0,1.0,1.0,1.0
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,semantic,1,"[""D18-A""]","[""D17-A""]",1,256.988,0.0,0.0,0.0,0.0,0.0
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,semantic,3,"[""D18-A""]","[""D17-A"", ""D19-A"", ""D18-A""]",3,256.988,0.3333333333333333,1.0,1.0,0.3333333333333333,0.5
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,semantic,5,"[""D18-A""]","[""D17-A"", ""D19-A"", ""D18-A"", ""D14-A"", ""D13-A""]",5,256.988,0.2,1.0,1.0,0.3333333333333333,0.5
+Q18-A,exact_reference,What is the final deadline for reference REF-202718?,semantic,10,"[""D18-A""]","[""D17-A"", ""D19-A"", ""D18-A"", ""D14-A"", ""D13-A"", ""D16-A"", ""D15-A"", ""D11-A"", ""D09-A"", ""D10-A""]",10,256.988,0.1,1.0,1.0,0.3333333333333333,0.5
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D18-A"", ""D18-B""]","[""D18-B""]",1,618.413,1.0,0.5,1.0,1.0,1.0
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D18-A"", ""D18-B""]","[""D18-B"", ""D18-A"", ""D18-E""]",3,618.413,0.6666666666666666,1.0,1.0,1.0,1.0
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D18-A"", ""D18-B""]","[""D18-B"", ""D18-A"", ""D18-E"", ""D18-C"", ""D18-D""]",5,618.413,0.4,1.0,1.0,1.0,1.0
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D18-A"", ""D18-B""]","[""D18-B"", ""D18-A"", ""D18-E"", ""D18-C"", ""D18-D"", ""D01-B"", ""D08-B"", ""D13-B"", ""D16-B"", ""D10-B""]",10,618.413,0.2,1.0,1.0,1.0,1.0
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D18-A"", ""D18-B""]","[""D18-B""]",1,252.266,1.0,0.5,1.0,1.0,1.0
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D18-A"", ""D18-B""]","[""D18-B"", ""D18-A"", ""D18-E""]",3,252.266,0.6666666666666666,1.0,1.0,1.0,1.0
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D18-A"", ""D18-B""]","[""D18-B"", ""D18-A"", ""D18-E"", ""D18-D"", ""D18-C""]",5,252.266,0.4,1.0,1.0,1.0,1.0
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D18-A"", ""D18-B""]","[""D18-B"", ""D18-A"", ""D18-E"", ""D18-D"", ""D18-C"", ""D17-B"", ""D03-B""]",7,252.266,0.2,1.0,1.0,1.0,1.0
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D18-A"", ""D18-B""]","[""D18-B""]",1,436.458,1.0,0.5,1.0,1.0,1.0
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D18-A"", ""D18-B""]","[""D18-B"", ""D18-A"", ""D18-E""]",3,436.458,0.6666666666666666,1.0,1.0,1.0,1.0
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D18-A"", ""D18-B""]","[""D18-B"", ""D18-A"", ""D18-E"", ""D18-D"", ""D18-C""]",5,436.458,0.4,1.0,1.0,1.0,1.0
+Q18-B,multi_document,"For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D18-A"", ""D18-B""]","[""D18-B"", ""D18-A"", ""D18-E"", ""D18-D"", ""D18-C"", ""D03-B"", ""D17-B"", ""D01-B"", ""D02-B"", ""D05-B""]",10,436.458,0.2,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,semantic,1,"[""D19-A""]","[""D19-A""]",1,255.754,1.0,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,semantic,3,"[""D19-A""]","[""D19-A"", ""D17-A"", ""D16-A""]",3,255.754,0.3333333333333333,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,semantic,5,"[""D19-A""]","[""D19-A"", ""D17-A"", ""D16-A"", ""D14-A"", ""D09-A""]",5,255.754,0.2,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,semantic,10,"[""D19-A""]","[""D19-A"", ""D17-A"", ""D16-A"", ""D14-A"", ""D09-A"", ""D12-A"", ""D11-A"", ""D10-A"", ""D18-A"", ""D13-A""]",10,255.754,0.1,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,hybrid,1,"[""D19-A""]","[""D19-A""]",1,432.3,1.0,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,hybrid,3,"[""D19-A""]","[""D19-A"", ""D09-A"", ""D03-A""]",3,432.3,0.3333333333333333,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,hybrid,5,"[""D19-A""]","[""D19-A"", ""D09-A"", ""D03-A"", ""D17-A"", ""D02-A""]",5,432.3,0.2,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,hybrid,10,"[""D19-A""]","[""D19-A"", ""D09-A"", ""D03-A"", ""D17-A"", ""D02-A"", ""D16-A"", ""D14-A"", ""D01-A"", ""D12-A"", ""D11-A""]",10,432.3,0.1,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,hybrid_reranked,1,"[""D19-A""]","[""D19-A""]",1,733.103,1.0,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,hybrid_reranked,3,"[""D19-A""]","[""D19-A"", ""D13-A"", ""D10-A""]",3,733.103,0.3333333333333333,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,hybrid_reranked,5,"[""D19-A""]","[""D19-A"", ""D13-A"", ""D10-A"", ""D18-A"", ""D20-A""]",5,733.103,0.2,1.0,1.0,1.0,1.0
+Q19-A,exact_reference,What is the final deadline for reference REF-202719?,hybrid_reranked,10,"[""D19-A""]","[""D19-A"", ""D13-A"", ""D10-A"", ""D18-A"", ""D20-A"", ""D16-A"", ""D17-A"", ""D08-A"", ""D09-A"", ""D05-A""]",10,733.103,0.1,1.0,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D19-A"", ""D19-B""]","[""D19-B""]",1,441.346,1.0,0.5,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D19-A"", ""D19-B""]","[""D19-B"", ""D19-A"", ""D19-E""]",3,441.346,0.6666666666666666,1.0,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D19-A"", ""D19-B""]","[""D19-B"", ""D19-A"", ""D19-E"", ""D19-D"", ""D19-C""]",5,441.346,0.4,1.0,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D19-A"", ""D19-B""]","[""D19-B"", ""D19-A"", ""D19-E"", ""D19-D"", ""D19-C"", ""D06-B"", ""D09-B"", ""D11-B"", ""D12-B"", ""D17-B""]",10,441.346,0.2,1.0,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D19-A"", ""D19-B""]","[""D19-B""]",1,632.484,1.0,0.5,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D19-A"", ""D19-B""]","[""D19-B"", ""D19-A"", ""D19-E""]",3,632.484,0.6666666666666666,1.0,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D19-A"", ""D19-B""]","[""D19-B"", ""D19-A"", ""D19-E"", ""D19-C"", ""D19-D""]",5,632.484,0.4,1.0,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D19-A"", ""D19-B""]","[""D19-B"", ""D19-A"", ""D19-E"", ""D19-C"", ""D19-D"", ""D06-B"", ""D05-B"", ""D11-B"", ""D16-B"", ""D10-B""]",10,632.484,0.2,1.0,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D19-A"", ""D19-B""]","[""D19-B""]",1,252.782,1.0,0.5,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D19-A"", ""D19-B""]","[""D19-B"", ""D19-A"", ""D19-E""]",3,252.782,0.6666666666666666,1.0,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D19-A"", ""D19-B""]","[""D19-B"", ""D19-A"", ""D19-E"", ""D19-D"", ""D19-C""]",5,252.782,0.4,1.0,1.0,1.0,1.0
+Q19-B,multi_document,"For Birch registration, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D19-A"", ""D19-B""]","[""D19-B"", ""D19-A"", ""D19-E"", ""D19-D"", ""D19-C"", ""D06-B"", ""D09-B"", ""D11-B"", ""D06-A"", ""D18-B""]",10,252.782,0.2,1.0,1.0,1.0,1.0
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,hybrid_reranked,1,"[""D20-A""]","[""D20-A""]",1,644.51,1.0,1.0,1.0,1.0,1.0
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,hybrid_reranked,3,"[""D20-A""]","[""D20-A"", ""D19-A"", ""D10-A""]",3,644.51,0.3333333333333333,1.0,1.0,1.0,1.0
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,hybrid_reranked,5,"[""D20-A""]","[""D20-A"", ""D19-A"", ""D10-A"", ""D13-A"", ""D08-A""]",5,644.51,0.2,1.0,1.0,1.0,1.0
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,hybrid_reranked,10,"[""D20-A""]","[""D20-A"", ""D19-A"", ""D10-A"", ""D13-A"", ""D08-A"", ""D05-A"", ""D16-A"", ""D17-A"", ""D18-A"", ""D09-A""]",10,644.51,0.1,1.0,1.0,1.0,1.0
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,semantic,1,"[""D20-A""]","[""D17-A""]",1,254.282,0.0,0.0,0.0,0.0,0.0
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,semantic,3,"[""D20-A""]","[""D17-A"", ""D20-A"", ""D19-A""]",3,254.282,0.3333333333333333,1.0,1.0,0.5,0.6309297535714575
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,semantic,5,"[""D20-A""]","[""D17-A"", ""D20-A"", ""D19-A"", ""D14-A"", ""D07-A""]",5,254.282,0.2,1.0,1.0,0.5,0.6309297535714575
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,semantic,10,"[""D20-A""]","[""D17-A"", ""D20-A"", ""D19-A"", ""D14-A"", ""D07-A"", ""D10-A"", ""D12-A"", ""D09-A"", ""D11-A"", ""D02-A""]",10,254.282,0.1,1.0,1.0,0.5,0.6309297535714575
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,hybrid,1,"[""D20-A""]","[""D20-A""]",1,443.861,1.0,1.0,1.0,1.0,1.0
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,hybrid,3,"[""D20-A""]","[""D20-A"", ""D07-A"", ""D02-A""]",3,443.861,0.3333333333333333,1.0,1.0,1.0,1.0
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,hybrid,5,"[""D20-A""]","[""D20-A"", ""D07-A"", ""D02-A"", ""D17-A"", ""D03-A""]",5,443.861,0.2,1.0,1.0,1.0,1.0
+Q20-A,exact_reference,What is the final deadline for reference REF-202720?,hybrid,10,"[""D20-A""]","[""D20-A"", ""D07-A"", ""D02-A"", ""D17-A"", ""D03-A"", ""D10-A"", ""D09-A"", ""D14-A"", ""D05-A"", ""D12-A""]",10,443.861,0.1,1.0,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",semantic,1,"[""D20-A"", ""D20-B""]","[""D20-B""]",1,254.965,1.0,0.5,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",semantic,3,"[""D20-A"", ""D20-B""]","[""D20-B"", ""D20-A"", ""D20-E""]",3,254.965,0.6666666666666666,1.0,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",semantic,5,"[""D20-A"", ""D20-B""]","[""D20-B"", ""D20-A"", ""D20-E"", ""D20-C"", ""D20-D""]",5,254.965,0.4,1.0,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",semantic,10,"[""D20-A"", ""D20-B""]","[""D20-B"", ""D20-A"", ""D20-E"", ""D20-C"", ""D20-D"", ""D17-B"", ""D16-B"", ""D15-B"", ""D07-B"", ""D04-B""]",10,254.965,0.2,1.0,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",hybrid,1,"[""D20-A"", ""D20-B""]","[""D20-B""]",1,444.154,1.0,0.5,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",hybrid,3,"[""D20-A"", ""D20-B""]","[""D20-B"", ""D20-A"", ""D20-E""]",3,444.154,0.6666666666666666,1.0,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",hybrid,5,"[""D20-A"", ""D20-B""]","[""D20-B"", ""D20-A"", ""D20-E"", ""D20-C"", ""D20-D""]",5,444.154,0.4,1.0,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",hybrid,10,"[""D20-A"", ""D20-B""]","[""D20-B"", ""D20-A"", ""D20-E"", ""D20-C"", ""D20-D"", ""D03-B"", ""D07-B"", ""D02-B"", ""D17-B"", ""D16-B""]",10,444.154,0.2,1.0,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,1,"[""D20-A"", ""D20-B""]","[""D20-B""]",1,626.22,1.0,0.5,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,3,"[""D20-A"", ""D20-B""]","[""D20-B"", ""D20-A"", ""D20-E""]",3,626.22,0.6666666666666666,1.0,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,5,"[""D20-A"", ""D20-B""]","[""D20-B"", ""D20-A"", ""D20-E"", ""D20-C"", ""D20-D""]",5,626.22,0.4,1.0,1.0,1.0,1.0
+Q20-B,multi_document,"For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",hybrid_reranked,10,"[""D20-A"", ""D20-B""]","[""D20-B"", ""D20-A"", ""D20-E"", ""D20-C"", ""D20-D"", ""D16-B"", ""D10-B"", ""D15-B"", ""D17-B"", ""D07-B""]",10,626.22,0.2,1.0,1.0,1.0,1.0
+N01,unanswerable,What is the capital of Antarctica?,hybrid,1,[],"[""D01-D""]",1,444.373,,,,,
+N01,unanswerable,What is the capital of Antarctica?,hybrid,3,[],"[""D01-D"", ""D02-D"", ""D03-D""]",3,444.373,,,,,
+N01,unanswerable,What is the capital of Antarctica?,hybrid,5,[],"[""D01-D"", ""D02-D"", ""D03-D"", ""D05-D"", ""D06-D""]",5,444.373,,,,,
+N01,unanswerable,What is the capital of Antarctica?,hybrid,10,[],"[""D01-D"", ""D02-D"", ""D03-D"", ""D05-D"", ""D06-D"", ""D07-D"", ""D08-D"", ""D09-D"", ""D10-D"", ""D11-D""]",10,444.373,,,,,
+N01,unanswerable,What is the capital of Antarctica?,hybrid_reranked,1,[],"[""D15-D""]",1,602.113,,,,,
+N01,unanswerable,What is the capital of Antarctica?,hybrid_reranked,3,[],"[""D15-D"", ""D13-D"", ""D01-D""]",3,602.113,,,,,
+N01,unanswerable,What is the capital of Antarctica?,hybrid_reranked,5,[],"[""D15-D"", ""D13-D"", ""D01-D"", ""D12-D"", ""D20-D""]",5,602.113,,,,,
+N01,unanswerable,What is the capital of Antarctica?,hybrid_reranked,10,[],"[""D15-D"", ""D13-D"", ""D01-D"", ""D12-D"", ""D20-D"", ""D11-D"", ""D18-D"", ""D16-D"", ""D09-D"", ""D07-D""]",10,602.113,,,,,
+N01,unanswerable,What is the capital of Antarctica?,semantic,1,[],[],0,252.559,,,,,
+N01,unanswerable,What is the capital of Antarctica?,semantic,3,[],[],0,252.559,,,,,
+N01,unanswerable,What is the capital of Antarctica?,semantic,5,[],[],0,252.559,,,,,
+N01,unanswerable,What is the capital of Antarctica?,semantic,10,[],[],0,252.559,,,,,
+N02,unanswerable,How do penguins stay warm?,hybrid_reranked,1,[],[],0,442.524,,,,,
+N02,unanswerable,How do penguins stay warm?,hybrid_reranked,3,[],[],0,442.524,,,,,
+N02,unanswerable,How do penguins stay warm?,hybrid_reranked,5,[],[],0,442.524,,,,,
+N02,unanswerable,How do penguins stay warm?,hybrid_reranked,10,[],[],0,442.524,,,,,
+N02,unanswerable,How do penguins stay warm?,semantic,1,[],[],0,255.303,,,,,
+N02,unanswerable,How do penguins stay warm?,semantic,3,[],[],0,255.303,,,,,
+N02,unanswerable,How do penguins stay warm?,semantic,5,[],[],0,255.303,,,,,
+N02,unanswerable,How do penguins stay warm?,semantic,10,[],[],0,255.303,,,,,
+N02,unanswerable,How do penguins stay warm?,hybrid,1,[],[],0,438.577,,,,,
+N02,unanswerable,How do penguins stay warm?,hybrid,3,[],[],0,438.577,,,,,
+N02,unanswerable,How do penguins stay warm?,hybrid,5,[],[],0,438.577,,,,,
+N02,unanswerable,How do penguins stay warm?,hybrid,10,[],[],0,438.577,,,,,
+N03,unanswerable,Explain quantum entanglement.,semantic,1,[],[],0,252.68,,,,,
+N03,unanswerable,Explain quantum entanglement.,semantic,3,[],[],0,252.68,,,,,
+N03,unanswerable,Explain quantum entanglement.,semantic,5,[],[],0,252.68,,,,,
+N03,unanswerable,Explain quantum entanglement.,semantic,10,[],[],0,252.68,,,,,
+N03,unanswerable,Explain quantum entanglement.,hybrid,1,[],[],0,438.357,,,,,
+N03,unanswerable,Explain quantum entanglement.,hybrid,3,[],[],0,438.357,,,,,
+N03,unanswerable,Explain quantum entanglement.,hybrid,5,[],[],0,438.357,,,,,
+N03,unanswerable,Explain quantum entanglement.,hybrid,10,[],[],0,438.357,,,,,
+N03,unanswerable,Explain quantum entanglement.,hybrid_reranked,1,[],[],0,443.125,,,,,
+N03,unanswerable,Explain quantum entanglement.,hybrid_reranked,3,[],[],0,443.125,,,,,
+N03,unanswerable,Explain quantum entanglement.,hybrid_reranked,5,[],[],0,443.125,,,,,
+N03,unanswerable,Explain quantum entanglement.,hybrid_reranked,10,[],[],0,443.125,,,,,
+N04,unanswerable,How do volcanoes erupt?,hybrid,1,[],[],0,438.742,,,,,
+N04,unanswerable,How do volcanoes erupt?,hybrid,3,[],[],0,438.742,,,,,
+N04,unanswerable,How do volcanoes erupt?,hybrid,5,[],[],0,438.742,,,,,
+N04,unanswerable,How do volcanoes erupt?,hybrid,10,[],[],0,438.742,,,,,
+N04,unanswerable,How do volcanoes erupt?,hybrid_reranked,1,[],[],0,485.472,,,,,
+N04,unanswerable,How do volcanoes erupt?,hybrid_reranked,3,[],[],0,485.472,,,,,
+N04,unanswerable,How do volcanoes erupt?,hybrid_reranked,5,[],[],0,485.472,,,,,
+N04,unanswerable,How do volcanoes erupt?,hybrid_reranked,10,[],[],0,485.472,,,,,
+N04,unanswerable,How do volcanoes erupt?,semantic,1,[],[],0,255.689,,,,,
+N04,unanswerable,How do volcanoes erupt?,semantic,3,[],[],0,255.689,,,,,
+N04,unanswerable,How do volcanoes erupt?,semantic,5,[],[],0,255.689,,,,,
+N04,unanswerable,How do volcanoes erupt?,semantic,10,[],[],0,255.689,,,,,
+N05,unanswerable,What causes ocean tides?,hybrid_reranked,1,[],[],0,441.392,,,,,
+N05,unanswerable,What causes ocean tides?,hybrid_reranked,3,[],[],0,441.392,,,,,
+N05,unanswerable,What causes ocean tides?,hybrid_reranked,5,[],[],0,441.392,,,,,
+N05,unanswerable,What causes ocean tides?,hybrid_reranked,10,[],[],0,441.392,,,,,
+N05,unanswerable,What causes ocean tides?,semantic,1,[],[],0,256.125,,,,,
+N05,unanswerable,What causes ocean tides?,semantic,3,[],[],0,256.125,,,,,
+N05,unanswerable,What causes ocean tides?,semantic,5,[],[],0,256.125,,,,,
+N05,unanswerable,What causes ocean tides?,semantic,10,[],[],0,256.125,,,,,
+N05,unanswerable,What causes ocean tides?,hybrid,1,[],[],0,444.028,,,,,
+N05,unanswerable,What causes ocean tides?,hybrid,3,[],[],0,444.028,,,,,
+N05,unanswerable,What causes ocean tides?,hybrid,5,[],[],0,444.028,,,,,
+N05,unanswerable,What causes ocean tides?,hybrid,10,[],[],0,444.028,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,semantic,1,[],[],0,255.818,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,semantic,3,[],[],0,255.818,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,semantic,5,[],[],0,255.818,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,semantic,10,[],[],0,255.818,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,hybrid,1,[],"[""D01-D""]",1,440.95,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,hybrid,3,[],"[""D01-D"", ""D02-D"", ""D03-D""]",3,440.95,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,hybrid,5,[],"[""D01-D"", ""D02-D"", ""D03-D"", ""D05-D"", ""D06-D""]",5,440.95,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,hybrid,10,[],"[""D01-D"", ""D02-D"", ""D03-D"", ""D05-D"", ""D06-D"", ""D07-D"", ""D08-D"", ""D09-D"", ""D10-D"", ""D11-D""]",10,440.95,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,hybrid_reranked,1,[],"[""D15-D""]",1,589.381,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,hybrid_reranked,3,[],"[""D15-D"", ""D13-D"", ""D16-D""]",3,589.381,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,hybrid_reranked,5,[],"[""D15-D"", ""D13-D"", ""D16-D"", ""D09-D"", ""D11-D""]",5,589.381,,,,,
+N06,unanswerable,What is the distance between Earth and Mars?,hybrid_reranked,10,[],"[""D15-D"", ""D13-D"", ""D16-D"", ""D09-D"", ""D11-D"", ""D05-D"", ""D03-D"", ""D07-D"", ""D12-D"", ""D06-D""]",10,589.381,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,hybrid,1,[],"[""D01-E""]",1,435.281,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,hybrid,3,[],"[""D01-E"", ""D02-E"", ""D03-E""]",3,435.281,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,hybrid,5,[],"[""D01-E"", ""D02-E"", ""D03-E"", ""D05-E"", ""D06-E""]",5,435.281,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,hybrid,10,[],"[""D01-E"", ""D02-E"", ""D03-E"", ""D05-E"", ""D06-E"", ""D07-E"", ""D08-E"", ""D09-E"", ""D10-E"", ""D11-E""]",10,435.281,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,hybrid_reranked,1,[],"[""D13-E""]",1,578.315,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,hybrid_reranked,3,[],"[""D13-E"", ""D18-E"", ""D20-E""]",3,578.315,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,hybrid_reranked,5,[],"[""D13-E"", ""D18-E"", ""D20-E"", ""D11-E"", ""D16-E""]",5,578.315,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,hybrid_reranked,10,[],"[""D13-E"", ""D18-E"", ""D20-E"", ""D11-E"", ""D16-E"", ""D12-E"", ""D03-E"", ""D07-E"", ""D19-E"", ""D01-E""]",10,578.315,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,semantic,1,[],[],0,251.286,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,semantic,3,[],[],0,251.286,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,semantic,5,[],[],0,251.286,,,,,
+N07,unanswerable,Explain photosynthesis in plants.,semantic,10,[],[],0,251.286,,,,,
+N08,unanswerable,How are snowflakes formed?,hybrid_reranked,1,[],[],0,439.501,,,,,
+N08,unanswerable,How are snowflakes formed?,hybrid_reranked,3,[],[],0,439.501,,,,,
+N08,unanswerable,How are snowflakes formed?,hybrid_reranked,5,[],[],0,439.501,,,,,
+N08,unanswerable,How are snowflakes formed?,hybrid_reranked,10,[],[],0,439.501,,,,,
+N08,unanswerable,How are snowflakes formed?,semantic,1,[],[],0,258.288,,,,,
+N08,unanswerable,How are snowflakes formed?,semantic,3,[],[],0,258.288,,,,,
+N08,unanswerable,How are snowflakes formed?,semantic,5,[],[],0,258.288,,,,,
+N08,unanswerable,How are snowflakes formed?,semantic,10,[],[],0,258.288,,,,,
+N08,unanswerable,How are snowflakes formed?,hybrid,1,[],[],0,439.357,,,,,
+N08,unanswerable,How are snowflakes formed?,hybrid,3,[],[],0,439.357,,,,,
+N08,unanswerable,How are snowflakes formed?,hybrid,5,[],[],0,439.357,,,,,
+N08,unanswerable,How are snowflakes formed?,hybrid,10,[],[],0,439.357,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,semantic,1,[],[],0,262.473,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,semantic,3,[],[],0,262.473,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,semantic,5,[],[],0,262.473,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,semantic,10,[],[],0,262.473,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,hybrid,1,[],"[""D01-D""]",1,447.759,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,hybrid,3,[],"[""D01-D"", ""D02-D"", ""D03-D""]",3,447.759,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,hybrid,5,[],"[""D01-D"", ""D02-D"", ""D03-D"", ""D05-D"", ""D06-D""]",5,447.759,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,hybrid,10,[],"[""D01-D"", ""D02-D"", ""D03-D"", ""D05-D"", ""D06-D"", ""D07-D"", ""D08-D"", ""D09-D"", ""D10-D"", ""D11-D""]",10,447.759,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,hybrid_reranked,1,[],"[""D13-D""]",1,593.23,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,hybrid_reranked,3,[],"[""D13-D"", ""D15-D"", ""D01-D""]",3,593.23,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,hybrid_reranked,5,[],"[""D13-D"", ""D15-D"", ""D01-D"", ""D09-D"", ""D10-D""]",5,593.23,,,,,
+N09,unanswerable,What is the history of ancient Egypt?,hybrid_reranked,10,[],"[""D13-D"", ""D15-D"", ""D01-D"", ""D09-D"", ""D10-D"", ""D16-D"", ""D11-D"", ""D20-D"", ""D06-D"", ""D17-D""]",10,593.23,,,,,
+N10,unanswerable,How do dolphins communicate?,hybrid,1,[],[],0,446.977,,,,,
+N10,unanswerable,How do dolphins communicate?,hybrid,3,[],[],0,446.977,,,,,
+N10,unanswerable,How do dolphins communicate?,hybrid,5,[],[],0,446.977,,,,,
+N10,unanswerable,How do dolphins communicate?,hybrid,10,[],[],0,446.977,,,,,
+N10,unanswerable,How do dolphins communicate?,hybrid_reranked,1,[],[],0,443.639,,,,,
+N10,unanswerable,How do dolphins communicate?,hybrid_reranked,3,[],[],0,443.639,,,,,
+N10,unanswerable,How do dolphins communicate?,hybrid_reranked,5,[],[],0,443.639,,,,,
+N10,unanswerable,How do dolphins communicate?,hybrid_reranked,10,[],[],0,443.639,,,,,
+N10,unanswerable,How do dolphins communicate?,semantic,1,[],[],0,255.277,,,,,
+N10,unanswerable,How do dolphins communicate?,semantic,3,[],[],0,255.277,,,,,
+N10,unanswerable,How do dolphins communicate?,semantic,5,[],[],0,255.277,,,,,
+N10,unanswerable,How do dolphins communicate?,semantic,10,[],[],0,255.277,,,,,

@@ -1,0 +1,13 @@
+endpoint,scenario,workers,requests,successful,failed,success_rate,mean_latency_ms,median_latency_ms,p95_latency_ms,max_latency_ms,throughput_requests_per_second,elapsed_seconds
+health,sequential,1,10,10,0,1.0,6.585,6.316,8.223,8.439,151.303,0.066
+health,concurrent,3,10,10,0,1.0,14.366,13.472,20.188,20.253,187.725,0.053
+memories,sequential,1,10,10,0,1.0,1691.692,1697.052,2252.08,2266.76,0.591,16.917
+memories,concurrent,3,10,10,0,1.0,1242.129,1482.53,2327.832,2364.694,2.352,4.251
+conversations,sequential,1,10,10,0,1.0,1377.78,1480.586,2432.325,2645.729,0.726,13.778
+conversations,concurrent,3,10,10,0,1.0,464.284,441.645,549.219,553.502,5.663,1.766
+daily_briefing,sequential,1,10,10,0,1.0,1836.977,2183.034,2652.387,2672.48,0.544,18.37
+daily_briefing,concurrent,3,10,10,0,1.0,1155.518,1223.885,1679.326,1834.658,2.379,4.203
+reminders,sequential,1,10,10,0,1.0,1176.38,1124.033,1949.415,2208.016,0.85,11.764
+reminders,concurrent,3,10,10,0,1.0,1476.161,1984.229,2038.403,2042.752,1.888,5.296
+due_reminders,sequential,1,10,10,0,1.0,1821.433,2125.688,2548.465,2550.204,0.549,18.214
+due_reminders,concurrent,3,10,10,0,1.0,639.352,642.327,698.041,706.44,4.064,2.461

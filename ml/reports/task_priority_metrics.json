@@ -1,0 +1,12 @@
+{
+    "algorithm": "Rule-based urgency scoring",
+    "reference_date": "2026-12-17",
+    "total_cases": 18,
+    "passed": 18,
+    "failed": 0,
+    "rule_compliance_accuracy": 1,
+    "classification_cases": 15,
+    "ranking_cases": 3,
+    "ranking_test_accuracy": 1,
+    "mean_test_latency_ms": 0.9365055555555555
+}

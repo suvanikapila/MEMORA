@@ -37,7 +37,9 @@ def main():
 
             select(User)
 
-            .where(User.is_active.is_(True))
+            .where(
+                User.is_active.is_(True),
+                User.email == "retrieval_benchmark@gmail.com",)
 
             .order_by(User.user_id)
 

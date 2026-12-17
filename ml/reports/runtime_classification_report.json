@@ -1,0 +1,56 @@
+{
+    "academic": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 20.0
+    },
+    "career": {
+        "precision": 0.4864864864864865,
+        "recall": 0.9,
+        "f1-score": 0.631578947368421,
+        "support": 20.0
+    },
+    "finance": {
+        "precision": 1.0,
+        "recall": 0.85,
+        "f1-score": 0.918918918918919,
+        "support": 20.0
+    },
+    "general": {
+        "precision": 0.8333333333333334,
+        "recall": 0.5,
+        "f1-score": 0.625,
+        "support": 20.0
+    },
+    "meeting": {
+        "precision": 0.9090909090909091,
+        "recall": 0.5,
+        "f1-score": 0.6451612903225806,
+        "support": 20.0
+    },
+    "personal": {
+        "precision": 0.8095238095238095,
+        "recall": 0.85,
+        "f1-score": 0.8292682926829268,
+        "support": 20.0
+    },
+    "micro avg": {
+        "precision": 0.7592592592592593,
+        "recall": 0.6833333333333333,
+        "f1-score": 0.7192982456140351,
+        "support": 120.0
+    },
+    "macro avg": {
+        "precision": 0.8397390897390897,
+        "recall": 0.6833333333333332,
+        "f1-score": 0.719432352659919,
+        "support": 120.0
+    },
+    "weighted avg": {
+        "precision": 0.8397390897390898,
+        "recall": 0.6833333333333333,
+        "f1-score": 0.7194323526599189,
+        "support": 120.0
+    }
+}

@@ -1,0 +1,1109 @@
+{
+    "name": "MEMORA Retrieval Benchmark",
+    "version": "1.0",
+    "dataset_type": "synthetic_controlled",
+    "documents": [
+        {
+            "document_id": "D01-A",
+            "title": "Atlas scholarship submission deadline",
+            "content": "The final submission deadline for Atlas scholarship is January 4, 2027. Application reference: REF-202701.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D01-B",
+            "title": "Atlas scholarship delivery instructions",
+            "content": "Send the completed documents for Atlas scholarship to office1@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "academic"
+        },
+        {
+            "document_id": "D01-C",
+            "title": "Atlas scholarship review meeting",
+            "content": "The preliminary review meeting for Atlas scholarship will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "academic"
+        },
+        {
+            "document_id": "D01-D",
+            "title": "Atlas scholarship archive information",
+            "content": "Historical material concerning Atlas scholarship is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "academic"
+        },
+        {
+            "document_id": "D01-E",
+            "title": "Atlas scholarship registration guidance",
+            "content": "Participants interested in Atlas scholarship should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D02-A",
+            "title": "Nova internship submission deadline",
+            "content": "The final submission deadline for Nova internship is January 5, 2027. Application reference: REF-202702.",
+            "source": "email",
+            "category": "career"
+        },
+        {
+            "document_id": "D02-B",
+            "title": "Nova internship delivery instructions",
+            "content": "Send the completed documents for Nova internship to office2@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "career"
+        },
+        {
+            "document_id": "D02-C",
+            "title": "Nova internship review meeting",
+            "content": "The preliminary review meeting for Nova internship will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "career"
+        },
+        {
+            "document_id": "D02-D",
+            "title": "Nova internship archive information",
+            "content": "Historical material concerning Nova internship is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "career"
+        },
+        {
+            "document_id": "D02-E",
+            "title": "Nova internship registration guidance",
+            "content": "Participants interested in Nova internship should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "career"
+        },
+        {
+            "document_id": "D03-A",
+            "title": "Orion conference submission deadline",
+            "content": "The final submission deadline for Orion conference is January 6, 2027. Application reference: REF-202703.",
+            "source": "email",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D03-B",
+            "title": "Orion conference delivery instructions",
+            "content": "Send the completed documents for Orion conference to office3@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D03-C",
+            "title": "Orion conference review meeting",
+            "content": "The preliminary review meeting for Orion conference will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D03-D",
+            "title": "Orion conference archive information",
+            "content": "Historical material concerning Orion conference is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D03-E",
+            "title": "Orion conference registration guidance",
+            "content": "Participants interested in Orion conference should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D04-A",
+            "title": "Vega research paper submission deadline",
+            "content": "The final submission deadline for Vega research paper is January 7, 2027. Application reference: REF-202704.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D04-B",
+            "title": "Vega research paper delivery instructions",
+            "content": "Send the completed documents for Vega research paper to office4@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "academic"
+        },
+        {
+            "document_id": "D04-C",
+            "title": "Vega research paper review meeting",
+            "content": "The preliminary review meeting for Vega research paper will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "academic"
+        },
+        {
+            "document_id": "D04-D",
+            "title": "Vega research paper archive information",
+            "content": "Historical material concerning Vega research paper is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "academic"
+        },
+        {
+            "document_id": "D04-E",
+            "title": "Vega research paper registration guidance",
+            "content": "Participants interested in Vega research paper should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D05-A",
+            "title": "Cedar insurance submission deadline",
+            "content": "The final submission deadline for Cedar insurance is January 8, 2027. Application reference: REF-202705.",
+            "source": "email",
+            "category": "finance"
+        },
+        {
+            "document_id": "D05-B",
+            "title": "Cedar insurance delivery instructions",
+            "content": "Send the completed documents for Cedar insurance to office5@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "finance"
+        },
+        {
+            "document_id": "D05-C",
+            "title": "Cedar insurance review meeting",
+            "content": "The preliminary review meeting for Cedar insurance will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "finance"
+        },
+        {
+            "document_id": "D05-D",
+            "title": "Cedar insurance archive information",
+            "content": "Historical material concerning Cedar insurance is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "finance"
+        },
+        {
+            "document_id": "D05-E",
+            "title": "Cedar insurance registration guidance",
+            "content": "Participants interested in Cedar insurance should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "finance"
+        },
+        {
+            "document_id": "D06-A",
+            "title": "Maple recruitment submission deadline",
+            "content": "The final submission deadline for Maple recruitment is January 9, 2027. Application reference: REF-202706.",
+            "source": "email",
+            "category": "career"
+        },
+        {
+            "document_id": "D06-B",
+            "title": "Maple recruitment delivery instructions",
+            "content": "Send the completed documents for Maple recruitment to office6@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "career"
+        },
+        {
+            "document_id": "D06-C",
+            "title": "Maple recruitment review meeting",
+            "content": "The preliminary review meeting for Maple recruitment will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "career"
+        },
+        {
+            "document_id": "D06-D",
+            "title": "Maple recruitment archive information",
+            "content": "Historical material concerning Maple recruitment is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "career"
+        },
+        {
+            "document_id": "D06-E",
+            "title": "Maple recruitment registration guidance",
+            "content": "Participants interested in Maple recruitment should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "career"
+        },
+        {
+            "document_id": "D07-A",
+            "title": "Titan workshop submission deadline",
+            "content": "The final submission deadline for Titan workshop is January 10, 2027. Application reference: REF-202707.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D07-B",
+            "title": "Titan workshop delivery instructions",
+            "content": "Send the completed documents for Titan workshop to office7@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "academic"
+        },
+        {
+            "document_id": "D07-C",
+            "title": "Titan workshop review meeting",
+            "content": "The preliminary review meeting for Titan workshop will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "academic"
+        },
+        {
+            "document_id": "D07-D",
+            "title": "Titan workshop archive information",
+            "content": "Historical material concerning Titan workshop is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "academic"
+        },
+        {
+            "document_id": "D07-E",
+            "title": "Titan workshop registration guidance",
+            "content": "Participants interested in Titan workshop should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D08-A",
+            "title": "Lotus grant submission deadline",
+            "content": "The final submission deadline for Lotus grant is January 11, 2027. Application reference: REF-202708.",
+            "source": "email",
+            "category": "finance"
+        },
+        {
+            "document_id": "D08-B",
+            "title": "Lotus grant delivery instructions",
+            "content": "Send the completed documents for Lotus grant to office8@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "finance"
+        },
+        {
+            "document_id": "D08-C",
+            "title": "Lotus grant review meeting",
+            "content": "The preliminary review meeting for Lotus grant will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "finance"
+        },
+        {
+            "document_id": "D08-D",
+            "title": "Lotus grant archive information",
+            "content": "Historical material concerning Lotus grant is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "finance"
+        },
+        {
+            "document_id": "D08-E",
+            "title": "Lotus grant registration guidance",
+            "content": "Participants interested in Lotus grant should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "finance"
+        },
+        {
+            "document_id": "D09-A",
+            "title": "Amber training submission deadline",
+            "content": "The final submission deadline for Amber training is January 12, 2027. Application reference: REF-202709.",
+            "source": "email",
+            "category": "career"
+        },
+        {
+            "document_id": "D09-B",
+            "title": "Amber training delivery instructions",
+            "content": "Send the completed documents for Amber training to office9@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "career"
+        },
+        {
+            "document_id": "D09-C",
+            "title": "Amber training review meeting",
+            "content": "The preliminary review meeting for Amber training will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "career"
+        },
+        {
+            "document_id": "D09-D",
+            "title": "Amber training archive information",
+            "content": "Historical material concerning Amber training is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "career"
+        },
+        {
+            "document_id": "D09-E",
+            "title": "Amber training registration guidance",
+            "content": "Participants interested in Amber training should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "career"
+        },
+        {
+            "document_id": "D10-A",
+            "title": "Coral committee submission deadline",
+            "content": "The final submission deadline for Coral committee is January 13, 2027. Application reference: REF-202710.",
+            "source": "email",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D10-B",
+            "title": "Coral committee delivery instructions",
+            "content": "Send the completed documents for Coral committee to office10@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D10-C",
+            "title": "Coral committee review meeting",
+            "content": "The preliminary review meeting for Coral committee will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D10-D",
+            "title": "Coral committee archive information",
+            "content": "Historical material concerning Coral committee is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D10-E",
+            "title": "Coral committee registration guidance",
+            "content": "Participants interested in Coral committee should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D11-A",
+            "title": "Nimbus certification submission deadline",
+            "content": "The final submission deadline for Nimbus certification is January 14, 2027. Application reference: REF-202711.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D11-B",
+            "title": "Nimbus certification delivery instructions",
+            "content": "Send the completed documents for Nimbus certification to office11@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "academic"
+        },
+        {
+            "document_id": "D11-C",
+            "title": "Nimbus certification review meeting",
+            "content": "The preliminary review meeting for Nimbus certification will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "academic"
+        },
+        {
+            "document_id": "D11-D",
+            "title": "Nimbus certification archive information",
+            "content": "Historical material concerning Nimbus certification is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "academic"
+        },
+        {
+            "document_id": "D11-E",
+            "title": "Nimbus certification registration guidance",
+            "content": "Participants interested in Nimbus certification should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D12-A",
+            "title": "Quartz onboarding submission deadline",
+            "content": "The final submission deadline for Quartz onboarding is January 15, 2027. Application reference: REF-202712.",
+            "source": "email",
+            "category": "career"
+        },
+        {
+            "document_id": "D12-B",
+            "title": "Quartz onboarding delivery instructions",
+            "content": "Send the completed documents for Quartz onboarding to office12@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "career"
+        },
+        {
+            "document_id": "D12-C",
+            "title": "Quartz onboarding review meeting",
+            "content": "The preliminary review meeting for Quartz onboarding will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "career"
+        },
+        {
+            "document_id": "D12-D",
+            "title": "Quartz onboarding archive information",
+            "content": "Historical material concerning Quartz onboarding is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "career"
+        },
+        {
+            "document_id": "D12-E",
+            "title": "Quartz onboarding registration guidance",
+            "content": "Participants interested in Quartz onboarding should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "career"
+        },
+        {
+            "document_id": "D13-A",
+            "title": "Delta reimbursement submission deadline",
+            "content": "The final submission deadline for Delta reimbursement is January 16, 2027. Application reference: REF-202713.",
+            "source": "email",
+            "category": "finance"
+        },
+        {
+            "document_id": "D13-B",
+            "title": "Delta reimbursement delivery instructions",
+            "content": "Send the completed documents for Delta reimbursement to office13@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "finance"
+        },
+        {
+            "document_id": "D13-C",
+            "title": "Delta reimbursement review meeting",
+            "content": "The preliminary review meeting for Delta reimbursement will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "finance"
+        },
+        {
+            "document_id": "D13-D",
+            "title": "Delta reimbursement archive information",
+            "content": "Historical material concerning Delta reimbursement is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "finance"
+        },
+        {
+            "document_id": "D13-E",
+            "title": "Delta reimbursement registration guidance",
+            "content": "Participants interested in Delta reimbursement should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "finance"
+        },
+        {
+            "document_id": "D14-A",
+            "title": "Helios project submission deadline",
+            "content": "The final submission deadline for Helios project is January 17, 2027. Application reference: REF-202714.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D14-B",
+            "title": "Helios project delivery instructions",
+            "content": "Send the completed documents for Helios project to office14@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "academic"
+        },
+        {
+            "document_id": "D14-C",
+            "title": "Helios project review meeting",
+            "content": "The preliminary review meeting for Helios project will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "academic"
+        },
+        {
+            "document_id": "D14-D",
+            "title": "Helios project archive information",
+            "content": "Historical material concerning Helios project is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "academic"
+        },
+        {
+            "document_id": "D14-E",
+            "title": "Helios project registration guidance",
+            "content": "Participants interested in Helios project should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D15-A",
+            "title": "Sapphire volunteer programme submission deadline",
+            "content": "The final submission deadline for Sapphire volunteer programme is January 18, 2027. Application reference: REF-202715.",
+            "source": "email",
+            "category": "personal"
+        },
+        {
+            "document_id": "D15-B",
+            "title": "Sapphire volunteer programme delivery instructions",
+            "content": "Send the completed documents for Sapphire volunteer programme to office15@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "personal"
+        },
+        {
+            "document_id": "D15-C",
+            "title": "Sapphire volunteer programme review meeting",
+            "content": "The preliminary review meeting for Sapphire volunteer programme will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "personal"
+        },
+        {
+            "document_id": "D15-D",
+            "title": "Sapphire volunteer programme archive information",
+            "content": "Historical material concerning Sapphire volunteer programme is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "personal"
+        },
+        {
+            "document_id": "D15-E",
+            "title": "Sapphire volunteer programme registration guidance",
+            "content": "Participants interested in Sapphire volunteer programme should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "personal"
+        },
+        {
+            "document_id": "D16-A",
+            "title": "Emerald membership submission deadline",
+            "content": "The final submission deadline for Emerald membership is January 19, 2027. Application reference: REF-202716.",
+            "source": "email",
+            "category": "personal"
+        },
+        {
+            "document_id": "D16-B",
+            "title": "Emerald membership delivery instructions",
+            "content": "Send the completed documents for Emerald membership to office16@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "personal"
+        },
+        {
+            "document_id": "D16-C",
+            "title": "Emerald membership review meeting",
+            "content": "The preliminary review meeting for Emerald membership will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "personal"
+        },
+        {
+            "document_id": "D16-D",
+            "title": "Emerald membership archive information",
+            "content": "Historical material concerning Emerald membership is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "personal"
+        },
+        {
+            "document_id": "D16-E",
+            "title": "Emerald membership registration guidance",
+            "content": "Participants interested in Emerald membership should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "personal"
+        },
+        {
+            "document_id": "D17-A",
+            "title": "Phoenix presentation submission deadline",
+            "content": "The final submission deadline for Phoenix presentation is January 20, 2027. Application reference: REF-202717.",
+            "source": "email",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D17-B",
+            "title": "Phoenix presentation delivery instructions",
+            "content": "Send the completed documents for Phoenix presentation to office17@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D17-C",
+            "title": "Phoenix presentation review meeting",
+            "content": "The preliminary review meeting for Phoenix presentation will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D17-D",
+            "title": "Phoenix presentation archive information",
+            "content": "Historical material concerning Phoenix presentation is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D17-E",
+            "title": "Phoenix presentation registration guidance",
+            "content": "Participants interested in Phoenix presentation should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "meeting"
+        },
+        {
+            "document_id": "D18-A",
+            "title": "Aster fellowship submission deadline",
+            "content": "The final submission deadline for Aster fellowship is January 21, 2027. Application reference: REF-202718.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D18-B",
+            "title": "Aster fellowship delivery instructions",
+            "content": "Send the completed documents for Aster fellowship to office18@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "academic"
+        },
+        {
+            "document_id": "D18-C",
+            "title": "Aster fellowship review meeting",
+            "content": "The preliminary review meeting for Aster fellowship will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "academic"
+        },
+        {
+            "document_id": "D18-D",
+            "title": "Aster fellowship archive information",
+            "content": "Historical material concerning Aster fellowship is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "academic"
+        },
+        {
+            "document_id": "D18-E",
+            "title": "Aster fellowship registration guidance",
+            "content": "Participants interested in Aster fellowship should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "academic"
+        },
+        {
+            "document_id": "D19-A",
+            "title": "Birch registration submission deadline",
+            "content": "The final submission deadline for Birch registration is January 22, 2027. Application reference: REF-202719.",
+            "source": "email",
+            "category": "general"
+        },
+        {
+            "document_id": "D19-B",
+            "title": "Birch registration delivery instructions",
+            "content": "Send the completed documents for Birch registration to office19@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "general"
+        },
+        {
+            "document_id": "D19-C",
+            "title": "Birch registration review meeting",
+            "content": "The preliminary review meeting for Birch registration will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "general"
+        },
+        {
+            "document_id": "D19-D",
+            "title": "Birch registration archive information",
+            "content": "Historical material concerning Birch registration is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "general"
+        },
+        {
+            "document_id": "D19-E",
+            "title": "Birch registration registration guidance",
+            "content": "Participants interested in Birch registration should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "general"
+        },
+        {
+            "document_id": "D20-A",
+            "title": "Silver exhibition submission deadline",
+            "content": "The final submission deadline for Silver exhibition is January 23, 2027. Application reference: REF-202720.",
+            "source": "email",
+            "category": "personal"
+        },
+        {
+            "document_id": "D20-B",
+            "title": "Silver exhibition delivery instructions",
+            "content": "Send the completed documents for Silver exhibition to office20@example.test. Submit the completed PDF and supporting documentation.",
+            "source": "document",
+            "category": "personal"
+        },
+        {
+            "document_id": "D20-C",
+            "title": "Silver exhibition review meeting",
+            "content": "The preliminary review meeting for Silver exhibition will take place on January 2, 2027, at 11 AM. This is an internal progress review.",
+            "source": "calendar",
+            "category": "personal"
+        },
+        {
+            "document_id": "D20-D",
+            "title": "Silver exhibition archive information",
+            "content": "Historical material concerning Silver exhibition is stored in the archive. Earlier documentation is retained for reference purposes.",
+            "source": "note",
+            "category": "personal"
+        },
+        {
+            "document_id": "D20-E",
+            "title": "Silver exhibition registration guidance",
+            "content": "Participants interested in Silver exhibition should complete their personal details and verify their registration information.",
+            "source": "email",
+            "category": "personal"
+        }
+    ],
+    "queries": [
+        {
+            "query_id": "Q01-A",
+            "query": "What is the final deadline for reference REF-202701?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D01-A"
+            ]
+        },
+        {
+            "query_id": "Q01-B",
+            "query": "For Atlas scholarship, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D01-A",
+                "D01-B"
+            ]
+        },
+        {
+            "query_id": "Q02-A",
+            "query": "What is the final deadline for reference REF-202702?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D02-A"
+            ]
+        },
+        {
+            "query_id": "Q02-B",
+            "query": "For Nova internship, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D02-A",
+                "D02-B"
+            ]
+        },
+        {
+            "query_id": "Q03-A",
+            "query": "What is the final deadline for reference REF-202703?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D03-A"
+            ]
+        },
+        {
+            "query_id": "Q03-B",
+            "query": "For Orion conference, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D03-A",
+                "D03-B"
+            ]
+        },
+        {
+            "query_id": "Q04-A",
+            "query": "What is the final deadline for reference REF-202704?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D04-A"
+            ]
+        },
+        {
+            "query_id": "Q04-B",
+            "query": "For Vega research paper, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D04-A",
+                "D04-B"
+            ]
+        },
+        {
+            "query_id": "Q05-A",
+            "query": "What is the final deadline for reference REF-202705?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D05-A"
+            ]
+        },
+        {
+            "query_id": "Q05-B",
+            "query": "For Cedar insurance, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D05-A",
+                "D05-B"
+            ]
+        },
+        {
+            "query_id": "Q06-A",
+            "query": "What is the final deadline for reference REF-202706?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D06-A"
+            ]
+        },
+        {
+            "query_id": "Q06-B",
+            "query": "For Maple recruitment, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D06-A",
+                "D06-B"
+            ]
+        },
+        {
+            "query_id": "Q07-A",
+            "query": "What is the final deadline for reference REF-202707?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D07-A"
+            ]
+        },
+        {
+            "query_id": "Q07-B",
+            "query": "For Titan workshop, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D07-A",
+                "D07-B"
+            ]
+        },
+        {
+            "query_id": "Q08-A",
+            "query": "What is the final deadline for reference REF-202708?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D08-A"
+            ]
+        },
+        {
+            "query_id": "Q08-B",
+            "query": "For Lotus grant, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D08-A",
+                "D08-B"
+            ]
+        },
+        {
+            "query_id": "Q09-A",
+            "query": "What is the final deadline for reference REF-202709?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D09-A"
+            ]
+        },
+        {
+            "query_id": "Q09-B",
+            "query": "For Amber training, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D09-A",
+                "D09-B"
+            ]
+        },
+        {
+            "query_id": "Q10-A",
+            "query": "What is the final deadline for reference REF-202710?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D10-A"
+            ]
+        },
+        {
+            "query_id": "Q10-B",
+            "query": "For Coral committee, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D10-A",
+                "D10-B"
+            ]
+        },
+        {
+            "query_id": "Q11-A",
+            "query": "What is the final deadline for reference REF-202711?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D11-A"
+            ]
+        },
+        {
+            "query_id": "Q11-B",
+            "query": "For Nimbus certification, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D11-A",
+                "D11-B"
+            ]
+        },
+        {
+            "query_id": "Q12-A",
+            "query": "What is the final deadline for reference REF-202712?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D12-A"
+            ]
+        },
+        {
+            "query_id": "Q12-B",
+            "query": "For Quartz onboarding, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D12-A",
+                "D12-B"
+            ]
+        },
+        {
+            "query_id": "Q13-A",
+            "query": "What is the final deadline for reference REF-202713?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D13-A"
+            ]
+        },
+        {
+            "query_id": "Q13-B",
+            "query": "For Delta reimbursement, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D13-A",
+                "D13-B"
+            ]
+        },
+        {
+            "query_id": "Q14-A",
+            "query": "What is the final deadline for reference REF-202714?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D14-A"
+            ]
+        },
+        {
+            "query_id": "Q14-B",
+            "query": "For Helios project, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D14-A",
+                "D14-B"
+            ]
+        },
+        {
+            "query_id": "Q15-A",
+            "query": "What is the final deadline for reference REF-202715?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D15-A"
+            ]
+        },
+        {
+            "query_id": "Q15-B",
+            "query": "For Sapphire volunteer programme, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D15-A",
+                "D15-B"
+            ]
+        },
+        {
+            "query_id": "Q16-A",
+            "query": "What is the final deadline for reference REF-202716?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D16-A"
+            ]
+        },
+        {
+            "query_id": "Q16-B",
+            "query": "For Emerald membership, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D16-A",
+                "D16-B"
+            ]
+        },
+        {
+            "query_id": "Q17-A",
+            "query": "What is the final deadline for reference REF-202717?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D17-A"
+            ]
+        },
+        {
+            "query_id": "Q17-B",
+            "query": "For Phoenix presentation, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D17-A",
+                "D17-B"
+            ]
+        },
+        {
+            "query_id": "Q18-A",
+            "query": "What is the final deadline for reference REF-202718?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D18-A"
+            ]
+        },
+        {
+            "query_id": "Q18-B",
+            "query": "For Aster fellowship, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D18-A",
+                "D18-B"
+            ]
+        },
+        {
+            "query_id": "Q19-A",
+            "query": "What is the final deadline for reference REF-202719?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D19-A"
+            ]
+        },
+        {
+            "query_id": "Q19-B",
+            "query": "For Birch registration, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D19-A",
+                "D19-B"
+            ]
+        },
+        {
+            "query_id": "Q20-A",
+            "query": "What is the final deadline for reference REF-202720?",
+            "query_type": "exact_reference",
+            "relevant_document_ids": [
+                "D20-A"
+            ]
+        },
+        {
+            "query_id": "Q20-B",
+            "query": "For Silver exhibition, when must I submit everything and where should I send the finished paperwork?",
+            "query_type": "multi_document",
+            "relevant_document_ids": [
+                "D20-A",
+                "D20-B"
+            ]
+        },
+        {
+            "query_id": "N01",
+            "query": "What is the capital of Antarctica?",
+            "query_type": "unanswerable",
+            "relevant_document_ids": []
+        },
+        {
+            "query_id": "N02",
+            "query": "How do penguins stay warm?",
+            "query_type": "unanswerable",
+            "relevant_document_ids": []
+        },
+        {
+            "query_id": "N03",
+            "query": "Explain quantum entanglement.",
+            "query_type": "unanswerable",
+            "relevant_document_ids": []
+        },
+        {
+            "query_id": "N04",
+            "query": "How do volcanoes erupt?",
+            "query_type": "unanswerable",
+            "relevant_document_ids": []
+        },
+        {
+            "query_id": "N05",
+            "query": "What causes ocean tides?",
+            "query_type": "unanswerable",
+            "relevant_document_ids": []
+        },
+        {
+            "query_id": "N06",
+            "query": "What is the distance between Earth and Mars?",
+            "query_type": "unanswerable",
+            "relevant_document_ids": []
+        },
+        {
+            "query_id": "N07",
+            "query": "Explain photosynthesis in plants.",
+            "query_type": "unanswerable",
+            "relevant_document_ids": []
+        },
+        {
+            "query_id": "N08",
+            "query": "How are snowflakes formed?",
+            "query_type": "unanswerable",
+            "relevant_document_ids": []
+        },
+        {
+            "query_id": "N09",
+            "query": "What is the history of ancient Egypt?",
+            "query_type": "unanswerable",
+            "relevant_document_ids": []
+        },
+        {
+            "query_id": "N10",
+            "query": "How do dolphins communicate?",
+            "query_type": "unanswerable",
+            "relevant_document_ids": []
+        }
+    ]
+}

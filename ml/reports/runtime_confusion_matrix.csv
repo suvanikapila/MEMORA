@@ -1,0 +1,9 @@
+actual/predicted,academic,career,finance,general,meeting,personal,__abstained__,__failed__
+academic,10,4,0,2,0,0,4,0
+career,0,18,0,0,0,0,2,0
+finance,0,2,17,0,1,0,0,0
+general,0,4,0,10,0,3,3,0
+meeting,0,7,0,0,10,1,2,0
+personal,0,2,0,0,0,17,1,0
+__abstained__,0,0,0,0,0,0,0,0
+__failed__,0,0,0,0,0,0,0,0

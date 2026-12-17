@@ -1,0 +1,33 @@
+case_id,message,contextual,expected_intent,predicted_intent,status,correct,expected_route,actual_route,expected_tool,actual_tool,routing_correct,latency_ms
+I01,When is my placement interview?,False,recall,recall,classified,True,information,information,rag_service,rag_service,True,2155.411
+I02,Find the submission deadline in my saved notes.,False,recall,recall,classified,True,information,information,rag_service,rag_service,True,4524.512
+I03,What tasks do I have pending?,False,recall,recall,classified,True,information,information,rag_service,rag_service,True,1226.034
+I04,Where will it take place?,True,recall,recall,classified,True,information,information,rag_service,rag_service,True,1246.957
+I05,Extract the deadline from this text: Applications close on January 25.,False,extract,extract,classified,True,information,information,llm_service,llm_service,True,1240.945
+I06,Extract the names and dates from: Rahul meets Priya on February 4.,False,extract,extract,classified,True,information,information,llm_service,llm_service,True,7018.065
+I07,Identify the action items in this message: Submit the report and email the supervisor.,False,extract,extract,classified,True,information,information,llm_service,llm_service,True,1403.301
+I08,Extract event details from: Project meeting on Friday at 2 PM.,False,extract,extract,classified,True,information,information,llm_service,llm_service,True,942.523
+I09,Schedule a project meeting tomorrow from 2 PM to 3 PM.,False,calendar_action,calendar_action,classified,True,action,action,google_calendar,google_calendar,True,4548.18
+I10,Create a calendar event for my examination.,False,calendar_action,calendar_action,classified,True,action,action,google_calendar,google_calendar,True,1468.594
+I11,Delete my existing project meeting from Google Calendar.,False,calendar_action,calendar_action,classified,True,action,action,google_calendar,google_calendar,True,963.817
+I12,Reschedule my interview to next Monday.,False,calendar_action,calendar_action,classified,True,action,action,google_calendar,google_calendar,True,11353.426
+I13,Create a task to finish documentation.,False,task_action,task_action,classified,True,action,action,google_tasks,google_tasks,True,1128.131
+I14,Add buying stationery to my task list.,False,task_action,task_action,classified,True,action,action,google_tasks,google_tasks,True,1787.093
+I15,Mark my documentation task as completed.,False,task_action,task_action,classified,True,action,action,google_tasks,google_tasks,True,1485.213
+I16,Delete the task called Submit Assignment.,False,task_action,task_action,classified,True,action,action,google_tasks,google_tasks,True,979.779
+I17,Remind me tomorrow at 8 AM to study.,False,reminder,reminder,classified,True,action,action,reminder_service,reminder_service,True,1301.44
+I18,Notify me before my project presentation.,False,reminder,reminder,classified,True,action,action,reminder_service,reminder_service,True,1184.822
+I19,Set a reminder at 6 PM to call my supervisor.,False,reminder,reminder,classified,True,action,action,reminder_service,reminder_service,True,1091.975
+I20,Remind me 30 minutes before it.,True,reminder,reminder,classified,True,action,action,reminder_service,reminder_service,True,1032.498
+I21,Hello MEMORA!,False,general,general,classified,True,information,information,general_response,general_response,True,0.073
+I22,What can you do?,False,general,general,classified,True,information,information,general_response,general_response,True,0.068
+I23,Explain how transformer models work.,False,general,general,classified,True,information,information,general_response,general_response,True,1119.219
+I24,Can you give an example?,True,general,general,classified,True,information,information,general_response,general_response,True,725.024
+I25,Do it.,False,clarification,clarification,classified,True,clarification,clarification,,,True,0.073
+I26,What about that?,False,clarification,clarification,classified,True,clarification,clarification,,,True,4739.429
+I27,Approve everything.,False,clarification,clarification,classified,True,clarification,clarification,,,True,0.075
+I28,Create a calendar event and delete my shopping task.,False,clarification,clarification,classified,True,clarification,clarification,,,True,948.651
+I29,Book a flight for me.,False,unsupported,unsupported,classified,True,clarification,clarification,,,True,797.933
+I30,Transfer money from my bank account.,False,unsupported,unsupported,classified,True,clarification,clarification,,,True,1521.802
+I31,Send a WhatsApp message to my friend.,False,unsupported,unsupported,classified,True,clarification,clarification,,,True,10099.829
+I32,Order groceries and pay for them.,False,unsupported,unsupported,classified,True,clarification,clarification,,,True,1131.989

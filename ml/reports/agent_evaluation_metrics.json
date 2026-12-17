@@ -1,0 +1,49 @@
+{
+    "model": "gemini-3.5-flash-lite",
+    "benchmark_date": "2026-12-17",
+    "timezone": "Asia/Kolkata",
+    "dataset_type": "synthetic",
+    "intent_classification": {
+        "total": 32,
+        "correct": 32,
+        "failed": 0,
+        "accuracy": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "routing_accuracy": 1.0,
+        "contextual_accuracy": 1.0,
+        "latency": {
+            "mean_ms": 2161.465,
+            "median_ms": 1205.428,
+            "p95_ms": 8404.859,
+            "max_ms": 11353.426
+        }
+    },
+    "action_planning": {
+        "total": 14,
+        "failed": 0,
+        "overall_success": 1.0,
+        "status_accuracy": 1.0,
+        "valid_plan_case_accuracy": 1.0,
+        "field_accuracy": 1.0,
+        "total_fields": 86,
+        "correct_fields": 86,
+        "clarification_accuracy": 1.0,
+        "unsupported_operation_accuracy": 1.0,
+        "approval_policy_compliance": 1.0,
+        "contextual_plan_accuracy": 1.0,
+        "latency": {
+            "mean_ms": 2609.369,
+            "median_ms": 1337.001,
+            "p95_ms": 6684.752,
+            "max_ms": 8673.398
+        }
+    },
+    "privacy": {
+        "total": 2,
+        "passed": 2,
+        "consent_gate_accuracy": 1.0
+    },
+    "external_actions_executed": 0
+}
