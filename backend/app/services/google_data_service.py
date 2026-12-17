@@ -26,6 +26,83 @@ class GoogleNotFound(GoogleDataError):
 
 class GoogleDataService:
 
+    def fetch_calendar_range(
+        self,
+        db: Session,
+        user_id: int,
+        start: datetime,
+        end: datetime,
+        limit: int = 500,
+    ):
+        token = google_oauth_service.get_valid_access_token(
+            db, user_id
+        )
+
+        events = []
+        page_token = None
+        pages = 0
+
+        while len(events) < limit and pages < 20:
+
+            params = {
+                "timeMin": start.isoformat(),
+                "timeMax": end.isoformat(),
+                "timeZone": "Asia/Kolkata",
+                "singleEvents": "true",
+                "orderBy": "startTime",
+                "showDeleted": "false",
+                "maxResults": min(limit - len(events), 100),
+            }
+
+            if page_token:
+                params["pageToken"] = page_token
+
+            data = self.request(
+                f"{self.CALENDAR_URL}/calendars/primary/events",
+                token,
+                params=params,
+            )
+
+            pages += 1
+
+            for event in data.get("items", []):
+
+                if event.get("status") == "cancelled":
+                    continue
+
+                event_type = event.get("eventType", "default")
+
+                can_modify = (
+                    event_type == "default"
+                    and not event.get("locked", False)
+                    and event.get("organizer", {}).get("self", False)
+                )
+
+                events.append({
+                    "external_id": event["id"],
+                    "title": event.get("summary", "Untitled event"),
+                    "description": event.get("description", ""),
+                    "start": event.get("start", {}),
+                    "end": event.get("end", {}),
+                    "location": event.get("location", ""),
+                    "status": event.get("status"),
+                    "source": "calendar",
+                    "event_type": event_type,
+                    "can_modify": can_modify,
+                    "recurring_event_id": event.get("recurringEventId"),
+                })
+
+            page_token = data.get("nextPageToken")
+
+            if not page_token:
+                break
+
+        return {
+            "events": events[:limit],
+            "count": len(events[:limit]),
+            "truncated": bool(page_token) or len(events) > limit,
+        }
+
     GMAIL_URL = (
         "https://gmail.googleapis.com/gmail/v1/users/me"
     )
@@ -436,7 +513,119 @@ class GoogleDataService:
     # ==========================================       
     # GOOGLE CALENDAR RETRIEVAL
     # ==========================================       
+        def fetch_calendar_range(
+        self,
+        db: Session,
+        user_id: int,
+        start: datetime,
+        end: datetime,
+        limit: int = 500,
+    ):
 
+         token = (
+            google_oauth_service.get_valid_access_token(
+                db,
+                user_id,
+            )
+        )
+
+        events = []
+        page_token = None
+        pages = 0
+        max_pages = 20
+
+        while len(events) < limit and pages < max_pages:
+
+            params = {
+                "timeMin": start.isoformat(),
+                "timeMax": end.isoformat(),
+                "timeZone": "Asia/Kolkata",
+                "singleEvents": "true",
+                "orderBy": "startTime",
+                "showDeleted": "false",
+                "maxResults": min(
+                    limit - len(events),
+                    100,
+                ),
+            }
+
+            if page_token:
+                params["pageToken"] = page_token
+
+            data = self.request(
+                f"{self.CALENDAR_URL}/calendars/primary/events",
+                token,
+                params=params,
+            )
+
+            pages += 1
+
+            for event in data.get("items", []):
+
+                if event.get("status") == "cancelled":
+                    continue
+
+                event_type = event.get(
+                    "eventType",
+                    "default",
+                )
+
+                can_modify = (
+                    event_type == "default"
+                    and not event.get("locked", False)
+                    and event.get(
+                        "organizer", {}
+                    ).get("self", False)
+                )
+
+                events.append({
+                    "external_id": event["id"],
+
+                    "title": event.get(
+                        "summary",
+                        "Untitled event",
+                    ),
+
+                    "description": event.get(
+                        "description",
+                        "",
+                    ),
+
+                    "start": event.get("start", {}),
+
+                    "end": event.get("end", {}),
+
+                    "location": event.get(
+                        "location",
+                        "",
+                    ),
+
+                    "status": event.get("status"),
+
+                    "source": "calendar",
+
+                    "event_type": event_type,
+
+                    "can_modify": can_modify,
+
+                    "recurring_event_id": event.get(
+                        "recurringEventId"
+                    ),
+                })
+
+            page_token = data.get("nextPageToken")
+
+            if not page_token:
+                break
+
+        return {
+            "events": events[:limit],
+            "count": len(events[:limit]),
+            "truncated": (
+                bool(page_token)
+                or len(events) > limit
+            ),
+        }
     def fetch_calendar_events(
         self,
         db: Session,
@@ -497,12 +686,164 @@ class GoogleDataService:
     # ==========================================       
     # GOOGLE TASKS RETRIEVAL
     # ==========================================       
+        def fetch_calendar_range(
+        self,
+        db: Session,
+        user_id: int,
+        start,
+        end,
+        limit: int = 500,
+    ):
+
+         token = (
+            google_oauth_service.get_valid_access_token(
+                db,
+                user_id,
+            )
+        )
+
+        events = []
+
+        page_token = None
+
+        seen_tokens = set()
+
+        truncated = False
+
+        for _ in range(20):
+
+            params = {
+
+                "timeMin": start.isoformat(),
+
+                "timeMax": end.isoformat(),
+
+                "timeZone": "Asia/Kolkata",
+
+                "singleEvents": "true",
+
+                "orderBy": "startTime",
+
+                "showDeleted": "false",
+
+                "maxResults": min(
+                    100,
+                    limit - len(events)
+                ),
+            }
+
+            if page_token:
+
+                params["pageToken"] = page_token
+
+            data = self.request(
+
+                f"{self.CALENDAR_URL}/calendars/primary/events",
+
+                token,
+
+                params=params,
+            )
+
+            for event in data.get("items", []):
+
+                if event.get("status") == "cancelled":
+
+                    continue
+
+                event_type = event.get(
+                    "eventType",
+                    "default"
+                )
+
+                can_modify = (
+
+                    event_type == "default"
+
+                    and not event.get("locked", False)
+
+                    and event.get(
+                        "organizer",
+                        {}
+                    ).get("self", False)
+                )
+
+                events.append({
+
+                    "external_id": event["id"],
+
+                    "title": event.get(
+                        "summary",
+                        "Untitled event",
+                    ),
+
+                    "description": event.get(
+                        "description",
+                        "",
+                    ),
+
+                    "start": event.get("start", {}),
+
+                    "end": event.get("end", {}),
+
+                    "location": event.get(
+                        "location",
+                        ""
+                    ),
+
+                    "status": event.get("status"),
+
+                    "source": "calendar",
+
+                    "event_type": event_type,
+
+                    "can_modify": can_modify,
+
+                    "recurring_event_id": event.get(
+                        "recurringEventId"
+                    ),
+                })
+
+            page_token = data.get("nextPageToken")
+
+            if len(events) >= limit:
+
+                truncated = (
+                    bool(page_token) or
+                    len(events) > limit
+                )
+
+                break
+
+            if not page_token:
+
+                break
+
+            if page_token in seen_tokens:
+
+                truncated = True
+
+                break
+
+            seen_tokens.add(page_token)
+
+        else:
+
+            truncated = bool(page_token)
+
+        return {
+
+            "events": events[:limit],
+
+            "truncated": truncated,
+        }
 
     def fetch_tasks(
         self,
         db: Session,
         user_id: int,
         limit: int = 50,
+        include_completed: bool = False,
     ):
 
         token = (
@@ -546,9 +887,13 @@ class GoogleDataService:
                             limit - len(tasks),        
                             100,
                         ),
-                        "showCompleted": "false",      
+                        "showCompleted": (
+                            "true" if include_completed else "false"
+                        ),      
                         "showDeleted": "false",        
                     }
+                    if include_completed:
+                        params["showHidden"] = "true"
 
                     if task_page:
                         params["pageToken"] = task_page

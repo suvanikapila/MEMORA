@@ -1,4 +1,3 @@
-
 import hashlib
 import json
 import logging
@@ -17,7 +16,7 @@ from backend.app.models.agent_action import AgentAction
 
 from backend.app.schemas.reminder import (
     ReminderCreate,
-    ReminderResponse
+    ReminderResponse,
 )
 
 
@@ -35,18 +34,27 @@ class ReminderError(Exception):
 
 class ReminderService:
 
+    # ==========================================
+    # SERIALIZATION
+    # ==========================================
+
     def serialize(self, reminder):
 
         return ReminderResponse.model_validate(
             reminder
         ).model_dump(mode="json")
 
+
+    # ==========================================
+    # DEDUPLICATION
+    # ==========================================
+
     def generate_key(
         self,
         data,
         source,
         note_id=None,
-        action_id=None
+        action_id=None,
     ):
 
         payload = {
@@ -65,15 +73,20 @@ class ReminderService:
                 str(action_id)
                 if action_id is not None
                 else None
-            )
+            ),
         }
 
         encoded = json.dumps(
             payload,
-            sort_keys=True
+            sort_keys=True,
         ).encode("utf-8")
 
         return hashlib.sha256(encoded).hexdigest()
+
+
+    # ==========================================
+    # CREATE REMINDER
+    # ==========================================
 
     def create(
         self,
@@ -83,18 +96,18 @@ class ReminderService:
         note_id=None,
         action_id=None,
         evidence=None,
-        requires_confirmation=False
+        requires_confirmation=False,
     ):
 
         if source not in {
             "manual",
             "agent",
-            "extraction"
+            "extraction",
         }:
 
             raise ReminderError(
                 "Invalid reminder source",
-                422
+                422,
             )
 
         if source == "extraction":
@@ -111,55 +124,73 @@ class ReminderService:
 
                 raise ReminderError(
                     "Action not found",
-                    404
+                    404,
                 )
 
         key = self.generate_key(
             data,
             source,
             note_id,
-            action_id
+            action_id,
         )
 
         with SessionLocal() as db:
 
+            # Verify source memory ownership.
+
             if note_id is not None:
 
                 owned_note = db.execute(
+
                     select(Information.note_id).where(
+
                         Information.note_id == note_id,
-                        Information.user_id == user_id
+
+                        Information.user_id == user_id,
                     )
+
                 ).scalar_one_or_none()
 
                 if owned_note is None:
 
                     raise ReminderError(
                         "Source note not found",
-                        404
+                        404,
                     )
+
+            # Verify source action ownership.
 
             if action_id is not None:
 
                 owned_action = db.execute(
+
                     select(AgentAction.action_id).where(
+
                         AgentAction.action_id == action_id,
-                        AgentAction.user_id == user_id
+
+                        AgentAction.user_id == user_id,
                     )
+
                 ).scalar_one_or_none()
 
                 if owned_action is None:
 
                     raise ReminderError(
                         "Source action not found",
-                        404
+                        404,
                     )
 
+            # Prevent duplicate reminder creation.
+
             existing = db.execute(
+
                 select(Reminder).where(
+
                     Reminder.user_id == user_id,
-                    Reminder.deduplication_key == key
+
+                    Reminder.deduplication_key == key,
                 )
+
             ).scalar_one_or_none()
 
             if existing is not None:
@@ -206,7 +237,7 @@ class ReminderService:
 
                 created_at=now,
 
-                updated_at=now
+                updated_at=now,
             )
 
             db.add(reminder)
@@ -220,10 +251,14 @@ class ReminderService:
                 db.rollback()
 
                 existing = db.execute(
+
                     select(Reminder).where(
+
                         Reminder.user_id == user_id,
-                        Reminder.deduplication_key == key
+
+                        Reminder.deduplication_key == key,
                     )
+
                 ).scalar_one_or_none()
 
                 if existing is not None:
@@ -235,19 +270,28 @@ class ReminderService:
             db.refresh(reminder)
 
             logger.info(
-                "Reminder created | user_id=%s | status=%s",
+
+                "Reminder created | "
+                "user_id=%s | status=%s",
+
                 user_id,
-                reminder.status
+
+                reminder.status,
             )
 
             return self.serialize(reminder)
+
+
+    # ==========================================
+    # OWNERSHIP PROTECTION
+    # ==========================================
 
     def find_owned(
         self,
         db,
         reminder_id,
         user_id,
-        lock=False
+        lock=False,
     ):
 
         try:
@@ -258,12 +302,14 @@ class ReminderService:
 
             raise ReminderError(
                 "Reminder not found",
-                404
+                404,
             )
 
         statement = select(Reminder).where(
+
             Reminder.reminder_id == parsed_id,
-            Reminder.user_id == user_id
+
+            Reminder.user_id == user_id,
         )
 
         if lock:
@@ -278,57 +324,21 @@ class ReminderService:
 
             raise ReminderError(
                 "Reminder not found",
-                404
+                404,
             )
 
         return reminder
 
-    def get(self, reminder_id, user_id):
 
-        with SessionLocal() as db:
+    # ==========================================
+    # GET REMINDER
+    # ==========================================
 
-            reminder = self.find_owned(
-                db,
-                reminder_id,
-                user_id
-            )
-
-            return self.serialize(reminder)
-
-    def list_reminders(
+    def get(
         self,
+        reminder_id,
         user_id,
-        status=None,
-        limit=50
     ):
-
-        with SessionLocal() as db:
-
-            statement = select(Reminder).where(
-                Reminder.user_id == user_id
-            )
-
-            if status is not None:
-
-                statement = statement.where(
-                    Reminder.status == status
-                )
-
-            statement = statement.order_by(
-                Reminder.remind_at.asc(),
-                Reminder.reminder_id.asc()
-            ).limit(limit)
-
-            reminders = db.execute(
-                statement
-            ).scalars().all()
-
-            return [
-                self.serialize(reminder)
-                for reminder in reminders
-            ]
-
-    def confirm(self, reminder_id, user_id):
 
         with SessionLocal() as db:
 
@@ -336,7 +346,208 @@ class ReminderService:
                 db,
                 reminder_id,
                 user_id,
-                lock=True
+            )
+
+            return self.serialize(reminder)
+
+
+    # ==========================================
+    # LIST REMINDERS
+    # ==========================================
+
+    def list_reminders(
+        self,
+        user_id,
+        status=None,
+        limit=50,
+    ):
+
+        with SessionLocal() as db:
+
+            statement = select(Reminder).where(
+
+                Reminder.user_id == user_id
+            )
+
+            if status is not None:
+
+                statement = statement.where(
+
+                    Reminder.status == status
+                )
+
+            statement = statement.order_by(
+
+                Reminder.remind_at.asc(),
+
+                Reminder.reminder_id.asc(),
+
+            ).limit(limit)
+
+            reminders = db.execute(
+                statement
+            ).scalars().all()
+
+            return [
+
+                self.serialize(reminder)
+
+                for reminder in reminders
+            ]
+
+
+    # ==========================================
+    # UPDATE / RESCHEDULE REMINDER
+    # MODULE 7B
+    # ==========================================
+
+    def update(
+        self,
+        reminder_id,
+        user_id,
+        data: ReminderCreate,
+    ):
+
+        with SessionLocal() as db:
+
+            reminder = self.find_owned(
+                db,
+                reminder_id,
+                user_id,
+                lock=True,
+            )
+
+            # Preserve completed reminder history.
+
+            if reminder.status not in {
+                "pending",
+                "scheduled",
+            }:
+
+                raise ReminderError(
+
+                    "Only pending or scheduled "
+                    "reminders can be edited"
+                )
+
+            now = datetime.now(timezone.utc)
+
+            # Revalidate time after acquiring the lock.
+
+            if data.remind_at <= now:
+
+                raise ReminderError(
+
+                    "Reminder must be scheduled "
+                    "in the future",
+
+                    422,
+                )
+
+            if (
+                data.deadline_at is not None
+
+                and data.remind_at > data.deadline_at
+            ):
+
+                raise ReminderError(
+
+                    "Reminder cannot occur after "
+                    "its deadline",
+
+                    422,
+                )
+
+            # Update editable fields only.
+
+            reminder.title = data.title
+
+            reminder.description = data.description
+
+            reminder.remind_at = data.remind_at
+
+            reminder.deadline_at = data.deadline_at
+
+            reminder.priority = data.priority
+
+            reminder.timezone = data.timezone
+
+            reminder.updated_at = now
+
+            # Refresh manual reminder deduplication.
+            #
+            # Extracted and agent reminders retain
+            # their original identity so that editing
+            # does not disrupt source idempotency.
+
+            if reminder.source == "manual":
+
+                reminder.deduplication_key = (
+                    self.generate_key(
+
+                        data,
+
+                        reminder.source,
+
+                        reminder.note_id,
+
+                        reminder.action_id,
+                    )
+                )
+
+            try:
+
+                db.commit()
+
+            except IntegrityError:
+
+                db.rollback()
+
+                raise ReminderError(
+
+                    "Reminder update conflicts with "
+                    "an existing reminder",
+
+                    409,
+
+                ) from None
+
+            db.refresh(reminder)
+
+            logger.info(
+
+                "Reminder updated | "
+                "user_id=%s | status=%s",
+
+                user_id,
+
+                reminder.status,
+            )
+
+            return self.serialize(reminder)
+
+
+    # ==========================================
+    # CONFIRM EXTRACTED REMINDER
+    # ==========================================
+
+    def confirm(
+        self,
+        reminder_id,
+        user_id,
+    ):
+
+        with SessionLocal() as db:
+
+            reminder = self.find_owned(
+
+                db,
+
+                reminder_id,
+
+                user_id,
+
+                lock=True,
             )
 
             if reminder.status != "pending":
@@ -358,25 +569,42 @@ class ReminderService:
             reminder.updated_at = now
 
             db.commit()
+
             db.refresh(reminder)
 
             return self.serialize(reminder)
 
-    def cancel(self, reminder_id, user_id):
+
+    # ==========================================
+    # CANCEL REMINDER
+    # ==========================================
+
+    def cancel(
+        self,
+        reminder_id,
+        user_id,
+    ):
 
         with SessionLocal() as db:
 
             reminder = self.find_owned(
+
                 db,
+
                 reminder_id,
+
                 user_id,
-                lock=True
+
+                lock=True,
             )
 
             if reminder.status not in {
+
                 "pending",
+
                 "scheduled",
-                "triggered"
+
+                "triggered",
             }:
 
                 raise ReminderError(
@@ -390,27 +618,45 @@ class ReminderService:
             )
 
             db.commit()
+
             db.refresh(reminder)
 
             return self.serialize(reminder)
 
-    def trigger_due_reminders(self, limit=100):
+
+    # ==========================================
+    # BACKGROUND PROCESSING
+    # ==========================================
+
+    def trigger_due_reminders(
+        self,
+        limit=100,
+    ):
 
         now = datetime.now(timezone.utc)
 
         with SessionLocal() as db:
 
             statement = (
+
                 select(Reminder)
+
                 .where(
+
                     Reminder.status == "scheduled",
-                    Reminder.remind_at <= now
+
+                    Reminder.remind_at <= now,
                 )
+
                 .order_by(
+
                     Reminder.remind_at.asc(),
-                    Reminder.reminder_id.asc()
+
+                    Reminder.reminder_id.asc(),
                 )
+
                 .limit(limit)
+
                 .with_for_update(skip_locked=True)
             )
 
@@ -433,29 +679,56 @@ class ReminderService:
             if count:
 
                 logger.info(
+
                     "Due reminders triggered | count=%s",
-                    count
+
+                    count,
                 )
 
             return count
 
-    def get_due(self, user_id, limit=50):
+
+    # ==========================================
+    # RETRIEVE DUE REMINDERS
+    # ==========================================
+
+    def get_due(
+        self,
+        user_id,
+        limit=50,
+    ):
 
         return self.list_reminders(
+
             user_id=user_id,
+
             status="triggered",
-            limit=limit
+
+            limit=limit,
         )
 
-    def mark_delivered(self, reminder_id, user_id):
+
+    # ==========================================
+    # MARK NOTIFICATION DELIVERED
+    # ==========================================
+
+    def mark_delivered(
+        self,
+        reminder_id,
+        user_id,
+    ):
 
         with SessionLocal() as db:
 
             reminder = self.find_owned(
+
                 db,
+
                 reminder_id,
+
                 user_id,
-                lock=True
+
+                lock=True,
             )
 
             if reminder.status == "delivered":
@@ -477,19 +750,33 @@ class ReminderService:
             reminder.updated_at = now
 
             db.commit()
+
             db.refresh(reminder)
 
             return self.serialize(reminder)
 
-    def dismiss(self, reminder_id, user_id):
+
+    # ==========================================
+    # DISMISS REMINDER
+    # ==========================================
+
+    def dismiss(
+        self,
+        reminder_id,
+        user_id,
+    ):
 
         with SessionLocal() as db:
 
             reminder = self.find_owned(
+
                 db,
+
                 reminder_id,
+
                 user_id,
-                lock=True
+
+                lock=True,
             )
 
             if reminder.status == "dismissed":
@@ -497,8 +784,10 @@ class ReminderService:
                 return self.serialize(reminder)
 
             if reminder.status not in {
+
                 "triggered",
-                "delivered"
+
+                "delivered",
             }:
 
                 raise ReminderError(
@@ -514,6 +803,7 @@ class ReminderService:
             reminder.updated_at = now
 
             db.commit()
+
             db.refresh(reminder)
 
             return self.serialize(reminder)

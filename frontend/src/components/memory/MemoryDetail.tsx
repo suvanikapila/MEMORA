@@ -1,4 +1,4 @@
-
+import MemoryTaskAction from './MemoryTaskAction'
 import {
     useEffect,
     useRef,
@@ -1132,6 +1132,17 @@ export default function MemoryDetail({
                                 noteId={memory.note_id}
                             />
 
+                            {/* MODULE 7E: MEMORY TO TASK */}
+                            {!(
+                                memory.source === 'task' &&
+                                memory.external_provider
+                            ) && (
+                                    <MemoryTaskAction
+                                        title={memory.title}
+                                        content={memory.content}
+                                        disabled={busy}
+                                    />
+                                )}
 
                             {/* MODULE 5F: INTELLIGENT REMINDERS */}
 

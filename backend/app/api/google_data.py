@@ -5,7 +5,9 @@ from fastapi import (
     HTTPException,
     Query,
 )
+from datetime import date, datetime, time
 
+from zoneinfo import ZoneInfo
 from sqlalchemy.orm import Session
 
 from backend.app.database import get_db
@@ -104,18 +106,34 @@ def get_google_calendar(
 
 @router.get("/tasks")
 def get_google_tasks(
-    limit: int = Query(default=50, ge=1, le=100),
+    limit: int = Query(
+        default=50,
+        ge=1,
+        le=100,
+    ),
+    include_completed: bool = Query(default=False),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
 
     try:
 
-        tasks = google_data_service.fetch_tasks(
-            db,
-            current_user.user_id,
-            limit,
-        )
+        if include_completed:
+
+            tasks = google_data_service.fetch_tasks(
+                db,
+                current_user.user_id,
+                limit,
+                include_completed=True,
+            )
+
+        else:
+
+            tasks = google_data_service.fetch_tasks(
+                db,
+                current_user.user_id,
+                limit,
+            )
 
         return {
             "status": "success",
@@ -134,4 +152,93 @@ def get_google_tasks(
         raise HTTPException(
             status_code=503,
             detail="Unable to retrieve Google Tasks",
+        ) from None
+
+@router.get("/calendar/range")
+def get_calendar_range(
+    start_date: date,
+    end_date: date,
+    limit: int = Query(
+        default=500,
+        ge=1,
+        le=500,
+    ),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+
+    if end_date <= start_date:
+
+        raise HTTPException(
+            status_code=422,
+            detail="End date must be after start date",
+        )
+
+    if (end_date - start_date).days > 62:
+
+        raise HTTPException(
+            status_code=422,
+            detail="Calendar range cannot exceed 62 days",
+        )
+
+    local_timezone = ZoneInfo("Asia/Kolkata")
+
+    start = datetime.combine(
+
+        start_date,
+
+        time.min,
+
+        tzinfo=local_timezone,
+    )
+
+    end = datetime.combine(
+
+        end_date,
+
+        time.min,
+
+        tzinfo=local_timezone,
+    )
+
+    try:
+
+        result = google_data_service.fetch_calendar_range(
+
+            db=db,
+
+            user_id=current_user.user_id,
+
+            start=start,
+
+            end=end,
+
+            limit=limit,
+        )
+
+        return {
+
+            "status": "success",
+
+            "count": len(result["events"]),
+
+            "events": result["events"],
+
+            "truncated": result["truncated"],
+        }
+
+    except (
+        GoogleDataError,
+        GoogleOAuthError,
+        EncryptionError,
+    ):
+
+        db.rollback()
+
+        raise HTTPException(
+
+            status_code=503,
+
+            detail="Unable to retrieve calendar events",
+
         ) from None

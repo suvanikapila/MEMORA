@@ -1,4 +1,3 @@
-
 import {
   Routes,
   Route,
@@ -9,18 +8,22 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
 import MemoriesPage from './pages/MemoriesPage'
+import AskPage from './pages/AskPage'
+import ProductivityPage from './pages/ProductivityPage'
 import WorkspacePlaceholder from './pages/WorkspacePlaceholder'
-
+import CalendarPage from './pages/CalendarPage'
 import AppLayout from './components/layout/AppLayout'
 
 import {
   ProtectedRoute,
   GuestRoute,
 } from './components/auth/ProtectedRoute'
-import AskPage from './pages/AskPage'
+
 
 export default function App() {
+
   return (
+
     <Routes>
 
       {/* PUBLIC AUTHENTICATION ROUTES */}
@@ -39,66 +42,66 @@ export default function App() {
 
       </Route>
 
+
       {/* PROTECTED APPLICATION ROUTES */}
 
       <Route element={<ProtectedRoute />}>
 
         <Route element={<AppLayout />}>
 
-          {/* DASHBOARD */}
-
           <Route
             path="/dashboard"
             element={<DashboardPage />}
           />
-
-          {/* MEMORY LIBRARY */}
 
           <Route
             path="/memories"
             element={<MemoriesPage />}
           />
 
-          {/* AI ASSISTANT */}
-
-          <Route path="/ask" element={<AskPage />} />
-
-          {/* LEGACY CHAT ROUTE */}
+          <Route
+            path="/ask"
+            element={<AskPage />}
+          />
 
           <Route
             path="/chat"
-            element={<Navigate to="/ask" replace />}
+            element={
+              <Navigate to="/ask" replace />
+            }
           />
-
-          {/* CALENDAR */}
 
           <Route
             path="/calendar"
-            element={<WorkspacePlaceholder />}
+            element={<CalendarPage />}
           />
 
           {/* TASKS AND REMINDERS */}
 
           <Route
             path="/reminders"
-            element={<WorkspacePlaceholder />}
+            element={<ProductivityPage />}
           />
 
-          {/* AGENT ACTIONS */}
+          <Route
+            path="/tasks"
+            element={
+              <Navigate
+                to="/reminders"
+                replace
+              />
+            }
+          />
 
           <Route
             path="/actions"
             element={<WorkspacePlaceholder />}
           />
 
-          {/* INTEGRATIONS */}
-
           <Route
             path="/integrations"
             element={<WorkspacePlaceholder />}
           />
-
-          {/* SETTINGS */}
 
           <Route
             path="/settings"
@@ -109,21 +112,24 @@ export default function App() {
 
       </Route>
 
-      {/* DEFAULT REDIRECT */}
 
       <Route
         path="/"
         element={
-          <Navigate to="/dashboard" replace />
+          <Navigate
+            to="/dashboard"
+            replace
+          />
         }
       />
-
-      {/* UNKNOWN ROUTES */}
 
       <Route
         path="*"
         element={
-          <Navigate to="/dashboard" replace />
+          <Navigate
+            to="/dashboard"
+            replace
+          />
         }
       />
 
